@@ -1,5 +1,5 @@
 // Tiny Chrome DevTools driver: open(file,{w,h}) -> page with eval, drag, click, shot
-import {tmpdir} from 'node:os';import {spawn} from 'node:child_process';import {writeFileSync,mkdtempSync} from 'node:fs';
+process.setMaxListeners(0);import {tmpdir} from 'node:os';import {spawn} from 'node:child_process';import {writeFileSync,mkdtempSync} from 'node:fs';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 export async function open(url,{w=1400,h=850}={}){
   const dir=mkdtempSync(tmpdir()+'/prof-');

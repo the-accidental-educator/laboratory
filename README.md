@@ -15,9 +15,9 @@ Open them online: https://the-accidental-educator.github.io/laboratory/
 
 They open in a browser and need no installation.
 
-To run the checks for the starch test (Node 22+ and Google Chrome on a Mac):
+To run the checks (Node 22+ and Google Chrome on a Mac):
 
 ```
 cd tools/starch-test-checks
-node full.mjs && node accidents.mjs && node reported.mjs && node mixing.mjs && node final.mjs
+node full.mjs && node accidents.mjs && node reported.mjs && node mixing.mjs && node final.mjs && node others.mjs
 ```

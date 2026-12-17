@@ -1,0 +1,60 @@
+// Plays the other three simulations from start to finish. Run: node others.mjs [base address, or nothing for the local files]
+import {open} from './cdp.mjs';import {tmpdir} from 'node:os';import {mkdtempSync} from 'node:fs';
+const O=mkdtempSync(tmpdir()+'/others-')+'/',base=process.argv[2]||new URL('../../',import.meta.url).href;let fails=0;const ok=(n,c,x='')=>{if(!c)fails++;console.log(c?'PASS':'FAIL',n,c?'':JSON.stringify(x))};
+const start=async(dir,o)=>{const p=await open(base+dir+'/index.html',o),{ev}=p;await p.sleep(400);const until=async(x,ms=12000)=>{for(let t=0;t<ms;t+=80){if(await ev(x))return true;await p.sleep(80)}console.log('TIMEOUT',x);return false};return{p,ev,until}};
+const SIZES=[[1400,850],[1280,800],[1024,768],[768,1024],[390,844]];
+
+/* ---------- From leaf to energy ---------- */
+for(const[w,h]of SIZES){const{p,ev,until}=await start('photosynthesis',{w,h});const off={};
+  for(const v of['field','stoma','section','cell','chloroplast','granum','photos','photo','mito','resp']){await ev(`go('${v}')`);await p.sleep(150);
+    const bad=await ev("(()=>{const m=$('stage').getBoundingClientRect();return [...document.querySelectorAll('#stage .lab text')].filter(t=>{const r=t.getBoundingClientRect();return r.left<m.left-1||r.right>m.right+1||r.top<m.top-1||r.bottom>m.bottom+1}).map(t=>t.textContent)})()");if(bad.length)off[v]=bad;if(w==1280||v=='field')await p.shot(O+`leaf-${w}-${v}.png`)}
+  ok(`leaf ${w}x${h}: every label is on the screen`,!Object.keys(off).length,off);ok(`leaf ${w}x${h}: no sideways scrolling`,await ev('document.documentElement.scrollWidth<=innerWidth'),await ev('document.documentElement.scrollWidth'));
+  if(w==1400){
+    ok('leaf: every picture loads',await ev("Promise.all(Object.values(V).flatMap(o=>[o.img,o.img2]).filter(Boolean).map(n=>new Promise(r=>{const i=new Image;i.onload=()=>r(1);i.onerror=()=>r(0);i.src='img/'+n+'.webp'}))).then(a=>a.every(Boolean))"));
+    ok('leaf: every label opens its own text',await ev("Object.keys(V).every(v=>{go(v);return V[v].parts.every((q,i)=>{document.querySelector(`[data-i=\"${i}\"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}));return $('info').querySelector('h2').textContent==q[0]&&$('info').textContent.includes(q[7])})})"));
+    ok('leaf: each question has one right answer with feedback',await ev("Object.keys(V).filter(v=>V[v].ask).every(v=>{go(v);const b=[...$('info').querySelectorAll('.opt')];let good=0;b.forEach(x=>{x.click();if(x.classList.contains('good'))good++;if(!$('info').querySelector('.fb').textContent)good+=9});return good==1})"));
+    ok('leaf: label quiz can be finished with full marks',await ev("Object.keys(V).every(v=>{go(v);$('quiz').click();for(let i=0;i<V[v].parts.length;i++)pick(quiz.q);return $('info').textContent.includes(V[v].parts.length+' of '+V[v].parts.length+' right first time')})"));
+    await ev("go('stoma');document.querySelector('[data-env=water][data-val=false]').click()");ok('leaf: dry soil closes the stoma',await ev("$('stage').innerHTML.includes('stoma-closed')&&$('info').textContent.includes('short of water')"));
+    const react=async(v,n,l)=>{await ev(`go('${v}');Object.assign(ST['${v}'],{n:${JSON.stringify(n)},light:${l},done:null});phase=0;reaction();$('run').click()`);await until('phase==2');return ev("$('info').querySelector('.res').textContent+' // '+[...document.querySelectorAll('#stage .cap')].map(e=>e.textContent).join()")};
+    let r=await react('photo',[6,6],2);ok('leaf: 6 + 6 is a perfect match',r.includes('Perfect match')&&r.includes('1 glucose and 6 oxygen'),r);r=await react('photo',[6,6],0);ok('leaf: no light, no reaction',r.includes('Nothing happened'),r);r=await react('photo',[6,9],2);ok('leaf: 3 water left over',r.includes('3 water'),r);r=await react('photo',[4,4],1);ok('leaf: too little says what to add',r.includes('2 more carbon dioxide and 2 more water'),r);
+    r=await react('resp',[1,6],1);ok('leaf: respiration 1 + 6',r.includes('6 carbon dioxide and 6 water')&&r.includes('30 ATP'),r);r=await react('resp',[2,6],1);ok('leaf: oxygen runs out first',r.includes('oxygen ran out first'),r);
+    for(const[v,e]of[['photo',{CO2:6,H2O:6,O2:6}],['resp',{CO2:6,H2O:6,O2:6}]]){const eq=async q=>ev(`(()=>{go('${v}');const q=${JSON.stringify(q)};document.querySelectorAll('[data-m]').forEach(s=>s.value=q[s.dataset.m]);$('check').click();return $('info').querySelector('.fb').textContent})()`);ok(`leaf: ${v} equation checks right`,(await eq(e)).startsWith('Balanced.'));ok(`leaf: ${v} equation checks wrong`,(await eq({...e,O2:5})).includes('Not balanced'))}}
+  ok(`leaf ${w}x${h}: no errors`,!p.errors.length,p.errors.slice(0,3));await p.close()}
+
+/* ---------- Build the Equation ---------- */
+for(const[w,h]of SIZES){const{p,ev,until}=await start('build-equation',{w,h});await p.shot(O+`eq-${w}.png`);ok(`equation ${w}x${h}: no sideways scrolling`,await ev('document.documentElement.scrollWidth<=innerWidth'),await ev('[document.documentElement.scrollWidth,innerWidth]'));
+  ok(`equation ${w}x${h}: workspace is on the screen`,await ev("(()=>{const r=$('stage').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.width>250})()"),await ev("(()=>{const r=$('stage').getBoundingClientRect();return [r.left,r.right,r.width]})()"));
+  if(w==1400){const at=(x,y)=>ev(`(()=>{const q=new DOMPoint(${x},${y}).matrixTransform($('stage').getScreenCTM());return [q.x,q.y]})()`),free=()=>until('!busy');
+    await p.drag(await at(120,240),await at(530,360));ok('equation: prediction comes first',(await ev("$('say').textContent")).includes('prediction first'));
+    const predict=n=>ev(`document.querySelectorAll('[data-p]').forEach(i=>i.value=${n});$('pOK').click()`);
+    const trial=async(need,outs)=>{for(const[k,n]of Object.entries(need))for(let i=0;i<n;i++)await ev(`act('in:${k}')`);await ev("$('go').click()");await free();for(const[k,n]of Object.entries(outs))for(let i=0;i<n;i++){await ev(`act('out:${k}')`);await free()}};
+    const record=()=>ev("(()=>{const b=start(),q=total(st().outs),l=left();for(const e of EL)for(const[k,o]of[['b',b],['p',q],['l',l]]){const i=document.querySelector(`[data-f=\"${k+e}\"]`);i.value=o[e];i.dispatchEvent(new Event('input',{bubbles:true}))}const y=document.querySelector('[data-f=y]');y.value=none(l)?'yes':'no';y.dispatchEvent(new Event('input',{bubbles:true}));$('rOK').click();return S.trials.length})()");
+    await predict(5);await p.drag(await at(120,240),await at(530,360));ok('equation: a molecule can be dragged in',await ev("S.photo.ins.CO2==1"),await ev('JSON.stringify(S.photo.ins)'));
+    await trial({CO2:5,H2O:6},{GLU:1,O2:6});ok('equation: 6CO₂ + 6H₂O leaves nothing over',await ev('none(left())'),await ev('JSON.stringify(left())'));await p.shot(O+'eq-built.png');
+    await ev("document.querySelector('[data-f=bC]').value='1';$('rOK').click()");ok('equation: a wrong count is caught',await ev("S.trials.length==0&&$('form').textContent.includes('Check the red boxes')"));ok('equation: trial recorded',await record()==1);
+    await ev("$('open').click()");ok('equation: notebook opens with the trial',await ev("$('note').open&&$('log').textContent.includes('6 CO₂')"),await ev("$('log').textContent"));
+    await ev("$('gMax').value='20';$('gMax').onchange({target:$('gMax')});$('gLab').value='Number of atoms';$('gLab').onchange({target:$('gLab')});[6,6,12,12,18,18].forEach((v,j)=>setBar(j,v));$('gCheck').click()");ok('equation: right graph is accepted',(await ev("$('gMsg').textContent")).includes('matches'),await ev("$('gMsg').textContent"));await p.shot(O+'eq-graph.png');
+    await ev("$('mB').value=$('mP').value='372';$('mB').oninput({target:$('mB')});$('mP').oninput({target:$('mP')});$('mCheck').click()");ok('equation: 372 g before and after',(await ev("$('mMsg').textContent")).includes('Both masses are right'),await ev("$('mMsg').textContent"));
+    await ev("for(const i of['cC','cE','cR'])$(i).value='x';$('close').click()");await p.sleep(100);ok('equation: every photosynthesis step is ticked',await ev('guide().every(g=>g[2])'),await ev('JSON.stringify(guide().filter(g=>!g[2]).map(g=>g[0]))'));
+    await ev("document.querySelector('[data-v=resp]').click()");await predict(6);await trial({GLU:1,O2:6},{CO2:6,H2O:6});ok('equation: respiration leaves nothing over',await ev('none(left())'));await record();ok('equation: second trial recorded',await ev('S.trials.length==2'));
+    await ev("document.querySelector('[data-v=o18]').click();act('run:water');act('run:co2')");await ev("$('oA').value=36;$('oB').value=32;$('oS').value='water';$('oN').value=12;$('oOK').click()");ok('equation: oxygen detective solved',await ev('S.o18.ok'));await p.shot(O+'eq-o18.png');
+    await ev("$('restart').click()");ok('equation: restart asks first',await ev('S.trials.length==2'));await ev("$('restart').click()");ok('equation: restart clears',await ev('S.trials.length==0'))}
+  ok(`equation ${w}x${h}: no errors`,!p.errors.length,p.errors.slice(0,3));await p.close()}
+
+/* ---------- Sprout's Secret Kitchen ---------- */
+for(const[w,h]of SIZES){const{p,ev,until}=await start('plant-story',{w,h}),act=a=>ev(`(()=>{const b=document.querySelector('[data-a="${a}"]');if(!b||b.disabled)return false;b.click();return true})()`);const n=await ev('STEPS.length');let stuck='',off=[];
+  for(let guard=0;guard<40;guard++){const i=await ev('idx'),s=await ev("({type:step().type,k:step().k,both:!!step().both,end:!!step().end})");await p.sleep(w==1400?500:120);if(w==1400||i%6==0)await p.shot(O+`sprout-${w}-${String(i).padStart(2,0)}.png`);
+    const fit=await ev("(()=>{const r=$('talk').getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1&&(!$('eq').children.length||[...$('eq').children].every(e=>{const q=e.getBoundingClientRect();return q.left>=-1&&q.right<=innerWidth+1}))})()");if(!fit)off.push(i);
+    if(s.end)break;
+    if(w==1400&&await ev("view=='scope'")){const z=await until('!camA&&cam.M==step().cam[0]',15000);ok(`sprout: microscope reaches ×${await ev('step().cam[0]')}`,z);await p.shot(O+`zoom-${i}.png`)}
+    if(s.both)await act('both:0');
+    else if(s.type=='pick'){for(const q of[1,0,2,4])await act('pick:'+q);await act('next')}
+    else if(s.type=='quiz'){await act('quiz:'+await ev('step().opts.findIndex(o=>o[2])'));if(!await ev("$('ui').querySelector('.yes')"))stuck+=' quiz'+i;await act('next')}
+    else if(s.type=='pour'){const b=await ev("(()=>{const r=document.querySelector('[data-a=pour]').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()");await p.drag(b,b,{up:false,hold:200});await until(`idx!=${i}||document.querySelector('[data-a=next]')`,15000);await p.up(...b);await act('next')}
+    else if(s.type=='lab'){await act('react');if(w==1400)ok(`sprout: ${s.k} explains what is missing`,/nothing/.test(await ev("$('say').textContent")),await ev("$('say').textContent"));for(const[m,c]of Object.entries(await ev(`RX.${s.k}.use`)))for(let j=0;j<c;j++)await act('add:'+m);await act('react');await until("document.querySelector('[data-a=next]')",15000);if(w==1400)ok(`sprout: ${s.k} makes the right amounts`,await ev(`Object.entries(RX.${s.k}.make).every(([m,c])=>mols.filter(q=>q.k==m&&q.made).length==c)`)&&/Perfect|Whoosh/.test(await ev("$('say').textContent")),await ev("$('say').textContent"));await act('next')}
+    else if(s.type=='tiles'){for(const t of await ev(`P.${s.k}.map(q=>q[0])`))await act('tile:'+t);if(!await ev("$('say').textContent.includes('You remembered it')"))stuck+=' tiles'+i;await act('next')}
+    else if(s.type=='mix'){for(let j=0;j<4;j++){await act('mix:'+await ev('MIX[round][1]'));await act('mixnext')}}
+    else await act('next');
+    if(await ev('idx')==i){stuck+=' step'+i;await ev(`go(${i+1})`)}}
+  ok(`sprout ${w}x${h}: the whole story can be finished`,!stuck&&await ev(`idx==${n-1}`),stuck);ok(`sprout ${w}x${h}: the speech bubble and equations fit`,!off.length,off);ok(`sprout ${w}x${h}: no errors`,!p.errors.length,p.errors.slice(0,3));await p.close()}
+console.log(O,fails?fails+' FAILED':'ALL PASSED');process.exit(fails);
