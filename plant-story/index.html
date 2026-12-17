@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprout's Secret Kitchen: photosynthesis and respiration</title>
+<!--
+SCIENCE NOTES FOR THE TEACHER
+- The leaf is drawn to scale in micrometres: palisade cells 23 x 76, chloroplast 6 x 2.8, mitochondrion 2 x 0.8. Real sizes vary.
+- Width of view = 180 mm / magnification (a x10 eyepiece with field number 18). At x400 that is 0.45 mm.
+- Molecules are drawn about 50 million times bigger (CO2 is about 0.33 nm long).
+- Water drops fall at 9.8 m/s2, taking the pot as 14 cm tall.
+SIMPLIFICATIONS
+- Only overall equations are shown. Real cells use many small steps and never a cloud of loose atoms.
+- All the O2 really comes from water, so the fuller equation uses 12 H2O and gives back 6 H2O.
+- Glucose is first split in the cytoplasm; the mitochondrion finishes the job. Sprout says this.
+- "About 30 ATP" is a modern estimate. Older books say 36 to 38.
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:18px/1.45 ui-rounded,"SF Pro Rounded","Segoe UI",Nunito,system-ui,sans-serif;color:#17352a;background:#0f211b}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;border:0;min-height:48px;border-radius:14px;padding:10px 18px}
+button:focus-visible{outline:4px solid #1667c7;outline-offset:3px}
+nav{position:fixed;left:16px;top:14px;display:flex;gap:4px;background:#0f211be6;border-radius:16px;padding:5px;z-index:2}
+nav button{background:none;color:#d5e6dc;font-size:15px;min-height:44px;padding:6px 13px;border-radius:12px}
+nav button[aria-current]{background:#ffc83d;color:#2b2100}
+nav button:focus-visible{outline-color:#fff}
+#talk{position:fixed;right:3vw;top:50%;transform:translateY(-50%);width:min(410px,37vw);background:#fff;border-radius:26px;padding:24px;box-shadow:0 12px 34px #0f211b66;outline:0;z-index:2}
+#talk::before{content:"";position:absolute;left:-23px;top:46%;border:13px solid transparent;border-left-width:0;border-right:24px solid #fff}
+#say{font-size:21px;line-height:1.38;font-weight:600;min-height:3.6em}
+#say p{margin:0 0 .5em}#say p:last-child{margin:0}
+#say small{display:block;font-size:16px;font-weight:500;color:#45604f;line-height:1.4}
+#ui{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.opt{background:#e4efdf;text-align:left;display:flex;align-items:center;gap:12px}
+.opt i{font-style:normal;font-size:25px;line-height:1}
+.opt:hover:not(:disabled){background:#d3e6cb}
+.opt:disabled{cursor:default}
+.yes{background:#bfe5b6!important}.yes::after{content:"✓";margin-left:auto;font-size:22px}
+.no{background:#f4dcd5!important}.no::after{content:"✗";margin-left:auto;font-size:20px}
+.main{background:#ffc83d;color:#2b2100;font-size:19px;min-height:54px}
+.main:hover{background:#ffb90f}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.add{background:#e4efdf;padding:12px 8px;line-height:1.25}
+.add:hover{background:#d3e6cb}
+.add b{display:block;font-size:22px}.add span{font-size:15px;font-weight:600}
+sub{font-size:.68em;line-height:0}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.tile{background:#e4efdf;font-size:21px}
+.tile:hover{background:#d3e6cb}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+#eq{position:fixed;left:0;display:flex;flex-direction:column;align-items:center;gap:8px;bottom:20px;z-index:1;pointer-events:none}
+.eq{background:#0f211bf0;color:#fff;border-radius:18px;padding:12px 20px;font-size:clamp(17px,2.15vw,31px);font-weight:700;display:flex;align-items:center;gap:.42em;white-space:nowrap}
+.eq,.eq sub{font-family:inherit}
+#say .eq{font-size:min(16px,1.42vw);padding:10px 8px;gap:.32em;margin:8px 0 12px;justify-content:center}
+#say .eq .ar small{color:#ffd970;font-size:.72em;font-weight:700;line-height:1}
+.eq .sl{border:2px dashed #8fb3a0;border-radius:10px;min-width:2.6em;min-height:1.5em;text-align:center;padding:0 .3em}
+.eq .sl.on{border-color:#ffc83d;background:#ffc83d33}
+.eq .ar{display:flex;flex-direction:column;align-items:center;line-height:1;font-size:.95em}
+.eq .ar small{font-size:.52em;color:#ffd970;margin-bottom:.1em}
+#mag{position:fixed;left:24px;top:82px;color:#fff;z-index:1;pointer-events:none;line-height:1.25;text-shadow:0 1px 4px #000}
+#mag b{display:block;font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums}
+#mag span{font-size:16px}
+[hidden]{display:none!important}
+@media(max-width:1100px) and (orientation:landscape){nav button{padding:6px 9px;font-size:14px}#talk{padding:18px}#say{font-size:18px}#mag b{font-size:28px}}
+@media(max-height:600px) and (orientation:landscape){#talk{max-height:94vh;overflow:auto}#talk::before{display:none}}
+@media(orientation:portrait){#talk{left:12px;right:12px;top:auto;bottom:12px;transform:none;width:auto;max-height:43vh;overflow:auto;padding:18px}#talk::before{display:none}#say{font-size:19px;min-height:0}nav{left:8px;right:8px;top:8px;justify-content:space-between}nav button{padding:6px 7px;font-size:13px}#eq{bottom:calc(43vh + 22px)}#say .eq{font-size:17px}.eq{font-size:clamp(13px,3vw,24px);padding:9px 12px}#mag{top:68px;left:14px}#mag b{font-size:26px}#mag span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" role="img" aria-label="Sprout the plant"></canvas>
+<nav aria-label="Chapters"></nav>
+<div id="mag" hidden><b></b><span></span></div>
+<div id="eq"></div>
+<section id="talk" tabindex="-1" aria-label="Sprout says"><div id="say" aria-live="polite"></div><div id="ui"></div></section>
+
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),TAU=Math.PI*2;
+let c=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),rnd=n=>{const v=Math.sin(n*127.1+11.7)*43758.5453;return v-Math.floor(v)};
+const img=n=>{const i=new Image();i.src=`img/${n}.webp`;return i},DAY=img('house-day'),NIGHT=img('house-night');
+
+/* ---------- chemistry ---------- */
+const ring=()=>{const a=[],at=(e,r,d,x=0,y=0)=>{const t=d*Math.PI/180,p=[e,x+r*Math.cos(t),y+r*Math.sin(t)];a.push(p);return p};
+  at('O',36,-30);for(const d of[30,90,150,210]){at('C',36,d);at('O',66,d-17);at('H',84,d-27);at('H',60,d+17)}
+  at('C',36,270);at('H',58,250);const k=at('C',70,288);at('H',22,195,k[1],k[2]);at('H',22,260,k[1],k[2]);const o=at('O',27,8,k[1],k[2]);at('H',22,20,o[1],o[2]);return a};
+const MOL={CO2:[['O',-25,0],['O',25,0],['C',0,0]],H2O:[['H',-16,13],['H',16,13],['O',0,-2]],O2:[['O',-12,0],['O',12,0]],GLU:ring()};
+const SIZE={CO2:42,H2O:30,O2:30,GLU:92};
+const F={CO2:'CO<sub>2</sub>',H2O:'H<sub>2</sub>O',O2:'O<sub>2</sub>',GLU:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>'};
+const NAME={CO2:'carbon dioxide',H2O:'water',O2:'oxygen',GLU:'glucose'};
+// amounts used and made for each glucose
+const RX={photo:{use:{CO2:6,H2O:6},make:{GLU:1,O2:6},max:{CO2:12,H2O:12}},resp:{use:{GLU:1,O2:6},make:{CO2:6,H2O:6},max:{GLU:2,O2:12}}};
+const runs=(k,have)=>Math.min(...Object.entries(RX[k].use).map(([m,n])=>Math.floor((have[m]||0)/n)));
+const tally=o=>{const t={C:0,H:0,O:0};for(const m in o)for(const[e]of MOL[m])t[e]+=o[m];return JSON.stringify(t)};
+console.assert(tally(RX.photo.use)==='{"C":6,"H":12,"O":18}'&&tally(RX.photo.use)===tally(RX.photo.make)&&tally(RX.resp.use)===tally(RX.resp.make)&&runs('photo',{CO2:5,H2O:9})===0&&runs('photo',{CO2:12,H2O:7})===1,'chemistry broken');
+
+/* ---------- the story: one idea and one action on each screen ---------- */
+const CH=['Meet Sprout','Zoom in','Make food','Use food','Remember'];
+let knew=false;
+const STEPS=[
+ {ch:0,view:'room',say:'Hi, I’m Sprout! Did you know that I make my own food?',both:['No way!','Yes, I knew that']},
+ {ch:0,view:'room',say:()=>(knew?'Clever you! ':'It’s true! ')+'It is called <b>photosynthesis</b>.<small>“Photo” means light. “Synthesis” means making.</small>',next:'Next'},
+ {ch:0,view:'room',type:'pick',say:'What do I need to make my food? Pick three.'},
+ {ch:0,view:'room',type:'quiz',show:'CO2',say:'Carbon dioxide is a gas in the air. It gets into my leaves through tiny holes. What is its formula?',opts:[
+   ['CO','That one is carbon monoxide, a poisonous gas. “Di” means two, so carbon <b>di</b>oxide has two oxygens: <b>CO<sub>2</sub></b>.'],
+   [F.CO2,'Yes! One carbon and two oxygens. “Di” means two.',1],
+   ['C<sub>2</sub>O','Nearly! The “di” goes with the oxygen, not the carbon. One carbon, two oxygens: <b>CO<sub>2</sub></b>.']]},
+ {ch:0,view:'room',type:'quiz',show:'H2O',say:'I drink water through my roots. What is the formula of water?',opts:[
+   [F.H2O,'Yes! Two hydrogens and one oxygen.',1],
+   ['HO<sub>2</sub>','Almost! Swap them round. Water has two hydrogens and one oxygen: <b>H<sub>2</sub>O</b>.'],
+   ['H<sub>2</sub>O<sub>2</sub>','Careful! That is hydrogen peroxide, which is used in bleach. Water has only one oxygen: <b>H<sub>2</sub>O</b>.']]},
+ {ch:0,view:'room',type:'pour',say:'All this talking makes me thirsty. Can you water me?'},
+ {ch:1,view:'room',say:'I make my food inside my leaves. Want to see where? We need a microscope.',next:'Look inside a leaf'},
+ {ch:1,view:'scope',cam:[40,0,72],say:'This is a thin slice of my leaf, seen from the side.<small>The leaf is only about 0.2 mm thick.</small>',next:'Zoom in to ×100'},
+ {ch:1,view:'scope',cam:[100,0,72],say:'Now you can see layers. The tall cells near the top catch the most light.<small>The tiny gaps at the bottom let carbon dioxide in. They are called stomata.</small>',next:'Zoom in to ×400',lab:[[-192,33,'Tall cells'],[92.5,168,'Gap (stoma)',1]]},
+ {ch:1,view:'scope',cam:[400,0,48],say:'See the green dots inside each cell? Those are <b>chloroplasts</b>.<small>Each one is about 6 micrometres long. About 12 in a line would fit across one hair.</small>',next:'Zoom in to ×20,000',lab:[[0,0,'This chloroplast']]},
+ {ch:1,view:'scope',cam:[20000,0,0],say:'Here is one chloroplast. <b>Photosynthesis happens inside it.</b><small>The green stacks hold chlorophyll, which traps light. A school microscope cannot show this. You need an electron microscope, and its pictures are coloured in later.</small>',next:'Go inside',lab:[[-.7,-.1,'Green stacks']]},
+ {ch:2,view:'photo',say:'We’re in! Those are molecules. Poke them!<small>They are drawn about 50 million times bigger. Something this small hardly feels gravity. It gets bumped around in every direction instead.</small>',next:'Let’s make food',seed:{CO2:2,H2O:2}},
+ {ch:2,view:'photo',type:'lab',k:'photo',say:'Add carbon dioxide and water. Then shine the light and see what happens.'},
+ {ch:2,view:'photo',keep:1,eq:['photo'],say:'You just made this happen! Read the big numbers aloud: <b>six, six, one, six</b>.<small>We don’t write the 1. It means one glucose.</small>',next:'I can remember that'},
+ {ch:2,view:'photo',keep:1,type:'tiles',k:'photo',say:'Now build it from memory. Tap the pieces in order.'},
+ {ch:3,view:'night',say:'It’s night. With no light, I can’t make food. But I’m still alive, so I still need energy.<small>My cells get it from glucose. This is called <b>cellular respiration</b>.</small>',next:'Next'},
+ {ch:3,view:'night',type:'quiz',say:'So when do my cells respire?',opts:[
+   ['Only at night','Lots of people think so! But my cells need energy every second, so they respire <b>all day and all night</b>.'],
+   ['Only in the day','Daytime is when I do photosynthesis. But my cells need energy every second, so they respire <b>all day and all night</b>.'],
+   ['All the time','Yes! Day and night, just like your cells. Photosynthesis is the one that needs light.',1]]},
+ {ch:3,view:'scope',cam:[400,0,48],say:'Back to the same cell. This time we want something even smaller, called a <b>mitochondrion</b>.<small>It is about 2 micrometres long. At ×400 it is only a speck.</small>',next:'Zoom in to ×60,000',lab:[[3.6,4.3,'Somewhere here']]},
+ {ch:3,view:'scope',cam:[60000,3.6,4.3],say:'Found it! This is where my cells release energy from food.<small>Glucose is first split in the jelly around it, called cytoplasm. The mitochondrion finishes the job. You have mitochondria too!</small>',next:'Go inside',lab:[[4.1,4.25,'Folds']]},
+ {ch:3,view:'resp',type:'lab',k:'resp',say:'Let’s use that food. Add glucose and oxygen, then release the energy. No light needed!'},
+ {ch:3,view:'resp',keep:1,eq:['photo','resp'],say:'Look what changed! What photosynthesis <b>makes</b>, respiration <b>uses</b>.<small>Photosynthesis takes light energy in. Respiration gives energy out, for living. The steps inside are different, so it is not just the same thing run backwards.</small>',next:'Got it'},
+ {ch:3,view:'resp',keep:1,type:'tiles',k:'resp',say:'Your turn. Build respiration from memory.'},
+ {ch:4,view:'room',grow:1,type:'mix',say:'Look, I grew! Last challenge. Which one am I doing?'},
+ {ch:4,view:'room',grow:1,end:1,say:()=>`You did it! I make food in my <b>chloroplasts</b>:${eqHTML('photo')}and release its energy in my <b>mitochondria</b>:${eqHTML('resp')}<small>The same atoms go round and round. Thanks for the help!</small>`,again:'Play again'}];
+
+const P={ // equation pieces: [id, html, side]
+ photo:[['a','6'+F.CO2,0],['b','6'+F.H2O,0],['l','light',1],['c',F.GLU,2],['d','6'+F.O2,2]],
+ resp:[['a',F.GLU,0],['b','6'+F.O2,0],['c','6'+F.CO2,2],['d','6'+F.H2O,2],['e','energy',2]]};
+const HINT={photo:['What two things go in? One comes from the air and one from my roots.','What gave me the energy to do it?','What came out? One is my food. The other is a gas you breathe.'],
+ resp:['What two things did you add this time? One is food. One is a gas.','','What came out? A gas, some water, and the thing every cell needs.']};
+const eqHTML=(k,fill=P[k].map(p=>p[1]),on=-1)=>{const s=i=>`<span class="${fill[i]?'':'sl'}${i==on?' on':''}">${fill[i]||''}</span>`;
+  return`<div class="eq">${s(0)}+${s(1)}`+(k=='photo'?`<span class="ar">${fill[2]?`<small>${fill[2]}</small>`:`<small class="sl${on==2?' on':''}" style="font-size:.6em">?</small>`}→</span>${s(3)}+${s(4)}`:`<span class="ar">→</span>${s(2)}+${s(3)}+${s(4)}`)+'</div>'};
+const MIX=[['I take in carbon dioxide and make glucose.','photo','Making glucose from carbon dioxide is photosynthesis.'],['I use glucose and oxygen to get energy.','resp','Using glucose to release energy is respiration.'],['I can only do this in the light.','photo','Only photosynthesis needs light.'],['I do this in my mitochondria.','resp','Mitochondria are for respiration. Chloroplasts are for photosynthesis.']];
+
+/* ---------- state ---------- */
+let idx=0,view='room',trans=null,cam={M:40,x:0,y:72},camA=null,T=0,talking=0;
+let mols=[],anim=null,beam=0,beamTo=0,sparks=[],sun=0,sunTo=0,water=0,pour=false,pourTo=0,drops=[],gas=0,showMol=null,grow=0,leave=0,ptr=null,round=0,timer=0;
+const step=()=>STEPS[idx],isLab=v=>v=='photo'||v=='resp';
+function speak(h){$('say').innerHTML=h;talking=1.6}
+function ui(h){const had=$('ui').contains(document.activeElement);$('ui').innerHTML=h;if(had)$('talk').focus({preventScroll:true})}
+const btn=(t,act,cls='main')=>`<button class="${cls}" data-a="${act}">${t}</button>`;
+
+function go(i){clearTimeout(timer);const was=view,s=STEPS[idx=i];
+  view=s.view;if(was!=view)trans={from:was,t:calm?1:0};
+  if(s.cam){const[M,x,y]=s.cam;if(was!='scope')cam={M:M/(s.ch==1?5:1),x,y};camA=calm?null:{a:{...cam},b:{M,x,y},t:0};if(calm)cam={M,x,y}}
+  if(isLab(view)&&!s.keep){mols=[];anim=null;sparks=[];beam=beamTo=0;leave=0;for(const k in s.seed||{})for(let n=0;n<s.seed[k];n++)spawn(k)}
+  if(s.grow&&calm)grow=1;if(!s.grow)grow=0;
+  drops=[];pour=false;pourTo=0;showMol=null;water=i<6?0:1;if(i<2){sunTo=gas=0}else if(s.view=='room'&&i>2)sunTo=1;
+  speak(typeof s.say=='function'?s.say():s.say);
+  $('eq').innerHTML=(s.eq||[]).map(k=>eqHTML(k)).join('');
+  for(const[n,b]of[...document.querySelectorAll('nav button')].entries())b.toggleAttribute('aria-current',n==s.ch);
+  cv.setAttribute('aria-label',{room:'Sprout, a potted plant with a friendly face, by a sunny window',night:'Sprout by the window at night',scope:'A leaf seen through a microscope',photo:'Molecules moving inside a chloroplast',resp:'Molecules moving inside a mitochondrion'}[view]);
+  if(s.both)ui(s.both.map((t,n)=>btn(t,'both:'+n,n?'main':'main')).join(''));
+  else if(s.type=='pick')pickUI();
+  else if(s.type=='quiz')ui(s.opts.map((o,n)=>btn(`<span>${o[0]}</span>`,'quiz:'+n,'opt')).join(''));
+  else if(s.type=='pour')ui(btn('💧 Hold to pour','pour'));
+  else if(s.type=='lab')labUI();
+  else if(s.type=='tiles'){s.fill=[];tilesUI()}
+  else if(s.type=='mix'){round=0;mixUI()}
+  else ui(s.end?btn(s.again,'restart'):btn(s.next,'next'))}
+const nextBtn=(t='Next')=>btn(t,'next');
+
+/* pick the three ingredients */
+const PICK=[['☀️','Sunlight',1,'Yes! Light gives me the energy to make food.'],['🪨','Soil',0,'Soil gives me minerals and holds me up, but it isn’t my food. I make that myself!'],['💧','Water',1,'Yes! My roots soak it up from the soil.'],['🍕','Pizza',0,'Ha! I don’t have a tummy. Keep that one for you.'],['💨','Carbon dioxide',1,'Yes! It comes from the air. You breathe some out every time you talk to me.']];
+let picked=[];
+function pickUI(){picked=[];ui(PICK.map((p,n)=>btn(`<i>${p[0]}</i>${p[1]}`,'pick:'+n,'opt')).join(''))}
+function pick(n,b){const p=PICK[n];b.disabled=true;b.classList.add(p[2]?'yes':'no');speak(p[3]);
+  if(p[2]){picked.push(n);if(n==0)sunTo=1;if(n==4)gas=1;if(picked.length==3){speak(p[3]+' That’s all three!');$('ui').innerHTML=nextBtn();$('ui').firstChild.focus({preventScroll:true})}}}
+function quiz(n){const o=step().opts;speak(o[n][1]);const b=[...$('ui').children];b.forEach((x,i)=>{x.disabled=true;if(o[i][2])x.classList.add('yes');else if(i==n)x.classList.add('no')});
+  showMol=step().show||null;$('ui').insertAdjacentHTML('beforeend',nextBtn());$('ui').lastChild.focus({preventScroll:true})}
+
+/* make and use food */
+const have=k=>mols.filter(m=>m.k==k&&!m.made).length;
+function labUI(){const k=step().k,r=RX[k];
+  ui(`<div class="row">${Object.keys(r.use).map(m=>`<button class="add" data-a="add:${m}"><b>+ ${F[m]}</b><span>${NAME[m]}: ${have(m)}</span></button>`).join('')}</div>`+btn(k=='photo'?'☀️ Shine the light':'⚡ Release the energy','react'))}
+function addMol(m){if(anim)return;const k=step().k;if(have(m)>=RX[k].max[m])return speak(`That’s plenty of ${NAME[m]}! It’s getting crowded in here.`);
+  spawn(m);const s=document.querySelector(`[data-a="add:${m}"] span`);if(s)s.textContent=`${NAME[m]}: ${have(m)}`}
+const list=a=>a.join(' and ');
+function react(){if(anim)return;const k=step().k,r=RX[k],got={};for(const m in r.use)got[m]=have(m);
+  const n=runs(k,got);if(k=='photo'){beamTo=1;clearTimeout(timer);if(!n)timer=setTimeout(()=>beamTo=0,2600)}
+  if(!n){const none=Object.values(got).every(v=>!v),miss=Object.keys(r.use).filter(m=>got[m]<r.use[m]).map(m=>`<b>${r.use[m]-got[m]} more ${F[m]}</b>`);
+    if(none)return speak(k=='photo'?'Ooh, lovely light! But I have nothing to build with. Add some carbon dioxide and water.':'There is nothing to use yet. Add some glucose and oxygen.');
+    return speak(k=='photo'?`The light is on, but I can’t finish a glucose yet. I need ${list(miss)}.<small>One glucose has 6 carbons, 12 hydrogens and 6 oxygens.</small>`:`Not enough yet. To use up one whole glucose I need ${list(miss)}.`)}
+  speak(k=='photo'?'Here we go! Watch the atoms swap places…':'Here we go! Watch the atoms come apart and join up again…');ui('');
+  const used=[],cnt={};for(const m of[...mols])if(!m.made&&r.use[m.k]&&(cnt[m.k]||0)<r.use[m.k]*n){cnt[m.k]=(cnt[m.k]||0)+1;used.push(m)}
+  mols=mols.filter(m=>!used.includes(m));
+  const A=area(),out=[];let q=0;for(const m in r.make)for(let i=0;i<r.make[m]*n;i++){const big=m=='GLU',tot=k=='photo'?6*n:12*n,a=TAU*(q+.5)/tot,ex=A.w*.36,ey=A.h*.31;if(!big)q++;
+    out.push({k:m,made:1,x:big?A.x+(n>1?(i-.5)*200*A.u:0):A.x+Math.cos(a)*ex,y:big?A.y:A.y+Math.sin(a)*ey,vx:0,vy:0,a:0,va:0})}
+  const pos=m=>MOL[m.k].map(([e,x,y])=>{const g=A.u*1.25,C=Math.cos(m.a),S=Math.sin(m.a);return{e,x:m.x+(x*C-y*S)*g,y:m.y+(x*S+y*C)*g}});
+  const from=used.flatMap(pos),to=out.flatMap(pos),atoms=to.map(t=>{const i=from.findIndex(f=>f.e==t.e);return{e:t.e,a:from.splice(i,1)[0],b:t}});
+  anim={atoms,out,t:calm?1:0,done(){mols.push(...out);leave=T+5;labDone(k,n,got)}}}
+function labDone(k,n,got){const r=RX[k],extra=Object.keys(r.use).filter(m=>got[m]>r.use[m]*n).map(m=>`<b>${got[m]-r.use[m]*n} ${F[m]}</b>`),what=n>1?'two glucose':'one glucose';
+  if(k=='photo')speak(extra.length?`I made ${what}! But ${list(extra)} had no partners, so I couldn’t use them.<small>They just wait here until more arrives. Extra of one thing doesn’t make more food.</small>`:`Perfect! ${n>1?'Two glucose':'One glucose'} and nothing left over.<small>The oxygen drifts out of my leaves. It’s the gas you breathe in.</small>`);
+  else{for(let i=0;i<30*n;i++){const a=TAU*rnd(i+3),A=area();sparks.push({x:A.x,y:A.y,vx:Math.cos(a)*(90+rnd(i)*210),vy:Math.sin(a)*(90+rnd(i+50)*210),l:4.5+rnd(i)*2,t:i%5==0?'ATP':''})}
+    speak(`Whoosh! Energy! My cells catch it in about ${30*n} tiny packets called <b>ATP</b>.${extra.length?` I still have ${list(extra)} left over for later.`:''}<small>The rest spreads out as heat. Carbon dioxide and water are left behind.</small>`)}
+  ui(btn('Show me the equation','next')+btn('Try different amounts','retry','opt'))}
+
+/* rebuild the equation */
+function tilesUI(){const s=step(),p=P[s.k],f=s.fill,html=p.map((x,i)=>f[i]&&p.find(z=>z[0]==f[i])[1]),on=p.findIndex((x,i)=>!f[i]);
+  $('eq').innerHTML=eqHTML(s.k,html,on);
+  if(on<0){const r=s.k=='photo'?'six, six, one, six':'one, six, six, six';speak(`You remembered it! Say the numbers once more: <b>${r}</b>.`);ui(nextBtn());return}
+  const order=s.k=='photo'?[3,1,4,0,2]:[2,4,0,3,1];
+  ui(`<div class="tiles">${order.filter(i=>!f.includes(p[i][0])).map(i=>btn(p[i][1],'tile:'+p[i][0],'tile')).join('')}</div>`)}
+function tile(id,b){const s=step(),p=P[s.k],on=p.findIndex((x,i)=>!s.fill[i]),t=p.find(x=>x[0]==id);
+  if(t[2]!=p[on][2]){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return speak('Not that one yet. '+HINT[s.k][p[on][2]])}
+  s.fill[on]=id;const left=p.length-s.fill.filter(Boolean).length;speak(left?['Yes! Keep going.','Nice one!','That’s it!'][left%3]:'');tilesUI()}
+function mixUI(){speak(`${round?'':'Look, I grew! Last challenge. '}Which one am I doing?<p></p><p>“${MIX[round][0]}”</p>`);ui(btn('Photosynthesis','mix:photo','opt')+btn('Respiration','mix:resp','opt'))}
+function mix(a){const m=MIX[round],ok=a==m[1];speak((ok?'Yes! ':'Not this time. ')+m[2]);[...$('ui').children].forEach(x=>{x.disabled=true;const k=x.dataset.a.slice(4);if(k==m[1])x.classList.add('yes');else if(k==a)x.classList.add('no')});
+  $('ui').insertAdjacentHTML('beforeend',btn('Next','mixnext'));$('ui').lastChild.focus({preventScroll:true})}
+
+$('ui').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const[a,v]=b.dataset.a.split(':');
+  if(a=='next')go(idx+1);else if(a=='both'){knew=v=='1';go(1)}else if(a=='pick')pick(+v,b);else if(a=='quiz')quiz(+v);
+  else if(a=='add')addMol(v);else if(a=='react')react();else if(a=='retry')go(idx);else if(a=='tile')tile(v,b);
+  else if(a=='mix')mix(v);else if(a=='mixnext'){if(++round<MIX.length)mixUI();else go(idx+1)}
+  else if(a=='restart')go(0);else if(a=='pour'&&e.detail==0)pourTo=T+.8};
+$('ui').onpointerdown=e=>{if(e.target.closest('[data-a=pour]')){pour=true;e.preventDefault()}};
+addEventListener('pointerup',()=>pour=false);addEventListener('pointercancel',()=>pour=false);
+document.querySelector('nav').innerHTML=CH.map((t,n)=>`<button data-c="${n}">${t}</button>`).join('');
+document.querySelector('nav').onclick=e=>{const n=e.target.dataset.c;if(n)go(STEPS.findIndex(s=>s.ch==n))};
+cv.onpointermove=cv.onpointerdown=e=>ptr={x:e.clientX,y:e.clientY,t:T};cv.onpointerleave=()=>ptr=null;
+
+/* ---------- layout: the picture fills the space beside (or above) the speech bubble ---------- */
+let W=0,H=0,tall=false,A0={};
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);tall=H>W;
+  const right=tall?W:W-Math.min(410,W*.37)-W*.03-20,bottom=tall?H*.56:H,top=66;
+  A0={x:right/2,y:(top+bottom)/2,w:right,h:bottom-top,top,bottom};A0.u=clamp(Math.min(A0.w/720,A0.h/640),.42,1.25);$('eq').style.width=right+'px'}
+const area=()=>A0;addEventListener('resize',size);size();
+
+/* ---------- atoms ---------- */
+const COL={C:['#6b747c','#22282d','#fff'],H:['#ffffff','#c5ced2','#20312a'],O:['#f0655c','#a91d18','#fff']},RAD={C:13,H:9.5,O:13},SPR={};
+for(const e in COL){const s=document.createElement('canvas');s.width=s.height=112;const x=s.getContext('2d'),r=RAD[e]*4,g=x.createRadialGradient(40,36,3,56,56,r);g.addColorStop(0,COL[e][0]);g.addColorStop(1,COL[e][1]);x.fillStyle=g;x.beginPath();x.arc(56,56,r,0,TAU);x.fill();x.lineWidth=3;x.strokeStyle='#0006';x.stroke();x.fillStyle=COL[e][2];x.font='700 46px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(e,56,59);SPR[e]=s}
+const atom=(e,x,y,k)=>{const r=14*k;c.drawImage(SPR[e],x-r,y-r,r*2,r*2)};
+function molecule(k,x,y,a,g){const C=Math.cos(a),S=Math.sin(a);for(const[e,p,q]of MOL[k])atom(e,x+(p*C-q*S)*g,y+(p*S+q*C)*g,g)}
+let seed=1;
+function spawn(k){const A=area(),s=rnd(seed++)<.5?-1:1;mols.push({k,x:A.x+s*A.w*.43,y:A.y+(rnd(seed++)-.5)*A.h*.5,vx:-s*(120+rnd(seed++)*160),vy:(rnd(seed++)-.5)*120,a:k=='GLU'?0:rnd(seed++)*TAU,va:rnd(seed++)-.5})}
+// Molecules: random kicks from invisible neighbours, drag, and a soft push when two meet. No gravity at this scale.
+function moveMols(dt){const A=area(),g=A.u*1.25,low=$('eq').children.length?90:0;
+  for(const m of mols){const heavy=m.k=='GLU'?.35:1,j=calm?60:520;m.vx+=(Math.random()-.5)*j*heavy*dt*8;m.vy+=(Math.random()-.5)*j*heavy*dt*8;
+    if(ptr&&T-ptr.t<.25){const dx=m.x-ptr.x,dy=m.y-ptr.y,d=Math.hypot(dx,dy)||1,R=110*g;if(d<R){m.vx+=dx/d*(1-d/R)*5200*dt;m.vy+=dy/d*(1-d/R)*5200*dt}}
+    for(const o of mols)if(o!==m){const dx=m.x-o.x,dy=m.y-o.y,d=Math.hypot(dx,dy)||1,R=(SIZE[m.k]+SIZE[o.k])*g;if(d<R){const f=(1-d/R)*1500*dt*(m.k=='GLU'?.3:1);m.vx+=dx/d*f;m.vy+=dy/d*f}}
+    const out=m.made&&m.k!='GLU'&&leave&&T>leave;
+    if(out){const dx=m.x-A.x,dy=m.y-A.y,d=Math.hypot(dx,dy)||1;m.vx+=dx/d*260*dt;m.vy+=dy/d*260*dt}
+    else{const r=SIZE[m.k]*g,w=A.w/2-r-14,h=A.h/2-r-10;const ox=m.x-A.x,oy=m.y-A.y;if(ox<-w)m.vx+=(-w-ox)*14*dt;if(ox>w)m.vx+=(w-ox)*14*dt;if(oy<-h)m.vy+=(-h-oy)*14*dt;if(oy>h-low)m.vy+=(h-low-oy)*14*dt}
+    const dr=Math.exp(-1.5*dt);m.vx*=dr;m.vy*=dr;m.x+=m.vx*dt;m.y+=m.vy*dt;if(m.k!='GLU'){m.va+=(Math.random()-.5)*3*dt;m.a+=m.va*dt}else m.a=Math.sin(T*.5)*.06}
+  mols=mols.filter(m=>!m.made||m.k=='GLU'||Math.abs(m.x-A.x)<A.w/2+60&&Math.abs(m.y-A.y)<A.h/2+110)}
+function drawLab(v){const A=area(),P1=v=='photo';
+  const g=c.createRadialGradient(A.x,A.y,40,A.x,A.y,Math.max(W,H)*.75);if(P1){g.addColorStop(0,'#a9d98c');g.addColorStop(.55,'#5fa758');g.addColorStop(1,'#1f5c3a')}else{g.addColorStop(0,'#ffdcb0');g.addColorStop(.55,'#ee9d60');g.addColorStop(1,'#8e3f1e')}
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  if(P1){for(const[x,y,n]of[[.1,.99,7],[.34,1.03,5],[.66,1.03,6],[.93,.98,8],[.02,.36,4],[.98,.32,4]])for(let i=0;i<n;i++){const w=A.w*.17,X=A.w*x-w/2,Y=A.bottom*y-i*17;c.beginPath();c.roundRect(X,Y,w,14,7);c.fillStyle=`rgba(26,94,48,${.55+i*.03})`;c.fill();c.fillStyle='#ffffff1f';c.fillRect(X+8,Y+2,w-16,2.5)}}
+  else{c.lineCap='round';for(const[x,d]of[[.07,1],[.3,-1],[.52,1],[.74,-1],[.94,1]])for(const[w,s]of[[38,'#a4481f'],[24,'#f6b27c']]){c.lineWidth=w;c.strokeStyle=s;c.globalAlpha=.75;const y=d>0?A.top-70:A.bottom+50,l=d*A.h*.24;c.beginPath();c.moveTo(A.w*x,y);c.quadraticCurveTo(A.w*x+26,y+l*.5,A.w*x,y+l);c.stroke()}c.globalAlpha=1}
+  if(beam>.01){c.save();c.globalAlpha=beam;const l=c.createLinearGradient(0,0,A.w*.8,A.bottom);l.addColorStop(0,'#fff7b8cc');l.addColorStop(1,'#fff7b811');c.fillStyle=l;c.beginPath();c.moveTo(-40,-40);c.lineTo(A.w*.75,-40);c.lineTo(A.w*1.02,A.bottom);c.lineTo(A.w*.12,A.bottom);c.fill();
+    c.strokeStyle='#fffbe0';c.lineWidth=4;for(let i=0;i<16;i++){const p=(T*.9+rnd(i))%1,x=A.w*(.02+rnd(i+20)*.66)+p*A.w*.28,y=p*A.bottom;c.beginPath();c.moveTo(x,y);c.lineTo(x+8,y+26);c.stroke()}c.restore()}
+  const g1=A.u*1.25;for(const m of mols)molecule(m.k,m.x,m.y,m.a,g1);
+  if(anim){const t=anim.t,p=ease(clamp(t,0,1));if(t<1){const gl=c.createRadialGradient(A.x,A.y,5,A.x,A.y,230*A.u);gl.addColorStop(0,'#fffbd0'+(Math.round(150*Math.sin(Math.PI*p)).toString(16).padStart(2,'0')));gl.addColorStop(1,'#fffbd000');c.fillStyle=gl;c.fillRect(0,0,W,H)}
+    for(const o of anim.atoms){const s=Math.sin(Math.PI*p)*.55,x=lerp(lerp(o.a.x,o.b.x,p),A.x,s),y=lerp(lerp(o.a.y,o.b.y,p),A.y,s),an=Math.sin(Math.PI*p)*1.1,dx=x-A.x,dy=y-A.y;atom(o.e,A.x+dx*Math.cos(an)-dy*Math.sin(an),A.y+dx*Math.sin(an)+dy*Math.cos(an),g1)}}
+  c.textAlign='center';c.textBaseline='middle';for(const s of sparks){c.globalAlpha=clamp(s.l,0,1);c.fillStyle='#ffe04a';c.strokeStyle='#8a5200';c.lineWidth=2;c.beginPath();c.arc(s.x,s.y,s.t?21:7,0,TAU);c.fill();c.stroke();if(s.t){c.fillStyle='#3a2300';c.font='800 14px system-ui';c.fillText(s.t,s.x,s.y+1)}}c.globalAlpha=1;
+  for(const m of mols)if(m.made&&m.k=='GLU')tag('Glucose',m.x,m.y+112*g1)}
+function tag(t,x,y){c.font='700 18px ui-rounded,system-ui';const w=c.measureText(t).width+22;c.fillStyle='#0f211be6';c.beginPath();c.roundRect(x-w/2,y-16,w,32,10);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y+1)}
+
+/* ---------- the leaf, in micrometres. The chosen chloroplast is at 0,0 ---------- */
+const MITO=[3.6,4.3,.28];
+function chloro(x,y,a,s,n){c.save();c.translate(x,y);c.rotate(a);
+  c.beginPath();c.ellipse(0,0,3,1.4,0,0,TAU);
+  if(s<25){c.fillStyle=`rgb(${48+rnd(n)*22},${128+rnd(n+1)*26},52)`;c.fill();c.restore();return}
+  c.fillStyle='#8ccb72';c.fill();c.lineWidth=.07;c.strokeStyle='#2c6b38';c.stroke();c.beginPath();c.ellipse(0,0,2.88,1.29,0,0,TAU);c.lineWidth=.04;c.stroke();c.clip();
+  c.strokeStyle='#3c8a49';c.lineWidth=.04;for(const q of[-.55,-.15,.25,.62]){c.beginPath();c.moveTo(-2.6,q*.6);c.quadraticCurveTo(0,q*1.15,2.6,q*.6);c.stroke()}
+  for(const[gx,gy,n2]of[[-2.1,0,5],[-1.45,.34,6],[-1.4,-.5,5],[-.7,-.12,8],[-.1,.62,6],[0,-.68,6],[.65,.08,8],[1.3,.52,5],[1.35,-.42,6],[2.05,.05,5]])for(let i=0;i<n2;i++){c.beginPath();c.roundRect(gx-.24,gy+(i-n2/2)*.075,.48,.055,.027);c.fillStyle='#1d6a36';c.fill()}
+  c.fillStyle='#f6f3df';c.beginPath();c.ellipse(.62,-.82,.3,.16,.2,0,TAU);c.fill();c.restore()}
+function mito(s){const[x,y,a]=MITO;c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.roundRect(-1,-.4,2,.8,.4);c.fillStyle='#e0854a';c.fill();
+  if(s>60){c.lineWidth=.03;c.strokeStyle='#7c3413';c.stroke();c.beginPath();c.roundRect(-.94,-.34,1.88,.68,.34);c.fillStyle='#f9c493';c.fill();c.lineWidth=.022;c.stroke();c.lineCap='round';for(let i=0;i<9;i++){const X=-.72+i*.18,d=i%2?1:-1,l=.42+rnd(i)*.1;for(const[w,k]of[[.085,'#7c3413'],[.045,'#e79a62']]){c.lineWidth=w;c.strokeStyle=k;c.beginPath();c.moveTo(X,d*.34);c.lineTo(X+.03,d*(.34-l));c.stroke()}}}
+  c.restore()}
+function section(s,cx,cy,D){const x0=cx-D/2,x1=cx+D/2,y0=cy-D/2,y1=cy+D/2,see=(a,b)=>b>y0&&a<y1,dots=s>.28,lw=Math.max(.5,.7/s)*(s>25?.5:1);
+  c.fillStyle='#e9f0cf';c.fillRect(x0,-28,D,203);c.lineWidth=lw;
+  if(see(-32,-6)){for(let k=Math.floor(x0/36);k*36<x1;k++){c.beginPath();c.roundRect(k*36,-28,36,21,4);c.fillStyle='#f4f6e2';c.fill();c.strokeStyle='#8ea66c';c.stroke()}c.fillStyle='#d9cf8a';c.fillRect(x0,-31,D,3)}
+  if(see(-7,73))for(let k=Math.floor((x0-12)/24);k*24-12<x1;k++){const X=k*24;c.beginPath();c.roundRect(X-11.5,-5,23,76,7);c.fillStyle=dots?'#cfe8ab':'#86b95f';c.fill();c.strokeStyle='#5d8a45';c.stroke();if(!dots)continue;
+    c.beginPath();c.roundRect(X-4.8,11,9.6,48,4.5);c.fillStyle='#e8f4da';c.fill();c.beginPath();c.arc(X+3,34+rnd(k)*12,3.4,0,TAU);c.fillStyle='#b9a3c9';c.fill();
+    chloro(X,0,0,s,k);for(let i=0;i<8;i++){const j=k*20+i;chloro(X-8.3,10+i*6.9+rnd(j)*.6,Math.PI/2+(rnd(j+5)-.5)*.2,s,j);chloro(X+8.3,10.5+i*6.9+rnd(j+9)*.6,Math.PI/2+(rnd(j+7)-.5)*.2,s,j+3)}chloro(X,66,.05,s,k+9)}
+  if(see(72,162))for(let r=0;r<3;r++)for(let k=Math.floor((x0-30)/32);k*32-30<x1;k++){const j=k*7+r*131,X=k*32+(r%2)*15+rnd(j)*7,Y=88+r*28+rnd(j+1)*5,R=12.5+rnd(j+2)*3;c.beginPath();c.ellipse(X,Y,R,R*.85,rnd(j+3)*3,0,TAU);c.fillStyle=dots?'#d6ebb6':'#a5cc80';c.fill();c.strokeStyle='#6f9a54';c.stroke();if(dots)for(let i=0;i<6;i++){const a=i/6*TAU+rnd(j);chloro(X+Math.cos(a)*(R-3.6),Y+Math.sin(a)*(R*.85-3.4),a+Math.PI/2,s,j+i)}}
+  if(see(158,178))for(let k=Math.floor(x0/37);k*37<x1;k++){const X=k*37;if(((k%4)+4)%4==2){c.fillStyle='#f7f8ee';c.fillRect(X-1,160,38,16);for(const d of[-1,1]){c.beginPath();c.ellipse(X+18.5+d*9.5,168,7,8,0,0,TAU);c.fillStyle='#a4d07c';c.fill();c.strokeStyle='#5d8a45';c.stroke()}}else{c.beginPath();c.roundRect(X,160,37,15,4);c.fillStyle='#f4f6e2';c.fill();c.strokeStyle='#8ea66c';c.stroke()}}
+  if(s>4)mito(s)}
+function drawScope(){const A=area(),R=Math.min(A.w*.46,(A.h-70)/2),cy=A.y-12,D=180000/cam.M,s=2*R/D;
+  c.fillStyle='#0f211b';c.fillRect(0,0,W,H);c.save();c.beginPath();c.arc(A.x,cy,R,0,TAU);c.clip();c.fillStyle='#f7f8ee';c.fillRect(A.x-R,cy-R,2*R,2*R);
+  c.translate(A.x,cy);c.scale(s,s);c.translate(-cam.x,-cam.y);section(s,cam.x,cam.y,D);c.restore();
+  const v=c.createRadialGradient(A.x,cy,R*.72,A.x,cy,R);v.addColorStop(0,'#0000');v.addColorStop(1,'#0007');c.fillStyle=v;c.beginPath();c.arc(A.x,cy,R,0,TAU);c.fill();c.strokeStyle='#42534b';c.lineWidth=9;c.stroke();
+  const len=[1000,500,200,100,50,20,10,5,2,1,.5].find(l=>l<=D*.3),w=len*s,by=cy+R+30;c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(A.x-w/2,by-7);c.lineTo(A.x-w/2,by);c.lineTo(A.x+w/2,by);c.lineTo(A.x+w/2,by-7);c.stroke();c.fillStyle='#fff';c.font='700 16px ui-rounded,system-ui';c.textAlign='left';c.textBaseline='middle';c.fillText(len>=1000?'1 mm':len+' micrometres',A.x+w/2+12,by-3);
+  if(!camA)for(const[x,y,t,under]of step().lab||[]){const X=A.x+(x-cam.x)*s,Y=cy+(y-cam.y)*s,r=(t=='This chloroplast'?16:t=='Somewhere here'?20:9)+Math.sin(T*4)*2*!calm;c.lineWidth=5;c.strokeStyle='#0f211b';c.beginPath();c.arc(X,Y,r,0,TAU);c.stroke();c.lineWidth=2.5;c.strokeStyle='#ffc83d';c.stroke();tag(t,X,under?Y+r+24:Y-r-24)}
+  $('mag').firstChild.textContent='×'+(cam.M<1000?Math.round(cam.M):Math.round(cam.M/100)*100).toLocaleString('en');$('mag').lastChild.textContent=cam.M<=1000?'school microscope':'electron microscope'}
+
+/* ---------- Sprout: units are drawn 400 tall, from the bottom of the pot ---------- */
+const LEAVES=[[-205,-1,105,-.12],[-222,1,112,-.2],[-262,-1,98,-.42],[-280,1,95,-.5],[-318,-1,74,-.8],[-326,1,72,-.85]],NEW=[[-240,1,82,.06],[-296,-1,80,-.55]];
+const PX=110/.14; // the 110-unit pot stands for 14 cm
+function leaf(y,d,l,a,sw,k=1){if(k<.02)return;c.save();c.translate(Math.sin(y/90)*5,y);c.scale(d*k,k);c.rotate(a+sw);const g=c.createLinearGradient(0,-22,0,24);g.addColorStop(0,'#7cc95a');g.addColorStop(1,'#2f8a41');
+  c.beginPath();c.moveTo(0,0);c.bezierCurveTo(l*.25,-l*.42,l*.75,-l*.36,l,0);c.bezierCurveTo(l*.75,l*.26,l*.3,l*.3,0,0);c.fillStyle=g;c.fill();c.strokeStyle='#d6f0b4aa';c.lineWidth=2.2;c.beginPath();c.moveTo(4,0);c.quadraticCurveTo(l*.5,-l*.08,l*.93,0);for(const q of[.3,.5,.7]){c.moveTo(l*q,-l*.04);c.lineTo(l*(q+.13),-l*.2);c.moveTo(l*q,-l*.04);c.lineTo(l*(q+.13),l*.11)}c.stroke();c.restore()}
+function sprout(night){const sw=calm?0:Math.sin(T*1.3)*.025;
+  c.fillStyle='#0004';c.beginPath();c.ellipse(34,-3,104,13,0,0,TAU);c.fill();
+  c.strokeStyle='#4d9a45';c.lineWidth=11;c.lineCap='round';c.beginPath();c.moveTo(0,-100);c.bezierCurveTo(-9,-180,10,-250,0,-335);c.stroke();
+  LEAVES.forEach((q,i)=>leaf(...q,sw*(1+i*.3)));NEW.forEach(q=>leaf(...q,sw,ease(grow)));
+  if(grow>.3){const k=ease(clamp((grow-.3)/.7,0,1));c.save();c.translate(0,-345);c.scale(k,k);for(let i=0;i<8;i++){c.rotate(TAU/8);c.fillStyle='#ff9fb8';c.beginPath();c.ellipse(0,-21,10,17,0,0,TAU);c.fill()}c.fillStyle='#ffc83d';c.beginPath();c.arc(0,0,12,0,TAU);c.fill();c.restore()}
+  c.fillStyle='#c9653a';c.beginPath();c.ellipse(0,-5,74,9,0,0,TAU);c.fill();
+  const g=c.createLinearGradient(-62,0,62,0);g.addColorStop(0,'#f09a68');g.addColorStop(1,'#b9512a');c.fillStyle=`rgb(${lerp(122,66,water)},${lerp(84,42,water)},${lerp(56,28,water)})`;c.beginPath();c.ellipse(0,-108,58,10,0,0,TAU);c.fill();
+  c.fillStyle=g;c.beginPath();c.moveTo(-60,-98);c.lineTo(60,-98);c.lineTo(45,-4);c.quadraticCurveTo(0,6,-45,-4);c.fill();
+  c.beginPath();c.moveTo(-67,-108);c.ellipse(0,-108,67,12,0,Math.PI,0,true);c.lineTo(65,-88);c.quadraticCurveTo(0,-72,-65,-88);c.closePath();c.fill();
+  const bl=!calm&&(T%4.3)<.14;c.fillStyle='#2a1710';for(const d of[-1,1]){c.beginPath();c.ellipse(d*19,-53,6.5,night&&bl||bl?1:8.5,0,0,TAU);c.fill();if(!bl){c.fillStyle='#fff';c.beginPath();c.arc(d*19+2,-56,2.4,0,TAU);c.fill();c.fillStyle='#2a1710'}c.fillStyle='#ffffff30';c.beginPath();c.ellipse(d*33,-41,7,4.5,0,0,TAU);c.fill();c.fillStyle='#2a1710'}
+  const o=talking>0&&!calm?Math.abs(Math.sin(T*11))*7:0;c.beginPath();if(o>1.5){c.ellipse(0,-36,8,2+o,0,0,TAU);c.fill()}else{c.strokeStyle='#2a1710';c.lineWidth=3.5;c.arc(0,-43,10,.25,Math.PI-.25);c.stroke()}}
+function can(on){c.save();c.translate(196,-232);c.rotate(on?-.5:-.12);c.fillStyle='#2f7fb8';c.strokeStyle='#1d557d';c.lineWidth=9;c.beginPath();c.arc(46,-2,33,-1.2,1.5);c.stroke();c.lineWidth=13;c.strokeStyle='#2f7fb8';c.beginPath();c.moveTo(-34,22);c.lineTo(-92,-26);c.stroke();c.beginPath();c.roundRect(-42,-34,86,74,12);c.fill();c.fillStyle='#ffffff38';c.fillRect(-30,-26,9,56);c.fillStyle='#1d557d';c.beginPath();c.ellipse(-96,-30,8,15,-.85,0,TAU);c.fill();c.restore()}
+function roomGeom(){const A=area(),bh=tall?A.bottom+30:H,k=Math.max(W/1920,bh/1080),iw=1920*k,ih=1080*k;return{ix:(W-iw)*.12,iy:(bh-ih)*.8,iw,ih,x:A.x+(tall?0:A.w*.06),y:(bh-ih)*.8+ih*.885,s:Math.min(bh*.72/400,A.w/470)}}
+function drawRoom(night){const A=area(),G=roomGeom(),im=night?NIGHT:DAY;c.fillStyle=night?'#1c2333':'#c9ad86';c.fillRect(0,0,W,H);if(im.complete&&im.naturalWidth){c.drawImage(im,G.ix,G.iy,G.iw,G.ih);const e=G.iy+G.ih-1;if(e<H){const g=c.createLinearGradient(0,e,0,H);g.addColorStop(0,night?'#2b1f1b':'#b0743a');g.addColorStop(1,night?'#17110f':'#8a5526');c.fillStyle=g;c.fillRect(0,e,W,H-e)}}
+  if(!night&&sun>.01){c.save();c.globalAlpha=sun*.5;c.globalCompositeOperation='screen';const x=G.ix+G.iw*.3,y=G.iy+G.ih*.3,l=c.createLinearGradient(x,y,G.x+60,G.y);l.addColorStop(0,'#ffe9a0');l.addColorStop(1,'#ffe9a000');c.fillStyle=l;c.beginPath();c.moveTo(G.ix+G.iw*.18,G.iy+G.ih*.22);c.lineTo(G.ix+G.iw*.4,G.iy+G.ih*.22);c.lineTo(G.x+190*G.s,G.y);c.lineTo(G.x-170*G.s,G.y);c.fill();c.restore()}
+  if(night){if(NL.width!=cv.width||NL.height!=cv.height){NL.width=cv.width;NL.height=cv.height}layer(nc,()=>{c.clearRect(0,0,W,H);c.save();c.translate(G.x,G.y);c.scale(G.s,G.s);sprout(night);c.restore();c.globalCompositeOperation='source-atop';c.fillStyle='#101a3c8c';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'});c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(NL,0,0);c.restore()}
+  c.save();c.translate(G.x,G.y);c.scale(G.s,G.s);if(!night)sprout(night);
+  if(step().type=='pour'&&!night){can(pour||T<pourTo);}
+  c.fillStyle='#6cc3ee';c.strokeStyle='#2f7fb8';c.lineWidth=1;for(const d of drops){c.beginPath();c.ellipse(d.x,d.y,d.r,d.r*(1+Math.min(.8,Math.abs(d.vy)/2600)),0,0,TAU);c.fill();c.stroke()}
+  if(gas&&step().type=='pick')for(let i=0;i<7;i++){const p=calm?.5:(T*.13+i/7)%1,d=i%2?1:-1,a=Math.sin(p*Math.PI);c.globalAlpha=a;molecule('CO2',d*lerp(240,75,ease(p)),-215-i*17+Math.sin(T*1.5+i)*12,Math.sin(T+i),.62)}c.globalAlpha=1;
+  if(showMol){c.restore();c.save();const z=1.9*A.u,X=Math.max(G.x-205*G.s,90*z*.6),Y=G.y-300*G.s;c.fillStyle='#fffffff0';c.beginPath();c.arc(X,Y,62*z*.82,0,TAU);c.fill();molecule(showMol,X,Y,0,z*.86)}
+  c.restore()}
+
+/* ---------- loop ---------- */
+const FLOOR=-107;
+function tick(dt){T+=dt;talking=Math.max(0,talking-dt);sun+=(sunTo-sun)*Math.min(1,dt*2.5);beam+=(beamTo-beam)*Math.min(1,dt*6);if(step().grow)grow=Math.min(1,grow+dt/2.2);
+  if(trans){trans.t+=dt/1.1;if(trans.t>=1)trans=null}
+  if(camA){camA.t+=dt/2.6;const p=ease(Math.min(1,camA.t)),a=camA.a,b=camA.b,M=a.M*Math.pow(b.M/a.M,p),D=1/M,D0=1/a.M,D1=1/b.M,q=D0==D1?1-p:(D-D1)/(D0-D1);cam={M,x:b.x+(a.x-b.x)*q,y:b.y+(a.y-b.y)*q};if(camA.t>=1){cam={...b};camA=null}}
+  if(anim){anim.t+=dt/2.4;if(anim.t>=1){const a=anim;anim=null;a.done()}}
+  if(isLab(view))moveMols(dt);for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vx*=1-.5*dt;s.vy*=1-.5*dt;s.l-=dt}sparks=sparks.filter(s=>s.l>0);
+  if(step().type=='pour'){if(pour||T<pourTo)for(let i=0;i<2;i++)drops.push({x:96+Math.random()*10,y:-212+Math.random()*8,vx:-.6*PX*(.85+Math.random()*.3),vy:.1*PX,r:3.4+Math.random()*1.6})}
+  for(const d of drops){d.vy+=9.8*PX*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;
+    if(d.y>FLOOR&&Math.abs(d.x)<58&&!d.sp){d.dead=1;if(water<1){water=Math.min(1,water+.011);if(water>=1)watered()}if(Math.random()<.3)drops.push({x:d.x,y:FLOOR-2,vx:(Math.random()-.5)*260,vy:-380-Math.random()*300,r:1.8,sp:1})}
+    if(d.y>2||d.sp&&d.vy>0&&d.y>FLOOR&&Math.abs(d.x)<58)d.dead=1}
+  drops=drops.filter(d=>!d.dead)}
+function watered(){pour=false;pourTo=0;speak('Ahh, that’s better!<small>Gravity pulled each drop down, faster and faster. My roots take the water in, and it climbs up my stem to my leaves.</small>');ui(nextBtn())}
+const draw=v=>v=='scope'?drawScope():isLab(v)?drawLab(v):drawRoom(v=='night');
+function frame(){const A=area();c.globalAlpha=1;
+  if(trans){const t=ease(clamp(trans.t,0,1)),deep=trans.from!='resp'&&!(trans.from=='photo'),z=deep?1+t*2.2:1,G=roomGeom(),fx=trans.from=='room'||trans.from=='night'?G.x+60*G.s:A.x,fy=trans.from=='room'||trans.from=='night'?G.y-230*G.s:A.y-12;
+    c.save();c.translate(fx,fy);c.scale(z,z);c.translate(-fx,-fy);draw(trans.from);c.restore();
+    if(t>.35){LAY.width=cv.width;LAY.height=cv.height;const keep=c;layer(lc,()=>draw(view));keep.save();keep.setTransform(1,0,0,1,0,0);keep.globalAlpha=(t-.35)/.65;keep.drawImage(LAY,0,0);keep.restore()}}
+  else draw(view);
+  $('mag').hidden=view!='scope'}
+// Draw the next scene on its own layer, so the two scenes cross-fade cleanly.
+const LAY=document.createElement('canvas'),lc=LAY.getContext('2d'),NL=document.createElement('canvas'),nc=NL.getContext('2d');
+function layer(to,f){const d=cv.width/W,main=c;to.setTransform(d,0,0,d,0,0);c=to;f();c=main}
+let last=performance.now();
+function loop(n){const dt=Math.min(.033,(n-last)/1000);last=n;tick(dt);frame();requestAnimationFrame(loop)}
+go(0);trans=null;requestAnimationFrame(loop);
+</script>
+</body>
+</html>

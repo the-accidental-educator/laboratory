@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build the Equation: where do the atoms go?</title>
+<!--
+SOURCE for the "Oxygen detective" tab: Ruben, Randall, Kamen & Hyde (1941), J. Am. Chem. Soc. 63(3), 877-879.
+The oxygen given off by Chlorella matched the water, not the carbon dioxide.
+SIMPLIFICATIONS
+- Atoms are shown loose between the two sides. Real cells never break molecules into loose atoms; they use many small steps.
+- Only the overall equations are shown. Respiration is not photosynthesis running backwards.
+- Atomic masses are rounded (C 12, H 1, O 16). Glucose is drawn flat.
+- In the oxygen tab every labelled oxygen is O-18. The real experiment used water only slightly enriched in O-18.
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.4 ui-rounded,"SF Pro Rounded","Segoe UI",Nunito,system-ui,sans-serif;color:#20312a;background:#e9eee4;display:grid;grid-template:auto 1fr/1fr 330px;height:100dvh;overflow:hidden}
+header{grid-column:1/-1;display:flex;gap:18px;align-items:center;padding:10px 14px;background:#1f3d31;color:#fff}
+h1{font-size:19px;margin:0 0 8px;line-height:1.2}
+button,select,input,textarea{font:inherit}
+button{font-weight:700;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:#fff;color:#1f3d31;min-height:40px}
+:focus-visible{outline:3px solid #b86e00;outline-offset:2px}
+header :focus-visible{outline-color:#ffb938}
+button:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:#34594a;color:#fff}
+.tabs button[aria-pressed=true],.go{background:#ffb938;color:#2b2100}
+#eq{flex:1;min-width:0;background:#173026;border-radius:12px;padding:10px 14px;text-align:center;font-weight:700;font-size:clamp(15px,1.9vw,26px)}
+#eq small{display:block;font-size:13px;color:#b9cfc3;font-weight:600}
+main{min-width:0;min-height:0;display:grid;grid-template-rows:auto 1fr auto;background:#dfe8d8}
+#stage{width:100%;height:100%;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
+[data-d]{cursor:grab}
+#stage [data-d]:focus{outline:none}
+#stage [data-d]:focus-visible{outline:3px solid #b86e00;outline-offset:3px;border-radius:10px}
+svg text{font-family:inherit;font-weight:700}
+[hidden]{display:none!important}
+#say{margin:8px 12px 0;background:#fffdf3;border-left:6px solid #3b8f5b;border-radius:10px;padding:8px 14px;min-height:58px;font-weight:600;display:flex;align-items:center}
+#say.warn{border-color:#d8412f;background:#fff0ec}
+#bar{display:flex;gap:8px;justify-content:center;padding:4px 8px 10px}
+aside{overflow:auto;background:#fffdf6;padding:14px;border-left:1px solid #d5dbcd}
+h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:0 0 6px}
+ol{list-style:none;margin:0;padding:0}
+li{padding:6px 8px 6px 34px;position:relative;border-radius:9px;margin-bottom:2px}
+li small{display:block;color:#566a60;font-size:13px}
+li::before{content:attr(data-n);position:absolute;left:6px;top:7px;width:21px;height:21px;border-radius:50%;background:#dfe6d9;text-align:center;font:700 12px/21px system-ui}
+li.now{background:#fff0c9}li.now::before{background:#ffb938}
+li.done{color:#5d7065}li:not(.now) small{display:none}li.done::before{content:"✓";background:#2f7a4b;color:#fff}
+.box{background:#e3ebdd;border-radius:11px;padding:11px;margin-top:10px}
+aside>button{background:#e3ebdd;margin-top:10px;width:100%}
+.box button,dialog button{margin-top:8px}
+input,select,textarea{border:1.5px solid #7d9085;border-radius:7px;padding:6px;background:#fff;color:inherit}
+input{width:62px;text-align:center}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+table{border-collapse:collapse;width:100%}
+th,td{padding:4px;text-align:center;border-bottom:1px solid #c5d0c0}
+.bad{border:3px solid #c43120;background:#fff0ec}.good{border-color:#2f7a4b;background:#eefaf0}
+dialog{border:0;border-radius:16px;padding:20px;width:min(980px,96vw);max-height:94dvh;color:inherit}
+dialog::backdrop{background:#000a}
+dialog section{border-top:1px solid #d5dbcd;padding:12px 0}
+dialog button{background:#e3ebdd}dialog .go{background:#ffb938}
+.two{display:grid;grid-template-columns:1fr 250px;gap:16px}
+#graph{width:100%;touch-action:none;background:#fff;border:1px solid #d5dbcd;border-radius:8px}
+[role=slider]{cursor:ns-resize}
+textarea{width:100%;min-height:58px;field-sizing:content;display:block}
+.cer label{display:block}
+.msg{font-weight:700;margin:8px 0 0}
+@media(max-width:820px){body{grid-template:auto auto 1fr/1fr;overflow:auto;height:auto}#stage{height:56vw}aside{border:0}header{flex-wrap:wrap}#eq{flex-basis:100%}.two{grid-template-columns:1fr}}
+@media print{@page{margin:10mm}body{display:block;height:auto;overflow:visible;background:#fff;font-size:12px}body>*:not(dialog){display:none!important}dialog{position:static;margin:0;width:100%;max-width:none;max-height:none;padding:0;overflow:visible}dialog button,.noprint{display:none!important}dialog section{padding:6px 0;break-inside:avoid}.two{grid-template-columns:400px 1fr}dialog::backdrop{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Build the Equation<br>Where do the atoms go?</h1>
+    <div class="tabs"><button data-v="photo">Photosynthesis</button><button data-v="resp">Respiration</button><button data-v="o18">Extra: oxygen detective</button></div></div>
+  <div id="eq"></div>
+</header>
+<main>
+  <div id="say" role="status"></div>
+  <svg id="stage" viewBox="0 0 1280 720" role="group" aria-label="Workspace"><g id="art"></g><g id="fx" pointer-events="none"></g><g id="ghost" pointer-events="none"></g></svg>
+  <div id="bar"><button id="go" class="go"></button><button id="again"></button></div>
+</main>
+<aside><h2 id="gTitle"></h2><ol id="guide"></ol><div id="form" class="box"></div><button id="open">📓 Open my notebook</button><button id="restart">Start everything again</button></aside>
+<dialog id="note" aria-labelledby="nT">
+  <h2 id="nT">My notebook: Build the Equation</h2>
+  <div id="log"></div>
+  <section><h3>Graph</h3>
+    <div class="two"><svg id="graph" viewBox="0 0 560 320" role="group" aria-label="Bar graph you build"></svg>
+    <div><label>Trial <select id="gTrial"></select></label>
+      <label class="noprint">Top of y-axis <select id="gMax"><option value="0">choose</option><option>10</option><option>20</option><option>40</option></select></label>
+      <label class="noprint">y-axis label <select id="gLab"><option value="">choose</option><option>Mass of atoms (g)</option><option>Number of atoms</option><option>Time (s)</option></select></label>
+      <p class="noprint">Drag inside each column to set the bar height. With a keyboard, press Tab to reach a bar, then use the arrow keys.</p>
+      <button id="gCheck">Check my graph</button><p class="msg" id="gMsg" role="status"></p></div></div></section>
+  <section><h3>Mass check for this trial</h3><p style="margin:0">Use C = 12, H = 1, O = 16. Remember to count every atom.</p>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><label>Total mass before <input id="mB" inputmode="numeric"></label><label>Mass of products <input id="mP" inputmode="numeric"></label><button id="mCheck">Check my masses</button></div><p class="msg" id="mMsg" role="status"></p></section>
+  <section class="cer"><h3>What I think now</h3>
+    <label>Claim: what happens to the atoms?<textarea id="cC"></textarea></label>
+    <label>Evidence: which numbers from my table or graph show this?<textarea id="cE"></textarea></label>
+    <label>Reasoning: why does the evidence support my claim? Where does energy fit in?<textarea id="cR"></textarea></label></section>
+  <div class="noprint"><button id="csv">Download table (CSV)</button> <button id="print">Print my notebook</button> <button id="close" class="go">Close</button></div>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id),N=()=>performance.now();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- chemistry: every count and mass comes from the atoms drawn ---------- */
+const MASS={C:12,H:1,O:16},EL=['C','H','O'];
+const glucose=()=>{ // five carbons and one oxygen in a ring, the sixth carbon outside it
+  const a=[],at=(e,r,d,x=0,y=0)=>{const t=d*Math.PI/180,p=[e,x+r*Math.cos(t),y+r*Math.sin(t)];a.push(p);return p};
+  at('O',36,-30);
+  for(const d of[30,90,150,210]){at('C',36,d);at('O',66,d-17);at('H',84,d-27);at('H',60,d+17)}
+  at('C',36,270);at('H',58,250);
+  const c=at('C',70,288);at('H',22,195,c[1],c[2]);at('H',22,260,c[1],c[2]);const o=at('O',27,8,c[1],c[2]);at('H',22,20,o[1],o[2]);
+  return a};
+const MOL={
+ CO2:{f:'CO₂',name:'carbon dioxide',atoms:[['O',-25,0],['O',25,0],['C',0,0]]},
+ H2O:{f:'H₂O',name:'water',atoms:[['H',-16,13],['H',16,13],['O',0,-2]]},
+ O2:{f:'O₂',name:'oxygen',atoms:[['O',-12,0],['O',12,0]]},
+ GLU:{f:'C₆H₁₂O₆',name:'glucose',atoms:glucose()}};
+const total=o=>{const t={C:0,H:0,O:0};for(const k in o)for(const[e]of MOL[k].atoms)t[e]+=o[k];return t};
+const minus=(a,b)=>({C:a.C-b.C,H:a.H-b.H,O:a.O-b.O}),mass=t=>EL.reduce((s,e)=>s+t[e]*MASS[e],0),none=t=>EL.every(e=>t[e]===0);
+console.assert(none(minus(total({CO2:6,H2O:6}),total({GLU:1,O2:6})))&&mass(total({CO2:6,H2O:6}))===372&&mass(total({GLU:1}))===180&&total({GLU:1}).H===12,'atom counts broken');
+
+/* ---------- state ---------- */
+const RX={
+ photo:{title:'Photosynthesis',place:'Chloroplast',in:{CO2:12,H2O:12},out:['GLU','O2'],go:'☀️ Shine the light',ask:['CO2','H2O'],q:'To build <b>1 glucose</b> with no atoms left over, how many of these do you need?'},
+ resp:{title:'Aerobic respiration',place:'Living cell',in:{GLU:2,O2:12},out:['CO2','H2O'],go:'▶ Start respiration',ask:['O2'],q:'To use up <b>1 glucose</b> with no atoms left over, how many of these do you need?'}};
+const fresh=()=>({phase:'add',ins:{},outs:{},form:{},bad:[],tried:false});
+const newS=()=>({view:'photo',photo:{...fresh(),pred:null},resp:{...fresh(),pred:null},trials:[],o18:{ran:{},ok:false}});
+let S=newS(),busy=false,hide=null,drag=null,msg='';
+const st=()=>S[S.view],rx=()=>RX[S.view],start=()=>total(st().ins),left=()=>minus(start(),total(st().outs));
+function say(t,warn){$('say').textContent=t;$('say').className=warn?'warn':''}
+
+/* ---------- art ---------- */
+const FILL={C:'#3a4148',H:'#ffffff',O:'#c9302c',X:'#6b3fa0'},INK={C:'#fff',H:'#20312a',O:'#fff',X:'#fff'},RAD={C:13,H:9.5,O:13,X:13};
+const atom=(e,x,y,k=1)=>`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${k})"><circle r="${RAD[e]}" fill="${FILL[e]}" stroke="#20312a" stroke-width="1.3"/><text y="4.5" font-size="${e=='X'?11:12}" text-anchor="middle" fill="${INK[e]}">${e=='X'?'18':e}</text></g>`;
+const mol=(k,x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})">${MOL[k].atoms.map(([e,a,b])=>atom(e,a,b)).join('')}</g>`;
+const grid=(i,cx,y,cols,dx,dy)=>[cx+(i%cols-(cols-1)/2)*dx,y+Math.floor(i/cols)*dy];
+const SC=k=>k=='GLU'?1:1.15;
+const inPos=(k,i)=>k=='GLU'?[400+i*260,190]:k=='CO2'?grid(i,530,135,4,125,72):k=='H2O'?grid(i,530,410,4,125,72):grid(i,530,390,4,125,82);
+const outPos=(k,i)=>S.view=='photo'?(k=='GLU'?[945+i*208,335]:grid(i,1048,490,6,68,64)):grid(i,1048,k=='CO2'?290:490,4,100,62);
+const pilePos=(e,i)=>grid(i,530,{C:140,H:235,O:380}[e],12,43,52);
+const PS=1.35;
+const btn=(d,label,inner)=>`<g data-d="${d}" tabindex="0" role="button" aria-label="${label}">${inner}</g>`;
+const txt=(x,y,t,s=18,f='#20312a')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" fill="${f}">${t}</text>`;
+
+function zoneArt(){
+  if(S.view=='photo'){let g='';for(const[x,y]of[[330,615],[430,640],[630,640],[730,615]])for(let i=0;i<4;i++)g+=`<rect x="${x-32}" y="${y-i*11}" width="64" height="9" rx="4" fill="#3f9150" opacity=".55"/>`;
+    return `<rect x="245" y="30" width="570" height="665" rx="110" fill="#a9d69a" stroke="#3f7f4a" stroke-width="5"/>${g}`}
+  let g='';for(const x of[390,670])g+=`<g opacity=".7"><ellipse cx="${x}" cy="628" rx="78" ry="30" fill="#f3a66b" stroke="#a85a22" stroke-width="3"/><path d="M${x-60},628q10,-34 20,0t20,0t20,0t20,0t20,0t20,0" fill="none" stroke="#a85a22" stroke-width="3"/></g>`;
+  return `<rect x="245" y="30" width="570" height="665" rx="70" fill="#fbe3c8" stroke="#b9783f" stroke-width="5"/>${g}`}
+function draw(){
+  const focus=document.activeElement?.dataset?.d;let h='';
+  if(S.view=='o18')h=drawO18();else{
+  const s=st(),r=rx(),add=s.phase=='add';
+  h=zoneArt()+txt(530,82,r.place,20);
+  if(S.view=='photo'){
+    if(!add)h+=`<path d="M140,50L700,33Q812,33 812,140V585Q812,692 700,692H355Q248,692 248,585V230Z" fill="#fff3a6" opacity=".38"/>`;
+    h+=`<g opacity="${add?.45:1}"><circle cx="115" cy="72" r="34" fill="#ffc933" stroke="#c98a00" stroke-width="3"/>${[...Array(10)].map((_,i)=>`<path d="M115,28v-14" stroke="#c98a00" stroke-width="5" stroke-linecap="round" transform="rotate(${i*36},115,72)"/>`).join('')}</g>`;
+    if(!add)h+=txt(530,677,'Light energy in, stored in glucose',17)}
+  else if(Object.values(s.outs).some(n=>n))h+=`<g stroke="#b23a00" stroke-width="5" fill="none" stroke-linecap="round"><path d="M505,570q12,12 0,24t0,24"/><path d="M530,570q12,12 0,24t0,24"/><path d="M555,570q12,12 0,24t0,24"/></g>`+txt(530,680,'Energy out: ATP and heat',18);
+  Object.keys(r.in).forEach((k,i)=>{const y=145+i*265;h+=btn('in:'+k,`Add one ${MOL[k].name}`,`<rect x="18" y="${y}" width="205" height="240" rx="18" fill="#fffdf3" stroke="#8fa08c" stroke-width="2" opacity="${add?1:.45}"/><g opacity="${add?1:.4}">${mol(k,120,y+(k=='GLU'?95:82),k=='GLU'?.9:1.7)}${txt(120,y+196,MOL[k].f,22)}${txt(120,y+222,MOL[k].name,17)}</g>`)});
+  r.out.forEach((k,i)=>{h+=btn('out:'+k,`Build one ${MOL[k].name}`,`<rect x="${835+i*217}" y="30" width="208" height="190" rx="18" fill="#fffdf3" stroke="#2a6b46" stroke-width="3" stroke-dasharray="9 6" opacity="${add?.45:1}"/><g opacity="${add?.35:1}">${mol(k,939+i*217,k=='GLU'?96:100,k=='GLU'?.64:1.5)}${txt(939+i*217,182,MOL[k].f,20)}${txt(939+i*217,206,'Build '+MOL[k].name,16)}</g>`)});
+  h+=`<rect x="835" y="232" width="425" height="463" rx="18" fill="#fffdf3" opacity=".75"/>`;
+  if(add){for(const k in r.in)for(let i=0;i<(s.ins[k]||0);i++){const[x,y]=inPos(k,i);h+=btn(`rem:${k}:${i}`,`Take out one ${MOL[k].name}`,mol(k,x,y,SC(k)))}
+    if(!Object.values(s.ins).some(n=>n))h+=txt(530,360,'Drag molecules here',24,'#3c5246')}
+  else{const b=start(),l=left();
+    if(hide!='pile')for(const e of EL)for(let i=0;i<b[e];i++){const[x,y]=pilePos(e,i);h+=i<l[e]?atom(e,x,y,PS):`<circle cx="${x}" cy="${y}" r="${RAD[e]*PS}" fill="none" stroke="#20312a" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/>`}
+    let any=0;for(const k of r.out)for(let i=0;i<(s.outs[k]||0);i++){any=1;if(hide==k&&i==s.outs[k]-1)continue;const[x,y]=outPos(k,i);h+=btn(`undo:${k}:${i}`,`Break up one ${MOL[k].name}`,mol(k,x,y,SC(k)))}
+    if(!any)h+=txt(1048,460,'Your products will appear here',20,'#3c5246')}
+  }
+  $('art').innerHTML=h;
+  if(focus){const f=$('art').querySelector(`[data-d="${focus}"]`)||$('art').querySelector(`[data-d^="${focus.split(':').slice(0,2).join(':')}"]`);f?.focus()}
+}
+function fly(list,done){ // list of [element, from, to, scale]
+  if(calm)return done();
+  busy=true;const t0=N(),my=S;
+  (function f(){if(my!==S)return;const p=Math.min(1,(N()-t0)/750),q=p*p*(3-2*p);
+    $('fx').innerHTML=list.map(([e,a,b,k])=>atom(e,a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q,k)).join('');
+    if(p<1)requestAnimationFrame(f);else{$('fx').innerHTML='';busy=false;done()}})();
+}
+
+/* ---------- actions ---------- */
+function add(k){const s=st();
+  if(!s.pred)return say('Make your prediction first. It is in the panel with the steps.',1);
+  if(s.phase!='add')return say('This trial has already started. Finish it, or start a new trial.',1);
+  if((s.ins[k]||0)>=rx().in[k])return say(`There is only room for ${rx().in[k]} ${MOL[k].name}.`,1);
+  s.ins[k]=(s.ins[k]||0)+1;say('Click a molecule in the middle if you want to take it out.');update()}
+function react(){const s=st();
+  if(Object.keys(rx().in).some(k=>!s.ins[k]))return say('You need at least one of each starting molecule.',1);
+  const list=[],n={C:0,H:0,O:0};
+  for(const k in rx().in)for(let i=0;i<s.ins[k];i++){const[x,y]=inPos(k,i);for(const[e,a,b]of MOL[k].atoms)list.push([e,[x+a*SC(k),y+b*SC(k)],pilePos(e,n[e]++),PS])}
+  s.phase='atoms';hide='pile';update();
+  say('The atoms have come apart so you can count them. Now drag a dashed card onto the atoms to build a product.');
+  fly(list,()=>{hide=null;update()})}
+function build(k){const s=st();
+  if(s.phase=='add')return say(S.view=='photo'?'No light, no reaction. Add molecules, then shine the light.':'Add molecules, then start respiration.',1);
+  if(s.phase=='done')return say('You have recorded this trial. Start a new trial to build again.',1);
+  const need=total({[k]:1}),l=left(),short=EL.filter(e=>need[e]>l[e]);
+  if(short.length)return say(`Not enough atoms. One ${MOL[k].name} molecule needs ${EL.filter(e=>need[e]).map(e=>need[e]+' '+e).join(', ')}. You are short of ${short.join(' and ')}.`,1);
+  const i=s.outs[k]||0,[x,y]=outPos(k,i),u={...l};
+  const list=MOL[k].atoms.map(([e,a,b])=>[e,pilePos(e,--u[e]),[x+a*SC(k),y+b*SC(k)],SC(k)]);
+  s.outs[k]=i+1;hide=k;update();say(`You built one ${MOL[k].name} molecule. Dashed circles show where its atoms came from.`);
+  fly(list,()=>{hide=null;update()})}
+function act(d){if(busy)return;const[a,k]=d.split(':'),s=st();
+  if(a=='in')add(k);
+  else if(a=='out')build(k);
+  else if(a=='rem'){s.ins[k]--;update()}
+  else if(a=='undo'){if(s.phase=='done')return say('You have recorded this trial. Start a new trial to change it.',1);s.outs[k]--;say(`You broke up one ${MOL[k].name} molecule. Its atoms went back.`);update()}
+  else if(a=='run'){S.o18.ran[k]=true;say('Read the mass of the oxygen gas from the peak on the detector. Type it in the panel.');update()}}
+
+/* ---------- pointer and keyboard ---------- */
+const at=(svg,e)=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+$('stage').onpointerdown=e=>{const g=e.target.closest('[data-d]');if(!g||busy||e.button)return;const p=at($('stage'),e);drag={d:g.dataset.d,x:p.x,y:p.y,moved:false};$('stage').setPointerCapture(e.pointerId)};
+$('stage').onpointermove=e=>{if(!drag)return;const p=at($('stage'),e);if(Math.hypot(p.x-drag.x,p.y-drag.y)>10)drag.moved=true;
+  const[a,k]=drag.d.split(':');if(drag.moved&&a!='run')$('ghost').innerHTML=`<g opacity=".85">${mol(k,p.x,p.y,SC(k))}</g>`};
+$('stage').onpointerup=e=>{if(!drag)return;const p=at($('stage'),e),{d,moved}=drag;drag=null;$('ghost').innerHTML='';
+  const a=d.split(':')[0],inZone=p.x>245&&p.x<815,inTray=p.x>=815&&p.y>225;
+  if(!moved||a=='run'||a=='in'&&inZone||a=='out'&&(inZone||inTray)||a=='rem'&&!inZone||a=='undo'&&!inTray)act(d)};
+$('stage').onpointercancel=()=>{drag=null;$('ghost').innerHTML=''};
+$('stage').onkeydown=e=>{const g=e.target.closest('[data-d]');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();act(g.dataset.d)}};
+
+/* ---------- steps ---------- */
+const mine=()=>S.trials.filter(t=>t.v==S.view),made=()=>Object.values(st().outs).some(n=>n);
+const written=()=>['cC','cE','cR'].every(i=>$(i).value.trim());
+const canBuild=()=>rx().out.some(k=>{const n=total({[k]:1}),l=left();return EL.every(e=>n[e]<=l[e])});
+function guide(){
+  if(S.view=='o18'){const o=S.o18;return[
+    ['Run both experiments','Each flask has green algae in the light. Purple atoms marked 18 are heavy oxygen.',o.ran.water&&o.ran.co2],
+    ['Work out where the oxygen gas comes from','Normal O₂ has a mass of 32. O₂ made of two heavy atoms has a mass of 36.',o.ok]]}
+  const s=st(),p=S.view=='photo',t=mine();return[
+  ['Make a prediction','A guess is fine. You will test it.',!!s.pred],
+  ['Add starting molecules','Drag or click the cards on the left.',s.phase!='add'||t.length],
+  [p?'Shine the light':'Start respiration',p?'Photosynthesis needs light energy.':'Respiration happens in living cells all day and all night.',s.phase!='add'||t.length],
+  ['Build the products','Drag the dashed cards. Keep going until you cannot build any more.',s.phase=='done'||t.length||s.phase=='atoms'&&made()&&!canBuild()],
+  ['Count the atoms and record the trial','Fill in the table below.',t.length],
+  ['Find a recipe that leaves no atoms over','Change the numbers and try again. Then look for the smallest recipe that works.',t.some(x=>none(x.l))],
+  ['Draw your graph','Open your notebook.',t.some(x=>x.graph)],
+  ['Write your conclusion','Use your own numbers as evidence.',written()]]}
+function panel(){
+  $('gTitle').textContent=S.view=='o18'?'Oxygen detective':rx().title;
+  const g=guide(),now=g.findIndex(x=>!x[2]);
+  $('guide').innerHTML=g.map((x,i)=>`<li data-n="${i+1}" class="${x[2]?'done':i==now?'now':''}"${i==now?' aria-current="step"':''}>${x[0]}<small>${x[1]}</small></li>`).join('');
+  const f=$('form');f.hidden=false;
+  if(S.view=='o18')return panelO18(f);
+  const s=st();
+  if(!s.pred)f.innerHTML=`<h3>My prediction</h3><p style="margin:0">${rx().q}</p>${rx().ask.map(k=>`<label>${MOL[k].f} ${MOL[k].name}<input data-p="${k}" inputmode="numeric" maxlength="2"></label>`).join('')}<button class="go" id="pOK">Save my prediction</button>`;
+  else if(s.phase=='atoms'&&made()&&!hide){const c=(k,e)=>`<td><input data-f="${k}${e}" aria-label="${{b:'Before',p:'In products',l:'Left over'}[k]}, ${e} atoms" inputmode="numeric" maxlength="2" style="width:52px" value="${s.form[k+e]||''}" class="${s.tried?(s.bad.includes(k+e)?'bad':'good'):''}"${s.bad.includes(k+e)?' aria-invalid="true"':''}></td>`;
+    f.innerHTML=`<h3>Count and record</h3><table><tr><th>Atom</th><th>Before</th><th>In products</th><th>Left over</th></tr>${EL.map(e=>`<tr><th>${e}</th>${c('b',e)}${c('p',e)}${c('l',e)}</tr>`).join('')}</table><label>Did the products use every atom? <select data-f="y" class="${s.bad.includes('y')?'bad':''}">${['','yes','no'].map(o=>`<option${(s.form.y||'')==o?' selected':''}>${o}</option>`).join('')}</select></label><button class="go" id="rOK">Record this trial</button><p class="msg" role="status">${msg}</p>`}
+  else if(s.phase=='done')f.innerHTML=`<h3>Trial recorded</h3><p style="margin:0">Compare it with your other trials in the notebook. What will you change next?</p>`;
+  else f.hidden=true}
+const num=v=>/^\d+$/.test(v.trim())?+v:NaN;
+$('form').oninput=e=>{const k=e.target.dataset.f;if(k)st().form[k]=e.target.value};
+$('form').onclick=e=>{const id=e.target.id;
+  if(id=='pOK'){const p={};for(const i of $('form').querySelectorAll('[data-p]'))p[i.dataset.p]=num(i.value);
+    if(Object.values(p).some(n=>!(n>0)))return say('Type a whole number, 1 or more, in each prediction box.',1);
+    st().pred=p;say('Saved. Now test it: drag molecules into the middle.');update()}
+  if(id=='rOK')record();if(id=='oOK')checkO18()};
+function record(){const s=st(),b=start(),p=total(s.outs),l=left(),want={};
+  for(const e of EL){want['b'+e]=b[e];want['p'+e]=p[e];want['l'+e]=l[e]}
+  s.bad=Object.keys(want).filter(k=>num(s.form[k]||'')!==want[k]);if(s.form.y!=(none(l)?'yes':'no'))s.bad.push('y');s.tried=true;
+  if(s.bad.length){const c=s.bad[0][0];msg='Check the red boxes. '+({b:'For “Before”, count every atom in the middle, with the dashed circles too.',p:'For “In products”, count the atoms in the molecules you built.',l:'For “Left over”, count the solid atoms still in the middle.',y:'Look at your “Left over” column.'}[c]);return panel()}
+  msg='';S.trials.push({v:S.view,n:S.trials.length+1,ins:{...s.ins},outs:{...s.outs},b,p,l,bars:[0,0,0,0,0,0],max:0,lab:'',mB:'',mP:''});
+  s.phase='done';cur=S.trials.length-1;say('Trial recorded in your notebook.');update()}
+
+/* ---------- oxygen detective ---------- */
+function drawO18(){let h='';
+  [['water','A: heavy oxygen in the water',['X','O']],['co2','B: heavy oxygen in the carbon dioxide',['O','X']]].forEach(([k,t,[w,c]],i)=>{
+    const x=25+i*625,ran=S.o18.ran[k];
+    h+=`<rect x="${x}" y="25" width="605" height="670" rx="22" fill="#fffdf3"/>${txt(x+302,66,t,22)}`;
+    h+=`<g transform="translate(${x+150},125)">${atom('H',-20,17,1.4)}${atom('H',20,17,1.4)}${atom(w,0,-2,1.5)}</g><g transform="translate(${x+440},128)">${atom(c,-34,0,1.5)}${atom(c,34,0,1.5)}${atom('C',0,0,1.5)}</g>${txt(x+150,185,'water',17)}${txt(x+440,185,'carbon dioxide',17)}`;
+    h+=`<path d="M${x+110},215h70v70l75,125q8,20 -14,20h-192q-22,0 -14,-20l75,-125z" fill="#eaf6f8" stroke="#567" stroke-width="4"/><path d="M${x+80},335h130l45,75q8,18 -14,18h-192q-22,0 -14,-18z" fill="#63b36c"/>`;
+    if(ran)for(let j=0;j<6;j++)h+=`<circle cx="${x+115+j*12}" cy="${318-(j*37)%80}" r="6" fill="#fff" stroke="#567" stroke-width="2"/>`;
+    if(!ran)h+=btn('run:'+k,'Run experiment '+'AB'[i],`<rect x="${x+330}" y="290" width="225" height="62" rx="14" fill="#ffb938"/>${txt(x+442,329,'☀️ Run experiment '+'AB'[i],19)}`);
+    else h+=txt(x+442,328,'Oxygen gas collected',18);
+    const px=m=>x+80+(m-30)*56;
+    h+=txt(x+302,470,'Detector: mass of the oxygen gas (O₂)',17)+`<path d="M${x+60},640h490" stroke="#20312a" stroke-width="3"/>`;
+    for(let m=30;m<=38;m++)h+=`<path d="M${px(m)},640v${m%2?6:10}" stroke="#20312a" stroke-width="2"/>${m%2?'':txt(px(m),670,m,17)}`;
+    if(ran){const m=px(k=='water'?36:32);h+=`<path d="M${m-12},640Q${m-2},630 ${m},500Q${m+2},630 ${m+12},640z" fill="#2a78d6"/>`}});
+  return h}
+function panelO18(f){const o=S.o18;if(!(o.ran.water&&o.ran.co2))return f.hidden=true;
+  if(o.ok)return f.innerHTML=`<h3>You solved it</h3><p>The oxygen gas comes from <b>water</b>. So 6 O₂ needs 12 water molecules. Scientists write the fuller equation like this:</p><p><b>6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O</b></p><p style="margin:0">Six new water molecules are made, so the overall use is still 6 water molecules. Ruben, Randall, Kamen and Hyde used heavy oxygen to show this in 1941.</p>`;
+  f.innerHTML=`<h3>Solve the case</h3><label>A: mass of O₂ <input id="oA" inputmode="numeric"></label><label>B: mass of O₂ <input id="oB" inputmode="numeric"></label><label>The O₂ comes from <select id="oS"><option></option><option>water</option><option>carbon dioxide</option></select></label><label>So how many water molecules give enough oxygen for 6 O₂? <input id="oN" inputmode="numeric"></label><button class="go" id="oOK">Check</button><p class="msg" id="oM" role="status"></p>`}
+function checkO18(){const m=num($('oA').value)!==36||num($('oB').value)!==32?'Read each peak again. Look straight down to the scale.':$('oS').value!='water'?'In which experiment did the gas turn heavy? What was labelled in that flask?':num($('oN').value)!==12?'Count the oxygen atoms in 6 O₂. How many oxygen atoms are in one water molecule?':'';
+  if(m)return $('oM').textContent=m;S.o18.ok=true;say('Good detective work.');update()}
+
+/* ---------- notebook ---------- */
+let cur=0;const names=o=>Object.entries(o).filter(x=>x[1]).map(([k,n])=>`${n} ${MOL[k].f}`).join(' + ');
+const predText=v=>S[v].pred?names(S[v].pred):'none yet';
+function notebook(){const T=S.trials;
+  $('log').innerHTML=`<p>Predictions. Photosynthesis: <b>${predText('photo')}</b> for 1 glucose. Respiration: <b>${predText('resp')}</b> for 1 glucose.</p>`+(T.length?`<div style="overflow:auto"><table><tr><th rowspan="2">Trial</th><th rowspan="2">Reaction</th><th rowspan="2">Put in</th><th rowspan="2">Built</th><th colspan="3">Before</th><th colspan="3">In products</th><th colspan="3">Left over</th></tr><tr>${'<th>C</th><th>H</th><th>O</th>'.repeat(3)}</tr>${T.map(t=>`<tr><td>${t.n}</td><td>${RX[t.v].title}</td><td>${names(t.ins)}</td><td>${names(t.outs)}</td>${[t.b,t.p,t.l].map(o=>EL.map(e=>`<td>${o[e]}</td>`).join('')).join('')}</tr>`).join('')}</table></div>`:'<p><b>No trials yet.</b> Record a trial first, then come back to draw its graph.</p>');
+  $('gTrial').innerHTML=T.map((t,i)=>`<option value="${i}"${i==cur?' selected':''}>${t.n}: ${RX[t.v].title}</option>`).join('');
+  for(const i of['gTrial','gMax','gLab','gCheck','mB','mP','mCheck'])$(i).disabled=!T.length;
+  const t=T[cur];$('gMax').value=t?t.max:0;$('gLab').value=t?t.lab:'';$('mB').value=t?t.mB:'';$('mP').value=t?t.mP:'';$('gMsg').textContent=$('mMsg').textContent='';graph()}
+const GX=j=>88+Math.floor(j/2)*150+(j%2)*48,GY=20,GH=230,BAR=['#2a78d6','#eb6834'];
+function graph(){const t=S.trials[cur],m=t?.max||0,foc=document.activeElement?.dataset?.b;let h='';
+  if(m)for(let i=0;i<=10;i++){const y=GY+GH-i*GH/10;h+=`<path d="M65,${y}H540" stroke="#dde3d9"/>${i%2?'':`<text x="58" y="${y+4}" font-size="13" text-anchor="end" fill="#3c5246">${i*m/10}</text>`}`}
+  else h+=`<text x="300" y="130" text-anchor="middle" font-size="16" fill="#3c5246">${t?'Choose the top of your y-axis to begin':'Record a trial first'}</text>`;
+  if(m)t.bars.forEach((v,j)=>{const H=v/m*GH,y=GY+GH-H;h+=`<g data-b="${j}" role="slider" tabindex="0" aria-label="${EL[j>>1]} atoms ${j%2?'in products':'before'}" aria-valuemin="0" aria-valuemax="${m}" aria-valuenow="${v}"><rect x="${GX(j)}" y="${GY}" width="46" height="${GH}" fill="#000" opacity=".035"/>${v?`<path d="M${GX(j)+5},${GY+GH}v${-Math.max(0,H-4)}q0,-4 4,-4h28q4,0 4,4v${Math.max(0,H-4)}z" fill="${BAR[j%2]}"/>`:''}<path d="M${GX(j)+3},${y}h40" stroke="#20312a" stroke-width="3"/>${t.graph?`<text x="${GX(j)+23}" y="${y-6}" font-size="13" text-anchor="middle" fill="#20312a">${[t.b,t.p][j%2][EL[j>>1]]}</text>`:''}</g>`});
+  h+=`<path d="M65,${GY}V${GY+GH}H540" fill="none" stroke="#20312a" stroke-width="2"/>`+EL.map((e,i)=>`<text x="${GX(i*2)+47}" y="${GY+GH+20}" font-size="15" text-anchor="middle">${{C:'Carbon (C)',H:'Hydrogen (H)',O:'Oxygen (O)'}[e]}</text>`).join('')
+   +`<text transform="translate(18,${GY+GH/2}) rotate(-90)" font-size="14" text-anchor="middle">${t?.lab||''}</text><rect x="180" y="294" width="14" height="14" rx="3" fill="${BAR[0]}"/><text x="200" y="306" font-size="14">Before</text><rect x="290" y="294" width="14" height="14" rx="3" fill="${BAR[1]}"/><text x="310" y="306" font-size="14">In products</text>`;
+  $('graph').innerHTML=h;if(foc)$('graph').querySelector(`[data-b="${foc}"]`)?.focus()}
+const setBar=(j,v)=>{const t=S.trials[cur];t.bars[j]=Math.max(0,Math.min(t.max,v));t.graph=false;$('gMsg').textContent='';graph()};
+let gb=null;const gVal=e=>Math.round((GY+GH-at($('graph'),e).y)/GH*S.trials[cur].max);
+$('graph').onpointerdown=e=>{const g=e.target.closest('[data-b]');if(!g)return;gb=+g.dataset.b;$('graph').setPointerCapture(e.pointerId);setBar(gb,gVal(e))};
+$('graph').onpointermove=e=>{if(gb!==null)setBar(gb,gVal(e))};
+$('graph').onpointerup=$('graph').onpointercancel=()=>gb=null;
+$('graph').onkeydown=e=>{const g=e.target.closest('[data-b]'),d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(g&&d){e.preventDefault();const j=+g.dataset.b;setBar(j,S.trials[cur].bars[j]+d)}};
+$('gTrial').onchange=e=>{cur=+e.target.value;notebook()};
+$('gMax').onchange=e=>{const t=S.trials[cur];t.max=+e.target.value;t.bars=t.bars.map(v=>Math.min(v,t.max));t.graph=false;$('gMsg').textContent='';graph()};
+$('gLab').onchange=e=>{const t=S.trials[cur];t.lab=e.target.value;t.graph=false;$('gMsg').textContent='';graph()};
+$('mB').oninput=$('mP').oninput=e=>{S.trials[cur][e.target.id]=e.target.value};
+$('gCheck').onclick=()=>{const t=S.trials[cur],v=EL.flatMap(e=>[t.b[e],t.p[e]]),top=Math.max(...v),off=t.bars.findIndex((b,j)=>Math.abs(b-v[j])>t.max/40);
+  const fit=[10,20,40].find(m=>m>=top);
+  const m=!t.max?'Choose the top of your y-axis.':t.max<top?'Your y-axis is too short for your biggest number.':t.max>fit?'Your y-axis is taller than you need. A smaller scale is easier to read.':t.lab!='Number of atoms'?'Check the y-axis label. What did you count?':off>=0?`Check the ${off%2?'“In products”':'“Before”'} bar for ${EL[off>>1]} against your table.`:'';
+  t.graph=!m;if(!m)t.bars=v;$('gMsg').textContent=m||'Your graph matches your table. What do the pairs of bars tell you?';graph();panel()};
+$('mCheck').onclick=()=>{const t=S.trials[cur],b=num(t.mB)===mass(t.b),p=num(t.mP)===mass(t.p);
+  $('mMsg').textContent=!b?'Check “Total mass before”: multiply each atom count by its mass, then add.':!p?'“Before” is right. Check the mass of the products.':'Both masses are right. If they are different, where is the missing mass?'};
+$('open').onclick=()=>{notebook();$('note').showModal()};
+$('close').onclick=()=>$('note').close();$('note').onclose=()=>panel();
+$('print').onclick=()=>window.print();
+$('csv').onclick=()=>{const q=s=>`"${String(s).replace(/"/g,'""')}"`,rows=[['Trial','Reaction','Put in','Built',...['before','in products','left over'].flatMap(w=>EL.map(e=>`${e} ${w}`))],...S.trials.map(t=>[t.n,RX[t.v].title,names(t.ins),names(t.outs),...[t.b,t.p,t.l].flatMap(o=>EL.map(e=>o[e]))]),[],['Prediction, photosynthesis',predText('photo')],['Prediction, respiration',predText('resp')],['Claim',$('cC').value],['Evidence',$('cE').value],['Reasoning',$('cR').value]];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='build-the-equation.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+
+/* ---------- top level ---------- */
+function update(){
+  for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v==S.view);
+  $('bar').hidden=S.view=='o18';
+  if(S.view=='o18')$('eq').innerHTML='<small>The question</small>Does the oxygen gas come from water or from carbon dioxide?';
+  else{const s=st(),r=rx(),side=(ks,o)=>ks.map(k=>`${o[k]||0} ${MOL[k].f}`).join(' + ');
+    $('eq').innerHTML=`<small>Your recipe so far</small>${side(Object.keys(r.in),s.ins)} → ${side(r.out,s.outs)}`;
+    $('go').textContent=r.go;$('go').hidden=s.phase!='add';$('again').textContent=s.phase=='add'?'Clear':'Start a new trial'}
+  draw();panel()}
+const HELLO={photo:'Can you turn carbon dioxide and water into glucose and oxygen? Start with a prediction.',resp:'Cells use glucose and oxygen. What do the atoms become? Start with a prediction.',o18:'Scientists can mark oxygen atoms by using a heavier kind. Run both experiments.'};
+document.querySelector('.tabs').onclick=e=>{const v=e.target.dataset.v;if(!v||busy)return;S.view=v;msg='';say(HELLO[v]);update()};
+$('go').onclick=()=>{if(!busy)react()};
+$('again').onclick=()=>{if(busy)return;const{pred}=st();S[S.view]={...fresh(),pred};msg='';say('Ready for a new trial. Change the number of molecules.');update()};
+let sure=0;$('restart').onclick=()=>{if(N()>sure){sure=N()+4000;$('restart').textContent='Press again to erase all your work';setTimeout(()=>$('restart').textContent='Start everything again',4000);return}
+  S=newS();busy=false;hide=null;cur=0;msg='';sure=0;$('fx').innerHTML='';for(const i of['cC','cE','cR'])$(i).value='';say(HELLO.photo);update()};
+say(HELLO.photo);update();
+</script>
+</body>
+</html>

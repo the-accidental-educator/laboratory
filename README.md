@@ -4,11 +4,16 @@ Interactive science simulations for the classroom, built one at a time.
 
 ## Simulations
 
+Open them online: https://the-accidental-educator.github.io/laboratory/
+
 | Simulation | What students do |
 |---|---|
 | [Testing a leaf for starch](starch-test/index.html) | Set up six leaves at home, then boil, decolourise and test them with iodine in the lab, to find out what a leaf needs to make starch |
+| [From leaf to energy](photosynthesis/index.html) | Follow photosynthesis and respiration from the whole leaf to the inside of a cell |
+| [Build the Equation](build-equation/index.html) | Find out where the atoms go |
+| [Sprout's Secret Kitchen](plant-story/index.html) | Read a story about photosynthesis and respiration |
 
-Each simulation is one HTML file. Download it and open it in a browser. It needs no installation.
+They open in a browser and need no installation.
 
 To run the checks for the starch test (Node 22+ and Google Chrome on a Mac):
 

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From leaf to energy: photosynthesis and respiration</title>
+<style>
+:root{--bg:#0c1a18;--ink:#eef4ee;--soft:#a9bcb2;--line:#2a3f39;--key:#f0c14b;--panel:#122522}
+.light{--bg:#fff;--ink:#14231e;--soft:#4b5f56;--line:#cfd9d3;--key:#8a5a00;--panel:#f5f8f5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 370px;height:100dvh}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+:focus-visible{outline:3px solid #58a6ff;outline-offset:2px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:22px;margin:0 auto 0 0;font-weight:650}
+h2{font-size:26px;line-height:1.2;margin:0 0 4px}
+[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.gap{width:12px}
+main{position:relative;min-height:0;min-width:0;display:grid;place-items:center;padding:8px}
+main svg{width:100%;height:100%}
+.lab{cursor:pointer}.lab text{font-size:25px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round}
+.lab line{stroke:var(--ink);stroke-width:1.8}.lab .halo{stroke:var(--bg);stroke-width:5;opacity:.65}
+.lab circle{fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.lab:hover text,.lab.on text{fill:var(--key)}.lab.on text{font-weight:700}.lab.on line:not(.halo){stroke:var(--key);stroke-width:3}.lab.on circle{fill:var(--key)}
+.lab:focus{outline:none}.lab:focus-visible text{text-decoration:underline;fill:var(--key)}
+.bar{stroke:var(--ink);stroke-width:4}.sc{font-size:22px;fill:var(--ink)}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:22px;overflow:auto}
+aside p{margin:0 0 14px}.size{color:var(--key);font-weight:600}.note{color:var(--soft);font-size:15px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+a{color:inherit}
+.photos{display:grid;grid-template-columns:1.7fr 1fr;gap:20px;align-items:center;width:100%;padding:12px 20px}
+figure{margin:0}figure div{overflow:hidden;border-radius:4px;background:#000}
+figure img{display:block;width:100%}.tem{aspect-ratio:1920/610}
+figcaption{padding-top:8px;font-size:16px}
+@media(max-width:900px){body{grid-template:auto auto auto auto/1fr;height:auto}aside{border-left:0;border-top:1px solid var(--line)}.photos{grid-template-columns:1fr}.lab text{font-size:30px}}
+@media print{body{display:block;height:auto}header,details{display:none}main svg{height:auto}aside{border:0}}
+
+nav{grid-column:1/-1;display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{border:0;border-radius:0;flex:1;white-space:nowrap;color:var(--soft);min-height:48px;border-bottom:3px solid transparent}
+nav button[aria-current]{color:var(--ink);font-weight:650;border-bottom-color:var(--key);background:none}
+main.full{padding:0}main.full svg{position:absolute;inset:0}
+.pic{--ink:#fff;--bg:#10201b;--key:#ffd65c}.pic .lab text{stroke-width:8px}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.sub button{font-size:16px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 14px}.opt.good{border-color:#3fae62;border-width:2px}.opt.bad{border-color:#d08a4a;border-width:2px}
+.ask{border-top:1px solid var(--line);padding:14px 0 4px}.ask h3,.ctl h3{font-size:18px;line-height:1.35;margin:0 0 10px}
+.go{background:var(--key);color:#1a1400;border-color:var(--key);font-weight:650;width:100%;margin-top:6px}.light .go{color:#fff}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:10px}.row>span{flex:1}.row b{min-width:28px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}.row button{min-width:44px;font-size:20px;padding:4px}
+.row .w{font-size:16px;padding:6px 10px}
+.flow{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:2 18;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-20}}
+.m{transition:transform 1.3s ease-in-out,opacity 1.3s}.cap{font-size:26px;fill:var(--ink);font-weight:600}.sm{font-size:22px;fill:var(--soft)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:19px;margin:0 0 12px}.eq select{font:inherit;min-height:44px;border-radius:6px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);padding:0 4px}
+.eq span{white-space:nowrap}.eq sub{line-height:0}
+.gh{opacity:.2}
+.res{border-left:4px solid var(--key);padding-left:12px}
+@media(max-width:900px){main{min-height:56vw}nav button{font-size:15px;padding:6px 5px}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}.m{transition:none}}
+@media print{nav,.ask,.sub,.go{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>From leaf to energy</h1>
+  <button id="quiz" aria-pressed="false">Test yourself</button><button id="light" aria-pressed="false">White background</button><button id="full">Full screen</button>
+</header>
+<nav aria-label="Scenes"></nav>
+<main id="stage"></main>
+<aside id="info"></aside>
+<script>
+// Labelled views. Each part: name, anchor in % of the picture, label x and y, label side, size, text, deeper text, [path of a moving flow, colour].
+const FULL=[0,-7,1600,914.3],CROP=[0,-83,1600,1066.7];
+const V={
+field:{img:'field',box:FULL,bar:10.2,unit:'50 cm',alt:'One sunflower in an open field with the soil cut away to show its roots.',
+ intro:['One plant, one field','About 1.8 m tall','A plant takes in simple materials and builds its own food. Select a label to follow each one.'],
+ ask:['This sunflower grew from a seed lighter than 1 gram. Where does most of its dry mass come from?',[['The soil','Not quite. In the 1600s Jan van Helmont grew a willow for five years. The tree gained about 74 kg, but the soil lost only about 57 g.'],['Carbon dioxide in the air',1,'Yes. Carbon and oxygen from carbon dioxide make up most of a plant’s dry mass. Hydrogen comes from water.'],['Sunlight','Not quite. Light gives energy, and the mass it adds is far too small to measure. The atoms must come from matter.']]],
+ parts:[
+ ['Sunlight',43.6,28,330,120,'end','The energy source','Leaves absorb light and use its energy to make sugar.','Chlorophyll absorbs mostly red and blue light. It reflects more green light, which is why leaves look green.',['M345 120 L716 238','#ffd65c']],
+ ['Carbon dioxide',42.6,48,330,400,'end','About 0.04% of the air','This gas enters the leaves through tiny pores. It supplies the carbon for sugar.','There are only about 4 molecules of carbon dioxide in every 10,000 molecules of dry air, so it often limits how fast a plant can grow.',['M345 400 L705 420','#d9e2e0']],
+ ['Roots',50.2,82,520,845,'end','Spread through the soil','Roots take in water and minerals, and hold the plant in place.','Root cells have no chloroplasts. They rely on sugar sent down from the leaves, and they respire all day and night.'],
+ ['Leaf',55.8,32,1170,230,'start','The main site of photosynthesis','A broad, thin leaf catches plenty of light, and gases reach its cells quickly.','Being thin keeps the diffusion distance short: most cells are less than 0.2 mm from the air.'],
+ ['Oxygen',57.8,47.5,1250,400,'start','A product of photosynthesis','Oxygen made in the leaf passes out into the air.','This oxygen comes from water molecules, not from carbon dioxide. The plant’s own cells use some of it in respiration.',['M930 428 L1235 402','#ff9c8f']],
+ ['Stem',50.1,61,1170,560,'start','Transport route','Carries water up to the leaves and sugar to the rest of the plant.','Water moves up in xylem. Sugar moves in phloem, both up and down.'],
+ ['Water',50.6,74,1170,740,'start','Taken in by the roots','Water travels up the stem to the leaves, where it is split during photosynthesis.','Most of the water a plant takes up evaporates from its leaves. This pulls more water up the stem.',['M802 800 C806 700 800 560 801 400 L801 250','#7cc4ff']]]},
+stoma:{img:'stoma-open',img2:'stoma-closed',box:CROP,bar:12.6,unit:'20 µm',alt:'Surface of a leaf with stomata between interlocking skin cells.',
+ intro:['The leaf surface','Each stoma is only a few hundredths of a millimetre long','Tiny pores called stomata let gases in and out. Change the conditions and watch what the plant does.'],
+ parts:[
+ ['Guard cell',47.4,44.4,420,230,'end','One of a pair','Two guard cells surround each pore. They swell to open it and go limp to close it.','In light, potassium ions are pumped into the guard cells. Water follows by osmosis. The thick inner walls bend as the cells swell, and the pore opens.'],
+ ['Chloroplast',44.5,55.2,360,650,'end','Found in guard cells','Guard cells have chloroplasts. The other skin cells here do not.','Most epidermal cells are clear, so light passes through them to the cells below.'],
+ ['Stoma',50.4,51.2,1120,290,'start','The pore itself','Carbon dioxide enters here. Oxygen and water vapour leave. The plural is stomata.','Many plants have most of their stomata on the shaded lower surface, where less water is lost. Sunflowers have them on both sides.'],
+ ['Epidermal cell',67,72,1215,690,'start','Interlocking skin cell','These flat cells fit together like a jigsaw and protect the leaf.','They are covered by a waxy cuticle, so almost all gas exchange has to go through the stomata.']]},
+section:{img:'section',bar:13.55,unit:'50 µm',alt:'Slice through a leaf showing its layers of cells.',
+ intro:['Inside the leaf','About 0.2 mm thick','This is a slice through a typical broad leaf. Each layer has a different job.'],
+ ask:['Which layer does most of the photosynthesis?',[['Upper epidermis','Not quite. These cells have no chloroplasts. They let light pass straight through.'],['Palisade mesophyll',1,'Yes. These tall cells are packed close to the light and hold the most chloroplasts.'],['Spongy mesophyll','Close. These cells do photosynthesise, but they get less light and hold fewer chloroplasts.']]],
+ parts:[
+ ['Cuticle',35,8.5,400,48,'end','A thin layer of wax','Stops the leaf from drying out. It is clear, so light passes through.','It is thicker in plants from dry places.'],
+ ['Upper epidermis',11,15,205,170,'end','One cell thick','A clear skin that protects the leaf and lets light in.','These cells have no chloroplasts.'],
+ ['Palisade cell',20.5,38,205,330,'end','Tall, packed cells','The main site of photosynthesis. Chloroplasts line the edges, close to the light and air.','Keeping chloroplasts at the edge shortens the path for carbon dioxide. Chloroplasts can move to catch more light or to avoid damage from too much.'],
+ ['Spongy cell',12.5,62.5,205,520,'end','Loosely packed cells','Photosynthesises too. The gaps around these cells let gases move.','The wet cell surfaces give a large area for carbon dioxide to dissolve before it enters the cells.'],
+ ['Guard cells',31.3,79.8,400,860,'end','Around a stoma','Open and close the pore between them.','The large air space above the pore helps carbon dioxide spread through the leaf.'],
+ ['Air space',34,71,1080,860,'start','Connected gaps','Lets carbon dioxide reach the cells and lets oxygen leave.','Gases diffuse about 10,000 times faster in air than in water.'],
+ ['Xylem',72.7,60.3,1390,380,'start','Coloured red here','Brings water and minerals from the roots.','Mature xylem vessels are dead, hollow tubes strengthened with lignin.'],
+ ['Phloem',75,66.8,1395,520,'start','Coloured blue here','Carries sugar from the leaf to the rest of the plant.','Sugar moves mainly as sucrose, through living sieve tubes helped by companion cells.'],
+ ['Lower epidermis',85,86.5,1360,700,'start','One cell thick','The lower skin, where the stomata are.','Cooler and more shaded than the top, so less water is lost.']]},
+cell:{img:'cell',bar:12.5,unit:'10 µm',alt:'Cutaway drawing of a leaf cell with its wall, vacuole, nucleus, chloroplasts and mitochondria.',
+ intro:['One leaf cell','About 60 µm long','The top has been removed. Look for the two parts that handle energy: green chloroplasts and orange mitochondria.'],
+ ask:['Do plant cells need mitochondria?',[['No, they have chloroplasts','Not quite. Chloroplasts make sugar, but the cell still has to release the energy stored in it.'],['Yes, all the time',1,'Yes. Plant cells respire day and night. Mitochondria release energy from sugar and store it in ATP.'],['Only at night','Not quite. Respiration goes on all the time. In bright light photosynthesis is faster, so it hides the gas exchange of respiration.']]],
+ parts:[
+ ['Golgi apparatus',33.3,59,400,860,'end','A stack of flat sacs','Sorts and packages proteins and other materials.','In plants it also makes some of the sugars used in the cell wall.'],
+ ['Nucleus',21.5,44,205,470,'end','About 10 µm across here','Holds most of the cell’s DNA and controls its activity.','It codes for most chloroplast and mitochondrial proteins.'],
+ ['Nucleolus',26.7,47.5,205,620,'end','Inside the nucleus','Makes the parts of ribosomes.','Ribosomal RNA is copied here and joined with proteins.'],
+ ['Mitochondrion',25.9,29.3,205,180,'end','0.5–1 µm wide','Releases energy from sugar.','Aerobic respiration finishes here, and most of the cell’s ATP is made here when oxygen is available.'],
+ ['Endoplasmic reticulum',36,40,470,48,'end','Folded membrane sheets','Makes and moves proteins and lipids.','Rough ER carries ribosomes. Smooth ER makes lipids.'],
+ ['Vacuole',58,42,1120,48,'start','Fills much of the cell','A large sac of watery sap. It keeps the cell firm.','Water pressure from the vacuole pushes chloroplasts towards the edge of the cell and keeps the plant upright.'],
+ ['Cell wall',91.2,29,1330,150,'start','Outside the membrane','A strong layer of cellulose that supports the cell.','It lets water and dissolved substances through. It is drawn thicker than life here.'],
+ ['Cell membrane',89.55,31,1390,300,'start','Just inside the wall','Controls what enters and leaves the cell.','About 7–8 nm thick, too thin to see with a light microscope.'],
+ ['Chloroplast',83,40,1395,460,'start','5–10 µm long','Makes sugar using light energy.','Found in green parts of the plant. Root cells have none.'],
+ ['Cytoplasm',86.3,48.5,1330,740,'start','Fills the space around the parts','A jelly-like fluid where many reactions happen.','Glycolysis, the first stage of respiration, happens here.']]},
+chloroplast:{img:'chloroplast',bar:16.2,unit:'1 µm',alt:'Cutaway drawing of a chloroplast with its double membrane, grana, stroma and starch grains.',
+ intro:['Chloroplast','About 5–10 µm long','Photosynthesis happens here. Light energy is captured and stored as chemical energy in sugar. Select any label to find out what that part does.'],
+ parts:[
+ ['Thylakoid',46.2,26,330,48,'end','300–550 nm across','One flat, hollow sac. Its membrane holds chlorophyll, the green pigment that absorbs light. The light-dependent reactions happen here.','Light energy splits water, releases oxygen and makes ATP and NADPH.'],
+ ['Starch grain',25,32,205,150,'end','Grows in the light, shrinks in the dark','Extra sugar stored as starch. This is what turns blue-black in the iodine test.','Glucose units join into long starch chains. At night the starch is broken down, and sugars are sent to the rest of the plant.'],
+ ['DNA',23.6,43.5,205,262,'end','About 120,000–170,000 base pairs','The chloroplast has its own DNA, separate from the DNA in the nucleus.','This supports the endosymbiotic theory: chloroplasts came from photosynthetic bacteria that lived inside another cell. Most chloroplast proteins are now coded in the nucleus.'],
+ ['Stroma lamella',14.6,50.3,205,610,'end','One membrane sac thick','A thin sheet that connects one granum to the next, so the thylakoids form one joined system.','Photosystem I and ATP synthase sit mainly on these sheets and on the outer faces of the grana, where there is room for them to stick out into the stroma.'],
+ ['Lipid droplet',39.2,80.1,400,860,'end','45–60 nm across','A tiny store of oils and pigments. Its full name is plastoglobule.','Plastoglobules are attached to thylakoid membranes and grow when the plant is stressed.'],
+ ['Outer membrane',60,14.55,1130,48,'start','First of two membranes','The outer skin of the chloroplast. Small molecules pass through it easily.','The outer and inner membranes together are called the envelope. The space between them is only about 10–20 nm wide.'],
+ ['Inner membrane',70,19.15,1300,112,'start','Second of two membranes','Controls what enters and leaves, such as sugars leaving the chloroplast.','Transport proteins in this membrane swap sugar phosphates made in the Calvin cycle for phosphate from the cell. Carbon dioxide diffuses straight through.'],
+ ['Stroma',74.5,22.6,1390,205,'start','Fills the space around the grana','The fluid inside the chloroplast. Sugar is built here from carbon dioxide.','Enzymes of the Calvin cycle, including rubisco, use ATP and NADPH from the thylakoids to turn carbon dioxide into sugar.'],
+ ['Granum',78.2,34.6,1395,322,'start','Usually 5–25 thylakoids','A stack of thylakoids. Stacking packs a large area of light-absorbing membrane into a small space. The plural is grana.','Photosystem II sits mainly where the membranes are stacked. Shade plants often build taller grana to catch more light.'],
+ ['Ribosome',84.6,73.2,1310,760,'start','About 17 nm across','Builds some of the proteins the chloroplast needs.','Chloroplast ribosomes are the smaller bacterial type (70S), not the larger type found in the cytoplasm (80S). This is more evidence for the endosymbiotic theory.']]},
+granum:{img:'granum',bar:11.1,unit:'100 nm',alt:'A granum cut open, showing the hollow space inside each thylakoid.',
+ intro:['One granum, cut open','About 0.5 µm across','The front has been cut away. Each thylakoid is a hollow sac, so you can see its membrane and the space inside it.'],
+ parts:[
+ ['ATP synthase',18.5,15.8,420,60,'end','Head about 10 nm across','An enzyme that makes ATP, the cell’s energy carrier.','Hydrogen ions build up in the lumen. As they flow out through ATP synthase, the enzyme turns and makes ATP from ADP and phosphate. It sits only where there is space, so it is not found inside the stack.'],
+ ['Thylakoid membrane',30,33.55,242,470,'end','Two layers of lipid, with proteins','Holds chlorophyll and the proteins that capture light energy.','Electrons pass from photosystem II to photosystem I through this membrane. Their energy pumps hydrogen ions into the lumen.'],
+ ['Lumen',26,44.35,205,640,'end','The space inside a thylakoid','The hollow inside of the sac. Water is split on this side of the membrane.','Splitting water releases oxygen, electrons and hydrogen ions. The hydrogen ions make the lumen more acidic than the stroma.'],
+ ['Stroma lamella',88,33.2,1390,175,'start','Connects this granum to others','This thylakoid carries on beyond the stack and joins the next granum.','It carries photosystem I and ATP synthase, which need contact with the stroma.'],
+ ['Stroma',85,44,1395,420,'start','Outside the thylakoids','ATP and NADPH made by the thylakoids are released here and used to build sugar.','The active head of ATP synthase faces the stroma, so ATP is made exactly where the Calvin cycle needs it.'],
+ ['Granum',66,58,1330,640,'start','Usually 5–25 thylakoids','The whole stack of thylakoids. This one has 13.','Photosystem II and its light-harvesting proteins are concentrated in the stacked membranes.']]},
+mito:{img:'mito',bar:23.2,unit:'0.5 µm',alt:'Cutaway drawing of a mitochondrion with folded inner membrane.',
+ intro:['Mitochondrion','0.5–1 µm wide','Aerobic respiration finishes here. Energy stored in sugar is released and used to make ATP.'],
+ ask:['Why is the inner membrane folded?',[['To make it stronger','Not quite. Think about what is attached to the membrane.'],['To fit in more reactions',1,'Yes. Folding gives a much larger surface, so there is room for more of the proteins that make ATP.'],['To store sugar','Not quite. Mitochondria do not store sugar.']]],
+ parts:[
+ ['Outer membrane',28,19.9,400,48,'end','First of two membranes','Surrounds the mitochondrion. Small molecules pass through it.','Like chloroplasts, mitochondria came from bacteria that lived inside another cell.'],
+ ['Inner membrane',5.1,43,205,200,'end','Second membrane, deeply folded','Holds the proteins that make most of the ATP.','The electron transport chain pumps hydrogen ions out of the matrix, across this membrane.'],
+ ['Matrix',9.5,37,205,380,'end','The space inside','A thick fluid full of enzymes. Carbon dioxide is released here.','The link reaction and the Krebs cycle happen in the matrix.'],
+ ['Ribosome',37.6,61.8,400,860,'end','Makes proteins','Builds a few of the mitochondrion’s own proteins.','It also has its own DNA, which is usually inherited from the mother in humans.'],
+ ['Crista',60.2,31,1000,48,'start','One fold of the inner membrane','Folds give more surface for making ATP. The plural is cristae.','Cells that use a lot of energy, such as muscle cells, have mitochondria with more cristae.'],
+ ['ATP synthase',88.7,36.5,1390,250,'start','Drawn larger than life','An enzyme that makes ATP.','Hydrogen ions flow back into the matrix through it. At the end of the chain, oxygen accepts electrons and hydrogen ions and forms water.'],
+ ['DNA',77.2,60,1390,640,'start','A small loop','Carries a few of the genes the mitochondrion needs.','Most mitochondrial proteins are coded in the nucleus.']]}};
+for(const k in V)for(const p of V[k].parts)console.assert(p.length>=9&&p[1]>0&&p[1]<100&&p[2]>0&&p[2]<100,'bad part',k,p[0]);
+// Scenes: title, [view, tab name], teacher note
+const S=[['Plant',[['field']],'MS-LS1-6. Common idea to challenge: plants get their food from the soil.'],
+ ['Leaf surface',[['stoma']],'MS-LS1-6. Ask: why can’t a plant keep its stomata open all the time?'],
+ ['Leaf layers',[['section']],'Links structure to function. Ask: how does each layer help the palisade cells?'],
+ ['Cell',[['cell']],'Common idea to challenge: plants photosynthesise instead of respiring.'],
+ ['Chloroplast',[['chloroplast','Whole chloroplast'],['granum','One granum'],['photos','Real images']],'HS-LS1-5. Use the real images to discuss what each microscope can show.'],
+ ['Photosynthesis',[['photo']],'MS-LS1-6 and HS-LS1-5. Try 6 carbon dioxide with 4 water, then with 9 water, to discuss limiting factors.'],
+ ['Respiration',[['mito','Mitochondrion'],['resp','Release the energy']],'HS-LS1-7. Ask: what happens to every atom of the glucose?']];
+const $=i=>document.getElementById(i),VIEWS=S.flatMap(s=>s[1].map(t=>t[0]));let view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'field',on=-1,quiz=null,deep=false,env={light:true,water:true};
+const scene=()=>S.findIndex(s=>s[1].some(t=>t[0]==view));
+const box=o=>o.box||[220,50,1160,773.3],px=(o,p)=>{const[x,y,w,h]=box(o);return[x+w*p[1]/100,y+h*p[2]/100]};
+const NOTE=`<details><summary>How accurate is this drawing?</summary><p class="note">Overall sizes and proportions follow published ranges. Membranes, cell walls, ribosomes and ATP synthase are drawn larger than life so you can see them. Colours are chosen for clarity: chlorophyll really is green, but most other cell parts are nearly colourless.</p><p class="note">Sources: <a href="https://openstax.org/books/biology/pages/30-4-leaves">OpenStax Biology: Leaves</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8527009/">How to Measure Grana (2021)</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK9905/">The Cell: A Molecular Approach</a>, <a href="https://en.wikipedia.org/wiki/Chloroplast">Wikipedia: Chloroplast</a></p></details>`;
+function tabs(){const t=S[scene()][1];return t.length<2?'':`<div class="sub">${t.map(([v,n])=>`<button data-v="${v}" aria-pressed="${v==view}">${n}</button>`).join('')}</div>`}
+function tail(){const i=VIEWS.indexOf(view),n=VIEWS[i+1];return`<details><summary>For teachers</summary><p class="note">${S[scene()][2]} Codes are from the US Next Generation Science Standards.</p></details>`+(n?`<button class="go" data-v="${n}">Next: ${next(n)}</button>`:'')}
+const next=n=>({stoma:'the leaf surface',section:'inside the leaf',cell:'one leaf cell',chloroplast:'the chloroplast',granum:'one granum',photos:'real microscope images',photo:'make glucose',mito:'the mitochondrion',resp:'release the energy'})[n];
+function info(t,s,b,d,extra=''){$('info').innerHTML=`${tabs()}<div aria-live="polite"><h2>${t}</h2><p class="size">${s}</p><p>${b}</p></div>${d?`<details class="dp" ${deep?'open':''}><summary>Go deeper (grades 9–12)</summary><p>${d}</p></details>`:''}${extra}${tail()}`;const e=$('info').querySelector('.dp');if(e)e.ontoggle=()=>deep=e.open}
+const askBox=q=>`<div class="ask"><h3>${q[0]}</h3>${q[1].map((o,i)=>`<button class="opt" data-o="${i}">${o[0]}</button>`).join('')}<p class="fb" aria-live="polite"></p></div>`;
+function nav(){document.querySelector('nav').innerHTML=S.map((s,i)=>`<button data-v="${s[1][0][0]}" ${i==scene()?'aria-current="step"':''}>${i+1}. ${s[0]}</button>`).join('')}
+const open=()=>env.light&&env.water;
+function stomaCtl(){const m=open()?'<b>Open.</b> The guard cells are swollen with water. Carbon dioxide enters, but water vapour escapes too.':!env.water?'<b>Closed.</b> The plant is short of water. The guard cells have gone limp, which saves water. Carbon dioxide can’t get in, so photosynthesis slows down.':'<b>Closed.</b> Without light there is no photosynthesis, so the leaf doesn’t need carbon dioxide. Closing saves water.';
+  const b=(k,v,t)=>`<button class="w" data-env="${k}" data-val="${v}" aria-pressed="${env[k]==v}">${t}</button>`;
+  return`<div class="ctl ask"><h3>Change the conditions</h3><div class="row"><span>Light</span>${b('light',true,'Day')}${b('light',false,'Night')}</div><div class="row"><span>Soil</span>${b('water',true,'Moist')}${b('water',false,'Dry')}</div><p class="res" aria-live="polite">${m}</p><p class="note">Some desert plants do the opposite and open their stomata at night.</p></div>`}
+function draw(){
+  nav();history.replaceState(null,'','#'+view);const main=$('stage'),o=V[view];main.className=o&&o.box?'full':'';
+  $('quiz').setAttribute('aria-pressed',!!quiz);$('quiz').disabled=!o;
+  if(view=='photos'){
+    $('stage').innerHTML=`<div class="photos"><figure><div class="tem"><img src="img/lettuce-tem.jpg" alt="Grey electron microscope image of part of a lettuce chloroplast with stacked grana."></div><figcaption><b>Electron microscope.</b> Part of a lettuce chloroplast. The striped blocks are grana, and the scale bar is 200 nm.</figcaption></figure><figure><div><img src="img/lime-light.jpg" alt="Light microscope view of green chloroplasts in lime tissue."></div><figcaption><b>Light microscope.</b> Lime chloroplasts appear as small green dots.</figcaption></figure></div>`;
+    return info('Real microscope images','What can each microscope show?','A school light microscope at ×400 shows chloroplasts as small green dots. It can’t show the thylakoids, because they are smaller than light waves can reveal.','An electron microscope uses electrons, which have a much shorter wavelength than light. Its images are always grey, so any colour has been added later.','<p class="note">Electron image: <a href="https://commons.wikimedia.org/wiki/File:Lettuce_Chloroplast_STEM.jpg">Yuv345</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped. Light image: <a href="https://commons.wikimedia.org/wiki/File:Lime_chloroplasts.jpg">Mjolk1</a>, CC0.</p>');}
+  if(!o)return reaction();
+  const w=box(o)[2]*o.bar/100,closed=view=='stoma'&&!open(),X=o.box?1390:1560,Y=o.box?835:862;
+  main.innerHTML=`<svg class="${o.box?'pic':''}" viewBox="0 0 1600 900" ${o.box?'preserveAspectRatio="xMidYMid slice"':''} role="group" aria-label="${o.alt}"><image href="img/${closed?o.img2:o.img}.webp" x="${box(o)[0]}" y="${box(o)[1]}" width="${box(o)[2]}" height="${box(o)[3]}"/>
+    ${view=='stoma'&&!env.light?'<rect x="-400" y="-400" width="2400" height="1700" fill="#061026" opacity=".5"/>':''}
+    ${view=='stoma'&&open()?'<path class="flow" stroke="#d9e2e0" d="M700 150 C720 300 770 380 800 455"/><text class="cap" x="690" y="135" text-anchor="end" style="paint-order:stroke;stroke:#10201b;stroke-width:7px">Carbon dioxide in</text><path class="flow" stroke="#7cc4ff" d="M815 455 C850 380 900 260 930 160"/><text class="cap" x="945" y="150" style="paint-order:stroke;stroke:#10201b;stroke-width:7px">Water vapour and oxygen out</text>':''}
+    ${o.parts.map((p,i)=>p[9]?`<path class="flow" stroke="${p[9][1]}" d="${p[9][0]}"/>`:'').join('')}
+    ${o.parts.map((p,i)=>{const[x,y]=px(o,p),lx=p[3]+(p[5]=='end'?10:-10),hide=quiz&&!quiz.done.has(i),n=hide?String.fromCharCode(65+i):p[0],thin=p[9]&&p[9][0].includes(' L')&&!p[9][0].includes('C');
+    return`<g class="lab ${i==on?'on':''}" data-i="${i}" role="button" tabindex="0" aria-label="${hide?'Label '+n:n}">${thin?'':`<line class="halo" x1="${lx}" y1="${p[4]}" x2="${x}" y2="${y}"/><line x1="${lx}" y1="${p[4]}" x2="${x}" y2="${y}"/><circle cx="${x}" cy="${y}" r="6"/>`}<text x="${p[3]}" y="${p[4]+8}" text-anchor="${p[5]}">${n}</text></g>`}).join('')}
+    <line class="bar" x1="${X-w}" x2="${X}" y1="${Y}" y2="${Y}"/><text class="sc" x="${X-w/2}" y="${Y-14}" text-anchor="middle">${o.unit}</text></svg>`;
+  if(quiz)return;
+  const extra=view=='stoma'?stomaCtl():o.ask?askBox(o.ask):'';
+  if(on<0)info(...o.intro,'',extra+NOTE);else{const p=o.parts[on];info(p[0],p[6],p[7],p[8],extra)}
+}
+// ---------- label quiz ----------
+const plain=t=>/^(DNA|ATP|Golgi)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
+function ask(msg=''){const P=V[view].parts,left=P.map((_,i)=>i).filter(i=>!quiz.done.has(i));on=-1;
+  if(!left.length){const n=P.length;draw();$('info').innerHTML=`${msg}<h2>${quiz.first} of ${n} right first time</h2><p>${quiz.first==n?'You know every part.':'Try again to improve your score.'}</p><button id="again" class="opt">Try again</button>${tail()}`;$('again').onclick=start;return}
+  quiz.q=left[Math.random()*left.length|0];quiz.miss=false;draw();$('info').innerHTML=`${msg}<h2>Which label shows ${view=='field'?'':'the '}${plain(P[quiz.q][0])}?</h2><p class="note">Select a letter on the drawing. ${quiz.done.size} of ${P.length} done.</p><div class="clue" aria-live="polite"></div>`}
+function start(){quiz={done:new Set,first:0};ask()}
+function pick(i){const P=V[view].parts;if(!quiz){on=i;draw();document.querySelector(`[data-i="${i}"]`).focus();return}
+  if(quiz.done.has(i))return;
+  if(i==quiz.q){if(!quiz.miss)quiz.first++;quiz.done.add(i);ask(`<p aria-live="polite"><b>Correct.</b> ${P[i][7]}</p>`)}
+  else{quiz.miss=true;document.querySelector('.clue').innerHTML=`<p><b>Not quite.</b> Label ${String.fromCharCode(65+i)} is something else. Here is a clue: ${P[quiz.q][7]}</p>`}}
+// ---------- reactions ----------
+const COL={C:['#8d9499','#23282b'],O:['#f0796b','#9c1f18'],H:['#ffffff','#b4bec2']},RAD={C:15,O:14,H:9.5};
+const rad=d=>d*Math.PI/180,MOL={CO2:[['O',-25,0],['C',0,0],['O',25,0]],O2:[['O',-11,0],['O',11,0]],H2O:[['H',-15,11],['H',15,11],['O',0,-2]]};
+{const g=[],ring=[[26,15],[0,30],[-26,15],[-26,-15],[0,-30]];ring.forEach(([x,y],i)=>{const a=Math.atan2(y,x),at=(r,d,X=x,Y=y)=>[X+r*Math.cos(a+rad(d)),Y+r*Math.sin(a+rad(d))];
+  g.push(['C',x,y],['H',...at(19,-48)]);if(i<4){const o=at(24,28),h=at(17,28,...o);g.push(['H',...h],['O',...o])}else{const c=at(25,25),q=at(24,-12,...c);g.push(['H',...at(19,95,...c)],['H',...at(19,45,...c)],['C',...c],['H',...at(16,-30,...q)],['O',...q])}});g.push(['O',26,-15]);
+  MOL.GLU=g.sort((a,b)=>'HOC'.indexOf(a[0])-'HOC'.indexOf(b[0])).map(([e,x,y])=>[e,x*1.25,y*1.25])}
+const count=(m,e)=>MOL[m].filter(a=>a[0]==e).length;
+for(const e of 'CHO')console.assert(6*count('CO2',e)+6*count('H2O',e)==count('GLU',e)+6*count('O2',e),'equation not balanced: '+e);
+const DEFS=`<defs>${Object.entries(COL).map(([k,[a,b]])=>`<radialGradient id="g${k}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join('')}</defs>`;
+const mol=(m,x,y,s=1,o=1)=>`<g class="m" style="transform:translate(${x}px,${y}px) scale(${s});opacity:${o}">${MOL[m].map(([e,a,b])=>`<circle cx="${a}" cy="${b}" r="${RAD[e]}" fill="url(#g${e})"/>`+(m=='GLU'?'':`<text x="${a}" y="${b+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${e=='H'?'#20302b':'#fff'}">${e}</text>`)).join('')}</g>`;
+const RX={photo:{title:'Make glucose',img:'chloroplast',names:{CO2:'Carbon dioxide',H2O:'Water',GLU:'Glucose',O2:'Oxygen'},inp:[['CO2',6,4],['H2O',6,4]],out:[['GLU',1],['O2',6]],max:12,
+   word:'carbon dioxide + water → glucose + oxygen',eq:['CO2','H2O','GLU','O2'],goal:'Choose how many molecules to give the chloroplast, then switch on the light. Can you make one glucose molecule with nothing left over?'},
+ resp:{title:'Release the energy',img:'mito',names:{CO2:'Carbon dioxide',H2O:'Water',GLU:'Glucose',O2:'Oxygen'},inp:[['GLU',1,1],['O2',6,4]],out:[['CO2',6],['H2O',6]],max:12,
+   word:'glucose + oxygen → carbon dioxide + water',eq:['GLU','O2','CO2','H2O'],goal:'Cells break glucose down to release its energy. Give the cell glucose and oxygen. How much oxygen does one glucose need?'}};
+const ST={photo:{n:[4,4],light:1,done:null},resp:{n:[1,4],light:1,done:null}};
+const F={CO2:'<span>CO<sub>2</sub></span>',H2O:'<span>H<sub>2</sub>O</span>',O2:'<span>O<sub>2</sub></span>',GLU:'<span>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span>'};
+function react(k,n,light){const r=RX[k],sets=Math.min(...r.inp.map((m,i)=>Math.floor(n[i]/m[1]))),made=k=='photo'&&!light?0:sets;return{made,left:n.map((v,i)=>v-made*r.inp[i][1]),out:r.out.map(m=>m[1]*made)}}
+console.assert(react('photo',[6,9],1).left[1]==3&&react('photo',[6,6],0).made==0&&react('photo',[5,12],1).made==0&&react('resp',[2,12],1).out[0]==12,'reaction rules');
+function spots(m,side,row){const big=m=='GLU',L=[],c=big?2:4,x0=side?1165:85,y0=row?565:150;for(let i=0;i<12;i++)L.push(big?[x0+80+(i%2)*190,y0+115]:[x0+(i%c)*118,y0+(i/c|0)*95]);return L}
+let phase=0;
+function stageRx(){const k=view,r=RX[k],s=ST[k],R=s.done,C=[800,450];let g='';
+  r.inp.forEach(([m],i)=>{const p=spots(m,0,i),sc=m=='GLU'?1.25:1.3;g+=`<text class="cap" x="45" y="${(i?565:150)-62}">${r.names[m]}</text>`;for(let j=0;j<s.n[i];j++){const used=R&&j>=R.left[i];if(phase==2&&used)g+=mol(m,...p[j],sc).replace('class="m"','class="gh"').replace('opacity:1','');g+=phase&&used?mol(m,...C,.3,0):mol(m,...p[j],sc)}
+    if(phase==2&&R.left[i]&&R.made)g+=`<text class="sm" x="45" y="${(i?565:150)-32}" style="fill:var(--key)">${R.left[i]} left over</text>`});
+  r.out.forEach(([m],i)=>{const p=spots(m,1,i),sc=m=='GLU'?1.25:1.3;g+=`<text class="cap" x="1125" y="${(i?565:150)-62}">${r.names[m]}</text>`;if(R)for(let j=0;j<R.out[i];j++)g+=phase==2?mol(m,...p[j],sc):mol(m,...C,.3,0)});
+  const sun=k=='photo'&&s.light;$('stage').innerHTML=`<svg viewBox="0 0 1600 900" role="img" aria-label="${r.word}">${DEFS}<image href="img/${r.img}.webp" x="520" y="265" width="560" height="373" opacity="${k=='photo'&&!s.light?.45:1}"/>
+   <path d="M500 450 h-16 m96 0" stroke="none"/>${sun?[-110,0,110].map(x=>`<path class="flow" stroke="#ffd65c" style="animation-duration:${s.light==1?2.4:.8}s" d="M${800+x*1.2} 95 L${800+x} 290"/>`).join('')+'<text class="cap" x="800" y="72" text-anchor="middle">Light energy</text>':k=='photo'?'<text class="sm" x="800" y="230" text-anchor="middle">No light</text>':''}
+   ${k=='resp'&&phase==2&&R.made?[-110,0,110].map(x=>`<path class="flow" stroke="#ffd65c" d="M${800+x} 280 L${800+x*1.2} 110"/>`).join('')+'<text class="cap" x="800" y="80" text-anchor="middle">Energy: ATP and heat</text>':''}
+   <text class="cap" x="800" y="705" text-anchor="middle">${k=='photo'?'Chloroplast':'Mitochondrion'}</text>${g}</svg>`}
+function message(){const k=view,s=ST[k],R=s.done,r=RX[k];if(!R||phase<2)return'';const N=r.inp.map(m=>r.names[m[0]].toLowerCase());
+  if(k=='photo'&&!s.light)return'<b>Nothing happened.</b> The materials are there, but there is no light energy. Switch the light on.';
+  const need=r.inp.map((m,i)=>m[1]-s.n[i]);
+  if(!R.made){const t=need.map((v,i)=>v>0?`${v} more ${N[i]}`:'').filter(Boolean).join(' and ');return`<b>Not enough to ${k=='photo'?'make glucose':'break down the glucose fully'}.</b> Add ${t}.${k=='resp'&&need[1]>0?' Without enough oxygen, cells release much less energy from each glucose.':''}`}
+  const lo=R.left.map((v,i)=>v?`${v} ${N[i]}`:'').filter(Boolean),what=k=='photo'?`You made ${R.made} glucose and ${R.out[1]} oxygen.`:`You made ${R.out[0]} carbon dioxide and ${R.out[1]} water. The energy released can make about ${R.made==1?'30':'60'} ATP.`;
+  const dim=k=='photo'&&s.light==1?' Dim light makes the reaction slower. Try bright light.':'';
+  if(!lo.length)return`<b>Perfect match.</b> ${what} Nothing is left over, so no atoms were gained or lost.${dim}`;
+  const lim=R.left[0]?1:0;return`<b>It worked, with some left over.</b> ${what} ${lo.join(' and ')} could not react${R.left[0]&&R.left[1]?'':`, because the ${N[lim]} ran out first. It is the limiting factor here`}.${dim}`}
+function eqBox(){const k=view,r=RX[k],s=ST[k];if(!s.tried)return'';const o=v=>`<option value="">?</option>`+Array.from({length:12},(_,i)=>`<option ${v==i+1?'selected':''}>${i+1}</option>`).join(''),sel=m=>m=='GLU'?'':`<select data-m="${m}" aria-label="Number of ${r.names[m].toLowerCase()} molecules">${o(s.eq?.[m])}</select>`;
+  const[a,b,c,d]=r.eq;return`<div class="ask"><h3>Now balance the equation from what you saw</h3><div class="eq">${sel(a)}${F[a]} + ${sel(b)}${F[b]} → ${sel(c)}${F[c]} + ${sel(d)}${F[d]}</div><button class="opt" id="check">Check</button><p class="fb res" aria-live="polite" ${s.eqm?'':'hidden'}>${s.eqm||''}</p></div>`}
+function reaction(){const k=view,r=RX[k],s=ST[k];stageRx();
+  $('info').innerHTML=`${tabs()}<h2>${r.title}</h2><p>${r.goal}</p><div class="ctl">${r.inp.map(([m],i)=>`<div class="row"><span>${r.names[m]}</span><button data-a="${i}" data-d="-1" aria-label="Remove one ${r.names[m].toLowerCase()}">−</button><b>${s.n[i]}</b><button data-a="${i}" data-d="1" aria-label="Add one ${r.names[m].toLowerCase()}">+</button></div>`).join('')}
+   ${k=='photo'?`<div class="row"><span>Light</span>${['Off','Dim','Bright'].map((t,i)=>`<button class="w" data-l="${i}" aria-pressed="${s.light==i}">${t}</button>`).join('')}</div>`:''}
+   <button class="go" id="run" ${phase==1?'disabled':''}>${k=='photo'?'Start the reaction':'Release the energy'}</button></div><p class="res" aria-live="polite" style="margin-top:14px" ${message()?'':'hidden'}>${message()}</p>${eqBox()}
+   <details class="dp" ${deep?'open':''}><summary>Go deeper (grades 9–12)</summary><p>${k=='photo'?'This equation is a summary. First, in the thylakoids, light energy splits water and makes ATP and NADPH. Then, in the stroma, the Calvin cycle uses them to fix carbon dioxide. The direct product is a three-carbon sugar, which the plant turns into glucose, sucrose or starch. Light, carbon dioxide and temperature can each limit the rate.':'Respiration has stages: glycolysis in the cytoplasm, then the link reaction, the Krebs cycle and oxidative phosphorylation in the mitochondrion. One glucose gives about 30–32 ATP. The overall equation looks like photosynthesis in reverse, but the steps and enzymes are different.'}</p></details>${tail()}`;
+  const e=$('info').querySelector('.dp');e.ontoggle=()=>deep=e.open}
+let timer;
+function run(){const k=view,s=ST[k];clearTimeout(timer);s.done=react(k,s.n,s.light);s.tried=s.tried||s.done.made>0;phase=0;stageRx();const quick=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!s.done.made){phase=2;return reaction()}
+  phase=1;reaction();move(0);timer=setTimeout(()=>{phase=2;reaction();move(1)},quick?0:k=='photo'&&s.light==1?3200:1400)}
+// replay: start each molecule at its old place, then let CSS slide it to the new one
+function move(out){const R=ST[view].done,g=[...document.querySelectorAll('#stage .m')],p=phase,end=g.map(e=>e.style.cssText);let i=0;const s=ST[view],tot=s.n[0]+s.n[1];
+  if(out)g.slice(tot).forEach(e=>e.style.cssText='transition:none;transform:translate(800px,450px) scale(.3);opacity:0');
+  else{const r=RX[view];r.inp.forEach(([m],q)=>spots(m,0,q).slice(0,s.n[q]).forEach(([x,y])=>{g[i++].style.cssText=`transition:none;transform:translate(${x}px,${y}px) scale(${m=='GLU'?1.25:1.3});opacity:1`}))}
+  $('stage').getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>g.forEach((e,j)=>e.style.cssText=end[j])))}
+function check(){const k=view,r=RX[k],s=ST[k],v={GLU:1};s.eq={};let blank=false;document.querySelectorAll('[data-m]').forEach(e=>{v[e.dataset.m]=+e.value;s.eq[e.dataset.m]=+e.value;if(!e.value)blank=true});
+  const[a,b,c,d]=r.eq,side=(x,y,e)=>v[x]*count(x,e)+v[y]*count(y,e),bad=[['C','carbon'],['H','hydrogen'],['O','oxygen']].find(([e])=>side(a,b,e)!=side(c,d,e));
+  s.eqm=blank?'Choose a number in every box first.':bad?`<b>Not balanced yet.</b> Count the ${bad[1]} atoms: there are ${side(a,b,bad[0])} on the left and ${side(c,d,bad[0])} on the right.`:`<b>Balanced.</b> Every atom on the left is also on the right.${k=='photo'?' The number is 6 for everything except glucose.':' Compare it with photosynthesis: the products of one are the starting materials of the other.'}`;reaction()}
+// ---------- events ----------
+function go(v){clearTimeout(timer);phase=ST[v]?.done?2:0;view=v;on=-1;quiz=null;draw();$('info').scrollTop=0}
+$('stage').onclick=e=>{const g=e.target.closest('.lab');if(g)pick(+g.dataset.i)};
+$('stage').onkeydown=e=>{const g=e.target.closest('.lab');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(+g.dataset.i)}};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+$('info').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,sc=$('info').scrollTop;
+  if(d.v)return go(d.v);
+  if(d.env){env[d.env]=d.val=='true';draw();$('info').querySelector(`[data-env=${d.env}][data-val=${d.val}]`).focus()}
+  if(d.o){const q=V[view].ask[1],o=q[d.o],ok=o[1]===1;$('info').querySelectorAll('.opt').forEach(x=>x.classList.remove('good','bad'));b.classList.add(ok?'good':'bad');$('info').querySelector('.fb').textContent=ok?o[2]:o[1]}
+  if(d.a){const s=ST[view],i=+d.a;clearTimeout(timer);s.n[i]=Math.max(0,Math.min(RX[view].inp[i][0]=='GLU'?2:12,s.n[i]+ +d.d));s.done=null;phase=0;reaction();$('info').querySelector(`[data-a="${i}"][data-d="${d.d}"]`).focus()}
+  if(d.l){clearTimeout(timer);ST[view].light=+d.l;ST[view].done=null;phase=0;reaction();$('info').querySelector(`[data-l="${d.l}"]`).focus()}
+  if(b.id=='run'){run()}if(b.id=='check'){check()}
+  $('info').scrollTop=sc};
+$('quiz').onclick=()=>{if(quiz){quiz=null;on=-1;draw()}else start()};
+$('light').onclick=()=>$('light').setAttribute('aria-pressed',document.body.classList.toggle('light'));
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+draw();
+</script>
+</body>
+</html>
