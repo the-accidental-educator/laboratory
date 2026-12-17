@@ -9,6 +9,7 @@ Open them online: https://the-accidental-educator.github.io/laboratory/
 | Simulation | What students do |
 |---|---|
 | [Testing a leaf for starch](starch-test/index.html) | Set up six leaves at home, then boil, decolourise and test them with iodine in the lab, to find out what a leaf needs to make starch |
+| [Testing a leaf for starch, with your teacher](starch-test-with-teacher/index.html) | The same experiment, with a cartoon teacher who welcomes students and drops in when something goes wrong |
 | [From leaf to energy](photosynthesis/index.html) | Follow photosynthesis and respiration from the whole leaf to the inside of a cell |
 | [Build the Equation](build-equation/index.html) | Find out where the atoms go |
 | [Sprout's Secret Kitchen](plant-story/index.html) | Read a story about photosynthesis and respiration |
@@ -20,4 +21,5 @@ To run the checks (Node 22+ and Google Chrome on a Mac):
 ```
 cd tools/starch-test-checks
 node full.mjs && node accidents.mjs && node reported.mjs && node mixing.mjs && node final.mjs && node others.mjs
+node ../../starch-test-with-teacher/check.mjs
 ```
