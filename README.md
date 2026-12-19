@@ -10,6 +10,7 @@ Open them online: https://the-accidental-educator.github.io/laboratory/
 |---|---|
 | [Testing a leaf for starch](starch-test/index.html) | Set up six leaves at home, then boil, decolourise and test them with iodine in the lab, to find out what a leaf needs to make starch |
 | [Testing a leaf for starch, with your teacher](starch-test-with-teacher/index.html) | The same experiment, with a cartoon teacher who welcomes students and drops in when something goes wrong |
+| [Testing a leaf for starch, with your teacher (v2, animated)](starch-test-with-teacher-v2/index.html) | The same experiment, with an animated teacher who blinks, talks, waves and gets dizzy after an explosion |
 | [From leaf to energy](photosynthesis/index.html) | Follow photosynthesis and respiration from the whole leaf to the inside of a cell |
 | [Build the Equation](build-equation/index.html) | Find out where the atoms go |
 | [Sprout's Secret Kitchen](plant-story/index.html) | Read a story about photosynthesis and respiration |
