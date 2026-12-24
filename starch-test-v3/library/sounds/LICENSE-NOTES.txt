@@ -1,0 +1,29 @@
+LAB SOUNDS - licence notes (downloaded 19 Dec 2026)
+====================================================
+No credit is required for any file here. A credit line is optional but kind.
+
+1) Kenney.nl  - CC0 (public domain). Use for anything, no credit.
+   Files with camelCase names, e.g. impactGlass_light_000.mp3, zap1.mp3
+   Source packs: Impact Sounds, Interface Sounds, Sci-Fi Sounds, Digital Audio, RPG Audio
+   Originals (OGG) + licence files are in _kenney-full-packs/
+   https://kenney.nl/assets
+
+2) Mixkit.co  - Mixkit Sound Effects Free License. Free for personal,
+   educational and commercial use, no attribution, no sign-up.
+   Files with dash-names, e.g. kettle-boiling.mp3, glass-break.mp3
+   One limit: don't share the sounds on their own as a sound pack/library.
+   Using them inside your simulations (even public on GitHub) is fine.
+   https://mixkit.co/license/#sfxFree
+
+Folders
+-------
+glassware/        clinks, glass impacts light/medium/heavy, glass break, sweeping glass
+liquids/          pouring, splash, drip, bubbles, stirring, ice into glass
+heating-boiling/  kettle boil, bubbling loop, match strike, lighter, burner ignition
+reactions/        fizz, pops, bubbles, slime/squelch
+fire-accidents/   crackle, whoosh, flare-up, explosions
+electricity/      zaps, sparks, static crackle, buzz, mains hum loops, power up, device fail
+metal-impacts/    metal clinks light/medium/heavy, tin, plate, bell, pot, latch
+equipment/        switches, toggles, clicks, ticks, doors, drops, motor whirr
+alarms-safety/    fire/facility alarms, siren loop, warning buzzer, timer beeps
+ui-feedback/      correct/wrong, confirm, select, level-up tones

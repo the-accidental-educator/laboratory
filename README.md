@@ -9,6 +9,7 @@ Open them online: https://the-accidental-educator.github.io/laboratory/
 | Simulation | What students do |
 |---|---|
 | [Food test with iodine](food-test-with-iodine/index.html) | Buy food at the market, test it with iodine in the lab, and find out which foods have starch ([science and sources](food-test-with-iodine/README.md)) |
+| [Starch test V3](starch-test-v3/index.html) | Testing a leaf for starch, with Mr. Aruvi: set up six leaves in the house, test them in the lab, compare photos and draw a conclusion ([about it](starch-test-v3/README.md)) |
 | [Testing a leaf for starch](starch-test/index.html) | Set up six leaves at home, then boil, decolourise and test them with iodine in the lab, to find out what a leaf needs to make starch |
 | [Testing a leaf for starch, with your teacher](starch-test-with-teacher/index.html) | The same experiment, with a cartoon teacher who welcomes students and drops in when something goes wrong |
 | [Testing a leaf for starch, with your teacher (v2, animated)](starch-test-with-teacher-v2/index.html) | The same experiment, with an animated teacher who blinks, talks, waves and gets dizzy after an explosion |
