@@ -33,7 +33,7 @@ body:not(.aside) #who,.aside .him,.no-sir :is(.him,#who,#sooty,#call-pic){displa
 body.wide{grid-template-columns:minmax(0,1fr)}.wide aside{display:none}
 body.slim{grid-template-rows:minmax(0,1fr)}.slim header{position:absolute;inset:0 0 auto;z-index:5;padding:10px 12px;background:none;pointer-events:none;justify-content:space-between}.slim header button{pointer-events:auto}.slim h1,.slim #photos,.slim #mute,.slim #sound{display:none}.slim #ctl{display:block}.slim #bar svg{transform:scaleY(-1)}.slim:not(.wide) header{right:360px}.slim #tools{right:66px}.slim #extra{top:64px}
 #drop{position:absolute;left:0;right:0;top:0;height:clamp(96px,30%,230px);display:flex;justify-content:center;align-items:flex-start;gap:26px;padding:0 60px;pointer-events:none;z-index:4;translate:0 -125%;visibility:hidden;transition:translate .3s ease-in,visibility 0s .3s}
-#drop .men{position:relative;height:100%}#drop img{display:block;height:100%;rotate:180deg}#drop img+img{position:absolute;inset:0}#drop img:not([src]){display:none}.glad #drop p{border-color:#0F766E}.glad #drop p::before{border-right-color:#0F766E}#drop p{position:relative;margin:26px 0 0;max-width:440px;background:#fff;border:3px solid #A82E20;border-radius:16px;padding:12px 18px;font-weight:600;font-size:17px}#drop p::before{content:"";position:absolute;right:100%;top:16px;border:9px solid transparent;border-left:0;border-right:17px solid #A82E20}
+#drop .men{position:relative;height:100%}#drop img{display:block;height:100%;rotate:180deg}#drop canvas{position:absolute;inset:0;width:100%;height:100%;rotate:180deg}#drop canvas[hidden]{display:none}#drop span{color:#5F7482}#drop .said{color:#14303F}.glad #drop p{border-color:#0F766E}.glad #drop p::before{border-right-color:#0F766E}#drop p{position:relative;margin:26px 0 0;max-width:440px;background:#fff;border:3px solid #A82E20;border-radius:16px;padding:12px 18px;font-weight:600;font-size:17px}#drop p::before{content:"";position:absolute;right:100%;top:16px;border:9px solid transparent;border-left:0;border-right:17px solid #A82E20}
 .oops #drop{translate:0 0;visibility:visible;transition:translate .5s cubic-bezier(.3,1.5,.5,1)}.oops .him,.oops #home-say,.oops #lab-msg,.oops #who #sir{visibility:hidden}
 #call{overflow:visible;margin-top:max(30dvh,150px)}#call-pic{position:absolute;bottom:100%;left:50%;height:min(27dvh,230px);translate:-50% 0;animation:fromtop .6s cubic-bezier(.3,1.3,.5,1)}@keyframes fromtop{from{translate:-50% -100dvh}}
 #bubble{position:absolute;z-index:5;background:#fff;border:2.5px solid #1E3348;border-radius:18px;padding:12px 16px 10px;pointer-events:none}#bubble button{pointer-events:auto;min-height:36px;font-size:15px;margin-right:8px;padding:3px 14px}#bubble::after{content:"";position:absolute;top:100%;left:var(--tail,50%);margin-left:-11px;border:11px solid transparent;border-top-color:#1E3348}#words{margin:0 0 8px;font-size:18px;line-height:1.35;font-weight:600}
@@ -661,7 +661,7 @@ dialog{border:0;border-radius:16px;color:inherit}#record{width:min(1080px,95vw);
 <div class="msg" id="lab-msg" hidden><span id="temp"></span><span id="say" role="status"></span></div>
 <div id="extra" hidden><button id="refill" hidden>Fill the jug</button><span id="renew"></span></div>
 <div id="bubble" hidden><p id="words" aria-live="polite"></p><button id="skip">Skip</button><button id="hear">Read again</button></div>
-<div id="drop" aria-hidden="true"><div class="men"><img alt=""><img alt=""><img alt=""></div><p></p></div>
+<div id="drop" aria-hidden="true"><div class="men"><img alt=""><canvas hidden></canvas></div><p></p></div>
 <button id="side" aria-controls="panel"><svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true"><path d="M2 2l8 8l-8 8"/></svg></button>
 <div id="tools" hidden><button id="snap">📷 Take photo</button></div>
 </main>
@@ -1777,7 +1777,7 @@ const darkness=h=>h<=5||h>=19?1:h<6.300?(6.300-h)/1.300:h>17.700?(h-17.700)/1.30
 const HOME=(()=>{
   const next=(s,light,co2,h)=>light&&co2?1:Math.max(0,s-h/48); // a day of light and carbon dioxide fills the leaf; without either, the store is used up in 2 days
   const bottle=()=>({lime:0,on:null,seal:false,used:false,gone:false}),free=s=>s.bottles.filter(b=>!b.on&&!b.gone);
-  const fresh=(g,v)=>{const make=(list,p)=>list.map((l,i)=>({id:p+i,p,fit:l[5]>=.9,flat:l[5]>=.5,s:.9,tapes:[],cut:false,label:'Fresh leaf'}));
+  const fresh=(g,v)=>{const make=(list,p)=>list.map((l,i)=>({id:p+i,p,fit:l[5]>=.9,flat:l[5]>=.5,s:.9,tapes:[],cut:false,label:p=='v'?'White and green':'Sunlight'}));
     return{day:1,hour:10,leaves:[...make(g,'g'),...make(v,'v')],cloths:['table','table'],bottles:[bottle(),bottle()],jar:false,spoon:false,tail:184,pieces:[],tray:[],dark:false,light:false}};
   const leaf=(s,id)=>s.leaves.find(l=>l.id==id),covered=(s,p)=>s.cloths.includes(p),bottleOn=(s,id)=>s.bottles.find(b=>b.on==id),airtight=b=>!!b&&b.seal&&b.lime>0;
   const ok=say=>({ok:true,say}),no=say=>({ok:false,say});
@@ -2240,7 +2240,7 @@ const nextPlace=l=>{const free=k=>L.items.find(c=>A(c,'takesLeaves')?.how==k&&!c
 const SLOW=.35,heat0=L.heatStep;let risky=false;
 L.heatStep=(dt,now)=>{const r=heat0(dt*SLOW,now),was=risky;
   risky=L.lit()&&!burner.shelf&&(!ethanol.shelf&&!!ethanol.open||tubes.some(t=>L.items.includes(t)&&!t.broken&&t.eth>.5));
-  if(risky&&!was&&!L.danger())L.say('Stop! Turn the burner off first. Ethanol vapour catches fire.');return r};
+  if(risky&&!was&&!L.danger())L.say('The burner is still on. Keep the open ethanol away from the flame, or turn the burner off first.');return r};
 // close-up of the leaf that the iodine is falling on
 const lens=document.createElementNS(scene.namespaceURI,'g');lens.setAttribute('pointer-events','none');scene.append(lens);
 setInterval(()=>{const q=L.lastLeaf,on=q&&performance.now()-q.at<5000&&L.leaves.includes(q.l);if(!on){if(lens.innerHTML)lens.innerHTML='';return}
@@ -2282,7 +2282,7 @@ const CALL={
   water:()=>['Water has spilled','The container was full or fell over, so the water ran out.','Wet floors and benches make people slip. Tell your teacher and wipe it up.'],
   ethanol:()=>['Ethanol has spilled','Ethanol catches fire easily, and its vapour spreads along the bench.','Keep every flame away. Tell your teacher.']};
 let halt=null,breaking=false;const danger0=L.danger;L.danger=()=>danger0()||!!halt;
-function call(k,g){if(halt||danger0())return;halt=k;const[t,w,a]=CALL[k](g);$('call-t').textContent=t;$('call-w').textContent=w;$('call-a').textContent=a;PAGE.boxed();
+function call(k,g){if(halt||danger0())return;halt=k;const[t,w,a]=CALL[k](g);$('call-t').textContent=t;$('call-w').textContent=w;$('call-a').textContent=a;PAGE.boxed(k);
   setTimeout(()=>{for(const i of L.items)if(i.held){if(i.inside)L.outOf(i);i.held=false;i.tip=null;if(A(i,'needsSupport'))L.backToRack(i)||L.tipOver(i);else if(i!=dropper||!dropperBack())stand(i)}}); // after this frame: it may have been pouring just now
   if(hand){ghost.innerHTML='';hand.l.el.style.opacity='';hand=null;ring(null)}take=null;setTimeout(()=>$('call').showModal(),L.calm?100:900)}
 $('call').addEventListener('close',()=>{halt=null;for(const p of L.puddles)p.el.remove();L.puddles.length=0;for(const i of[...L.items])if(i.broken)fresh(i);if(beaker.ml>220){beaker.ml=220;L.redraw(beaker)}L.say('It is safe again. Do that step once more.');place();wake()});
@@ -2394,29 +2394,45 @@ function teacher(m){if(m==moment)return keepPose();if(m!='soot'&&document.body.c
 const switches=()=>{$('mute').textContent=(sw.mute?'Unmute':'Mute')+' Mr. Aruvi';$('mute').setAttribute('aria-pressed',sw.mute);document.body.classList.toggle('no-sir',sw.mute)};
 $('mute').onclick=()=>{sw.mute=!sw.mute;store('aravind-mute',sw.mute);switches();up();if(sw.mute)stopTalk();else{back=true;hold=0;pose='';words=[[P.goggles&&!house()?'thumbs':'hello','I know you missed me! Now, where were we?','16']];speak(0)}};
 // ---- a problem: he drops in from the top and says it himself
-const LAB_WRONG=/^(DANGER|Stop!|Safety first|Never hold|Too hot|Bumping|Nearly dry|Tilting the full|The cap is still on|The jug is empty|The bench is full|The dropper is empty|Put (all the test tubes|the dropper) back|Take (the leaves off|everything out)|Another tile|This tile is full|Four leaves are enough|There is no more room|Fill the beaker|Use the cold water|Use a blue flame|This is mostly water|This leaf (was not boiled|is still green\. Take|is still green, and)|Ethanol made this leaf|The iodine (sits|stays|soaked in, but)|Add iodine first|Lay a leaf on|Wait for the colour)|overflowing/;
+const LAB_WRONG=/^(DANGER|Safety first|Never hold|Too hot|Bumping|Nearly dry|Tilting the full|The cap is still on|The jug is empty|The bench is full|The dropper is empty|Put (all the test tubes|the dropper) back|Take (the leaves off|everything out)|Another tile|This tile is full|Four leaves are enough|There is no more room|Fill the beaker|Use the cold water|Use a blue flame|This is mostly water|This leaf (was not boiled|is still green\. Take|is still green, and)|Ethanol made this leaf|The iodine (sits|stays|soaked in, but|is still on top)|Add iodine first|Lay a leaf on|Wait for the colour)|overflowing/;
 const MILD=/^(Drop it on a leaf|Put the cloth over a plant|Put the spoon in the jar)/; // just a hint, nothing went wrong
-const drop=$('drop'),seen=new Set(),wear=()=>P.goggles&&!house(),LIPS=['open','half','shut'];
-// danger: the scared face, and his lips move with the words. The same mistake again: arms crossed
-const SCARED=/^(DANGER|Stop!|Never hold|Too hot|Bumping|Nearly dry)|overflowing/,PALE=/^The leaf is pale and the ethanol is green/;
-const faceSrc=k=>({scared:LIPS.map(l=>sideSrc(`scared${wear()?'-goggles':''}-${l}`)),shock:[sideSrc('shock-goggles')]})[k]||[wear()?sideSrc(k+'-goggles'):`${C}old-teacher/${k}.webp`];
-const SPILL=1000,LETTER=75,lips=c=>/[ao]/i.test(c)?0:/[a-z]/i.test(c)&&!/[mbp]/i.test(c)?1:2; // wide, half open, closed
+const drop=$('drop'),seen=new Set(),wear=()=>P.goggles&&!house();
+// danger: the scared face, and his mouth says the words. The same mistake again: arms crossed
+const SCARED=/^(DANGER|Never hold|Too hot|Bumping|Nearly dry)|overflowing/,PALE=/^The leaf is pale and the ethanol is green/;
+const faceSrc=k=>k=='scared'?sideSrc(`scared${wear()?'-goggles':''}-open`):k=='shock'||wear()?sideSrc(k+'-goggles'):`${C}old-teacher/${k}.webp`;
+// how he says a text: the sounds of each word, about as fast as a person speaks. keys: [ms, how far open, how round]; words: [ms, word]
+const VOWEL=[[/^(oo|ew|ue|u)/,.42,1],[/^o/,.66,1],[/^(ee|ea|ie)/,.3,0],[/^a/,.95,0],[/^e/,.6,0],[/./,.44,0]];
+const speech=t=>{let at=0;const keys=[[0,0,0]],words=[],key=(ms,o,r=0)=>{keys.push([at+ms/2,o,r]);at+=ms};
+  for(const w of t.split(' ')){words.push([at,w]);const s=w.toLowerCase().replace(/[^a-z]/g,''),said=/[aeiouy].*[^aeiouy]e$/.test(s)?s.slice(0,-1):s;let n=0; // the last e of "flame" is silent
+    if(/\d/.test(w))key(260,.5);
+    for(const[q]of said.matchAll(/[mbp]+|[fv]+|sh|ch|th|qu|w|[aeiou]+|y|r|./g)){if(/[mbp]/.test(q))key(90,0);else if(/[fv]/.test(q))key(75,.1);else if(/^(sh|ch|qu|w|r|j)$/.test(q))key(70,.24,1);else if(/[aeiouy]/.test(q)){const[,o,r]=VOWEL.find(v=>v[0].test(q));key(q.length>1?165:135,o*(n++?.8:1),r)}else key(60,.2)}
+    if(/[.!?:]$/.test(w)){key(110,0);at+=260;keys.push([at,0,0])}else if(/,$/.test(w)){key(110,.05);at+=70}}
+  keys.push([at+60,0,0]);return{keys,words,end:at+60}};
+const mouthAt=(keys,ms)=>{const i=keys.findIndex(k=>k[0]>ms);if(i<1)return i?[0,0]:keys[0].slice(1);const[a,b]=[keys[i-1],keys[i]],u=(ms-a[0])/(b[0]-a[0]),e=u*u*(3-2*u);return[a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e]};
+// his mouth pictures, side by side in scared-mouth.webp: [how far open, how round]; BOX is where they go in the picture. The same numbers are in library/character/side/make.mjs
+const MOUTHS=[[0,0],[.14,0],[.28,0],[.42,0],[.58,0],[.78,0],[1,0],[.24,1],[.42,1],[.66,1]],BOX=[118,150,140,122].map(v=>v*2),LAND=450; // LAND: ms to come down; then he speaks
+const nearest=([o,r])=>{let best=0,d=9;MOUTHS.forEach(([k,q],i)=>{const e=Math.abs(k-o)+(k||o>.07?.35*Math.abs(q-r):0);if(e<d){d=e;best=i}});return best};
+const strip=new Image();strip.src=sideSrc('scared-mouth');
 let last='',talking=0,late=0;
-const mouth=k=>[...drop.querySelectorAll('img')].forEach((e,i)=>e.style.visibility=i==k?'':'hidden');
-function talk(t){const p=drop.querySelector('p'),t0=performance.now();let was=-1;if(calm)return mouth(0);p.textContent='';mouth(2);talking=setInterval(()=>{const i=Math.floor((performance.now()-t0)/LETTER);if(i==was)return;was=i;p.textContent=t.slice(0,i+1);mouth(i<t.length?lips(t[i]):2);if(i>=t.length)clearInterval(talking)},15)}
+const still=()=>{clearInterval(talking);drop.querySelector('canvas').hidden=true;drop.querySelector('img').style.visibility=''};
+function talk(t,q){const img=drop.querySelector('img'),c=drop.querySelector('canvas'),p=drop.querySelector('p'),t0=performance.now()+LAND;let was=-1;
+  p.innerHTML='';const spans=q.words.map(([,w],i)=>{const e=document.createElement('span');e.textContent=(i?' ':'')+w;p.append(e);return e});
+  talking=setInterval(()=>{const ms=performance.now()-t0;spans.forEach((e,i)=>e.className=ms>=q.words[i][0]?'said':'');if(!img.complete||!img.naturalWidth||!strip.naturalWidth)return;
+    const n=ms<0?0:nearest(mouthAt(q.keys,ms));if(n!=was){const g=c.getContext('2d');if(was<0){c.width=img.naturalWidth;c.height=img.naturalHeight;g.drawImage(img,0,0)}was=n;c.dataset.n=n;g.clearRect(...BOX);g.drawImage(strip,n*BOX[2],0,BOX[2],BOX[3],...BOX);c.hidden=false;img.style.visibility='hidden'}
+    if(ms>q.end)clearInterval(talking)},16)}
 // the numbers of his recordings for the drop from the top
-const TOP=[[/^Wait! The jar/,'17'],[/^Enough, enough/,'18'],[/^Stop!/,'19'],[/^DANGER/,'20']];
+const TOP=[[/^Wait! The jar/,'17'],[/^Enough, enough/,'18'],[/^DANGER/,'20']];
 function up(){clearTimeout(late);clearInterval(talking);if(document.body.classList.contains('oops'))stopTalk();document.body.classList.remove('oops','glad')}
 function oops(t,k){if(sw.mute||MILD.test(t)||L.danger()||document.body.classList.contains('oops')&&t==last)return;up();stopTalk();L.sound.play('drop-in');
-  k||=SCARED.test(t)?'scared':seen.has(t)?'stern':'careful';seen.add(t);drop.querySelectorAll('img').forEach((e,i)=>{const f=faceSrc(k)[i];f?e.src=f:e.removeAttribute('src')});mouth(0);drop.querySelector('p').textContent=last=t;document.body.classList.add('oops');document.body.classList.toggle('glad',k=='shock');
-  if(k=='scared')talk(t);show(t,TOP.find(q=>q[0].test(t))?.[1],up,k=='scared'&&!calm?t.length*LETTER:0)}
-// the box "Call your teacher" opens: he is only in the box
-const boxed=()=>{up();stopTalk();$('call-pic').src=faceSrc('scared')[0]};
+  k||=SCARED.test(t)?'scared':seen.has(t)?'stern':'careful';seen.add(t);still();drop.querySelector('img').src=faceSrc(k);drop.querySelector('p').textContent=last=t;document.body.classList.add('oops');document.body.classList.toggle('glad',k=='shock');
+  const q=k=='scared'&&!calm&&speech(t);if(q)talk(t,q);show(t,TOP.find(q=>q[0].test(t))?.[1],up,q?LAND+q.end:0)}
+// the box "Call your teacher" opens: he is only in the box. Scared only for spilled ethanol; for broken glass and water he holds up a finger: stand still
+const SPILL=1000,boxed=k=>{up();stopTalk();$('call-pic').src=faceSrc(k=='ethanol'?'scared':'careful')};
 // a spill is given a moment: if it opens the box, he must not come from the top too
 const say0=L.say;let heard='';L.say=t=>{say0(t);if(LAB_WRONG.test(t)){if(t!=heard||!document.body.classList.contains('oops')){clearTimeout(late);/overflowing/.test(t)?late=setTimeout(()=>oops(t),SPILL):oops(t)}}
   else if(PALE.test(t)&&!told.has('pale')&&!sw.mute&&!L.danger()&&!document.body.classList.contains('oops')){told.add('pale');oops('We have removed the chlorophyll! Without it, the leaf looks almost white.','shock')}
-  else if(t&&t!=heard&&!document.body.classList.contains('glad'))up();heard=t};
-for(const g of['','-goggles'])for(const l of LIPS)new Image().src=sideSrc(`scared${g}-${l}`);for(const k of['careful','stern']){new Image().src=`${C}old-teacher/${k}.webp`;new Image().src=sideSrc(k+'-goggles')}new Image().src=sideSrc('shock-goggles');
+  else if(t&&t!=heard&&SCARED.test(last))up();heard=t};
+for(const g of['','-goggles'])new Image().src=sideSrc(`scared${g}-open`);for(const k of['careful','stern']){new Image().src=`${C}old-teacher/${k}.webp`;new Image().src=sideSrc(k+'-goggles')}new Image().src=sideSrc('shock-goggles');
 $('skip').onclick=()=>speak(words.length?words.findIndex(w=>w[1]==$('words').textContent)+1:0);$('hear').onclick=()=>{words=MOMENTS.welcome.slice(1);speak(0)};
 $('sound').addEventListener('click',()=>setTimeout(()=>{if(!L.sound.on)hush()}));addEventListener('pagehide',hush);
 addEventListener('resize',()=>put());
@@ -2453,7 +2469,7 @@ function photos(){$('photos').innerHTML=Object.keys(TESTS).map(t=>{const r=P.pho
   $('photos').querySelectorAll('button').forEach(b=>b.onclick=record)}
 function record(){$('big').innerHTML=Object.entries(P.photos).map(([t,r])=>{const g=P.guess[t];return`<figure>${r.svg}<h3>${t}</h3><p>${TESTS[t]||''}</p><p>You thought: ${g?SAY[g].toLowerCase():'no choice'}</p><p><b>${SAY[r.res]}</b></p>${g?`<p>${g==r.res?'As you thought.':'A surprise. Why?'}</p>`:''}</figure>`}).join('');$('record').showModal()}
 $('snap').onclick=()=>{const on=U.tiles.flatMap(t=>L.leavesIn(t)).sort((a,b)=>a.num-b.num),ok=on.filter(l=>l.iod==1&&l.chl<.3);
-  if(!ok.length)return L.say(on.some(l=>l.iod&&l.chl>=.3)?'This leaf is still green, and the green hides the iodine colour.':on.some(l=>l.drops)?'Wait for the colour to settle. Each leaf needs 3 drops.':on.length?'Add iodine first, then take the photo.':'Lay a leaf on the white tile first.');
+  if(!ok.length)return L.say(on.some(l=>(l.iod||l.beads)&&l.chl>=.3)?'This leaf is still green, and the green hides the iodine colour.':on.some(l=>l.beads)?'The iodine is still on top of the leaf, so it cannot show the result. Rinse the leaf in the cold water, then add 3 new drops.':on.some(l=>l.drops)?'Wait for the colour to settle. Each leaf needs 3 drops.':on.length?'Add iodine first, then take the photo.':'Lay a leaf on the white tile first.');
   for(const l of ok){P.photos[l.label]={svg:pic(l),res:result(l)};l.shot=true}L.sound.play('photo');const r=ok.map(result);P.fresh={face:r.every(x=>x=='no')?'brown':r.every(x=>x=='yes')?'blue':'both',until:Date.now()+6000};photos();$('flash').animate([{opacity:.9},{opacity:0}],350);L.say('Photo saved in your lab record. Click it to compare.');guide()};
 // new plants: a leaf with a photo has done its work and is cleared away; the others stay in the lab
 $('grow').onclick=()=>{if(HT.again()){L.clearLeaves(l=>l.shot);$('badge').textContent='';go('house')}};
@@ -2492,7 +2508,7 @@ setInterval(()=>{const lab=P.scene=='lab',b=boxes[+lab];if(!at||!wide(b)||!(lab?
 const STORE='starch-test-v2';let keeping=true;
 function keep(){if(!keeping||!P.begun)return;const home=HT.keep(),lab=home&&U.keep();if(!lab)return;try{sessionStorage.setItem(STORE,JSON.stringify({P:{...P,fresh:0},ids,badge:$('badge').textContent,home,lab}))}catch{}}
 let kept;try{kept=JSON.parse(sessionStorage.getItem(STORE))}catch{}
-window.PAGE={guide,snipped,P,go,fact,side,oops,boxed};
+window.PAGE={guide,snipped,P,go,fact,side,oops,boxed,speech,mouthAt,nearest};
 if(kept){for(const m in MOMENTS)told.add(m);Object.assign(P,kept.P);ids=kept.ids;HT.restore(kept.home);U.restore(kept.lab);if(L.leaves.some(l=>l.chl==0)||Object.keys(P.photos).length)told.add('pale')}
 photos();go(P.scene);if(kept){$('badge').textContent=kept.badge;const t='Welcome back. Your experiment is just as you left it.';$('home-say').textContent=t;L.say(t)}else $('home-say').textContent='Drag things to use them.';guide();setInterval(guide,300);setInterval(keep,1000);addEventListener('pagehide',keep);
 
