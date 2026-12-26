@@ -1,0 +1,60 @@
+# Where the facts come from
+
+Read 23 Dec 2026 on Wikipedia unless another page is named. The photos have their own list: `photos/photos.json`.
+
+| Specimen | Fact | Page |
+|---|---|---|
+| onion | Cells about 0.4 x 0.07 mm; colours in iodine | `library/equipment/onion-skin/card.json` |
+| stomata | Pores 10 to 80 µm long; guard cells change the size of the hole | https://en.wikipedia.org/wiki/Stoma |
+| starch | Potato granules up to 100 µm | https://en.wikipedia.org/wiki/Starch |
+| pollen | Grains from 2.5 to about 100 µm | https://en.wikipedia.org/wiki/Pollen |
+| roottip | Chromosomes condense and are pulled to opposite sides | https://en.wikipedia.org/wiki/Mitosis |
+| stem | Xylem and phloem lie together in bundles; xylem inside | https://en.wikipedia.org/wiki/Vascular_bundle |
+| spirogyra | Usually not wider than 60 µm; named after its spiral chloroplast | https://en.wikipedia.org/wiki/Spirogyra |
+| humanblood | 6.2 to 8.2 µm wide, no nucleus in mammals | https://en.wikipedia.org/wiki/Red_blood_cell |
+| frogblood | Other vertebrates have a nucleus in their red blood cells | https://en.wikipedia.org/wiki/Red_blood_cell |
+| butterfly | Coloured scales arranged like shingles | https://en.wikipedia.org/wiki/Lepidoptera |
+| feather | Barbs, barbules and their hooks (barbicels) | https://en.wikipedia.org/wiki/Feather |
+| hair | Medulla, cortex, cuticle; thick hair is over 60 µm | https://en.wikipedia.org/wiki/Hair |
+| muscle | Cells about 100 µm wide, striped; filaments slide (page: Sarcomere) | https://en.wikipedia.org/wiki/Skeletal_muscle |
+| daphnia | Usually 1 to 5 mm; heart at the top of the back; young in a brood pouch | https://en.wikipedia.org/wiki/Daphnia |
+| beewing | Veins and thin membrane | https://en.wikipedia.org/wiki/Insect_wing |
+| paramecium | 0.06 to 0.3 mm; cilia beat in waves; one cell | https://en.wikipedia.org/wiki/Paramecium |
+| amoeba | Moves with pseudopodia | https://en.wikipedia.org/wiki/Amoeba_proteus |
+| euglena | Many kinds photosynthesise and have a flagellum | https://en.wikipedia.org/wiki/Euglena |
+| yeast | 5 to 10 µm, reproduces by budding | https://en.wikipedia.org/wiki/Saccharomyces_cerevisiae |
+| mould | Hyphae and sporangia with spores | https://en.wikipedia.org/wiki/Rhizopus_stolonifer |
+| hydra | Up to 10 mm, tentacles, buds | https://en.wikipedia.org/wiki/Hydra_(genus) |
+| yogurt | Lactobacillus bulgaricus and Streptococcus thermophilus | https://en.wikipedia.org/wiki/Yogurt |
+| salt | Cubic lattice | https://en.wikipedia.org/wiki/Sodium_chloride |
+| sugar | Granulated sugar about 0.5 mm; crystals are monoclinic (not cubes) | https://en.wikipedia.org/wiki/Sucrose |
+| coppersulfate | The hydrated form is bright blue | https://en.wikipedia.org/wiki/Copper(II)_sulfate |
+| sand | Medium sand 0.25 to 0.5 mm | https://en.wikipedia.org/wiki/Sand |
+| milk | Fat globules 2 to 4 µm on average, up to 15 µm (shaking: page Brownian_motion) | https://en.wikipedia.org/wiki/Milk |
+| print | Cyan, magenta, yellow and black dots | https://en.wikipedia.org/wiki/Halftone |
+| paper | Matted cellulose fibres | https://en.wikipedia.org/wiki/Paper |
+| wool | Scales on the outside; fibres over about 30 µm can irritate the skin | https://en.wikipedia.org/wiki/Wool |
+
+**No source read yet (school knowledge, to be checked by a teacher):** pondweed (chloroplast size), cheek cells (size, no cell wall), cotton (twisted ribbon), nylon (smooth rod), vitamin C (needles in a star), the tiny ruler (1 mm in 100 parts).
+
+**Our estimates** are marked "(our estimate)" on the card.
+
+**Simplified:** the slides are ready-made; living things swim slower than real; colours are clearer than real; copper sulfate and print are really looked at with light from above.
+
+**Waiting for a real photo, so left out of the page for now:** muscle, vitamin C, milk, tiny ruler. Good candidates on Wikimedia Commons (not yet looked at): "Striated muscle.jpg", "Crystals of vitamin C.jpg", "Stage micrometer divisions as seen under microscope.jpg". Add the photo and its line in photos/photos.json, then run make.mjs.
+
+## Added 23 Dec 2026 (19 looked at, 18 used; 50 in all)
+Facts read on en.wikipedia.org: Flea, Head louse, Tardigrade, Volvox, Diatom, Snowflake, Pixel, Velcro, Rotifer, Stentor (ciliate), Cyclops (copepod), Caenorhabditis elegans, Pulmonary alveolus, Skeletal muscle, Purkinje cell, Motor neuron, Neutrophil. Photo pages, makers and licences: photos/photos.json.
+- The tongue nerve cells: the photo's own page says medulla oblongata, cranial nerve XII (the nerve that moves the tongue).
+- Star sand: shells of one-celled foraminifera; the photo page names it. The size (about 1 mm) is a guess.
+- Guesses (est:1 in facts.mjs): the real width of the photos without a scale bar. From a scale bar: flea, sand, nylon, hair, wool.
+- Hair, wool, cotton, nylon, feather, pollen: electron microscope photos. A school microscope does not show them like this. Replace when free light-microscope photos are found.
+- Sketches (sketches.mjs, one file each in sketch/) are round drawings made in code, laid out like the real slide. Some parts are drawn from textbook knowledge because the photo does not show them (for example the nucleus of Spirogyra and yeast); the names have not been checked by another teacher.
+
+## Safety words for broken glass (SAFE in talk.mjs), 26 Dec 2026
+- No bare hands, protective gloves, brush and dustpan: https://www.uwo.ca/hr/safety/topics/glassware.html
+- Lowest power first, small knob only after the big knob: https://abacus.bates.edu/acad/depts/biobook/MicroUse.htm
+- No page read yet (school practice, the owner to confirm): call the teacher; stop before the lens touches the glass; move the slide low and slowly.
+
+## His words (talk.mjs), 23 Dec 2026
+The numbers and stories in talk.mjs were read on en.wikipedia.org: Robert Hooke, Antonie van Leeuwenhoek, Cell theory, Stoma, Starch, Pollen, Meristem, Mitosis, Vascular bundle, Spirogyra, Epithelium, Red blood cell, White blood cell, Neutrophil, Butterfly, Feather, Hair, Wool, Cotton, Nylon, Paper, Daphnia, Insect wing, Paramecium, Amoeba proteus, Euglena, Yeast, Saccharomyces cerevisiae, Rhizopus stolonifer, Hydra (genus), Yogurt, Sodium chloride, Sucrose, Copper(II) sulfate, Sand, Halftone, Foraminifera, and the pages named above. Simple links between facts (comparisons, questions) are ordinary school science, not quoted from a page.

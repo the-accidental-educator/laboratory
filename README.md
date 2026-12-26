@@ -8,6 +8,7 @@ Open them online: https://the-accidental-educator.github.io/laboratory/
 
 | Simulation | What students do |
 |---|---|
+| [Virtual Microscope Lab](virtual-microscope-lab/index.html) | Put a slide on the stage, focus it with the knobs, then compare a sketch with a real photo: 50 slides, 5 of them mysteries ([about it](virtual-microscope-lab/README.md), [photo credits](virtual-microscope-lab/credits.html)) |
 | [Food test with iodine](food-test-with-iodine/index.html) | Buy food at the market, test it with iodine in the lab, and find out which foods have starch ([science and sources](food-test-with-iodine/README.md)) |
 | [Starch test V3](starch-test-v3/index.html) | Testing a leaf for starch, with Mr. Aruvi: set up six leaves in the house, test them in the lab, compare photos and draw a conclusion ([about it](starch-test-v3/README.md)) |
 | [Testing a leaf for starch](starch-test/index.html) | Set up six leaves at home, then boil, decolourise and test them with iodine in the lab, to find out what a leaf needs to make starch |

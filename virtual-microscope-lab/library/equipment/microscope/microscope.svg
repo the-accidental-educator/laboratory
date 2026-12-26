@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -540 1600 1700" data-objective="4">
+<!-- 40 units = 1 cm. Sizes from the Nikon ECLIPSE E100 dimensional diagram (brochure 2CE-MRTK-5): 37.8 cm tall, base 23.7 cm, stage top 19.0 cm, small knob centre 6.3 cm. x = 4 mm - 44, y = 1042 - 4 mm. Not a copy of any brand. Light from the top left. -->
+<!-- Moving parts: #stage-set (up and down, 88 units = 22 mm), #slide, #nosepiece (three places: which lens is in which place), #coarse .dial, #fine .dial, #diaphragm, #lamp-light, #switch. -->
+<style>
+svg{--h:#FFFFFF;--l:#F8F5EE;--m:#E9E3D6;--s:#CFC6B5;--d:#B5AB99}
+.h{fill:var(--h)}.l{fill:var(--l)}.m{fill:var(--m)}.s{fill:var(--s)}.d{fill:var(--d)}
+text{font:700 25px system-ui,Arial,sans-serif;fill:#fff;text-anchor:middle}
+</style>
+<defs>
+<filter id="b3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b9" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>
+<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6C8" stop-opacity=".25"/></linearGradient>
+<path id="arm" d="M-32 966V150C-32 96 -8 62 40 40L300 -72C322 -81 346 -84 372 -84H850C872 -84 880 -76 868 -70L812 -50L536 62C516 68 500 73 470 76C330 94 262 158 262 280V600C262 690 330 704 430 720L772 772C826 782 846 812 858 860L884 966Z"/>
+<clipPath id="cA"><use href="#arm"/></clipPath>
+<clipPath id="cT"><circle cx="0" cy="0" r="205"/></clipPath>
+<path id="plinth" d="M-44 960C-44 940 -26 928 0 928H850C886 928 904 942 904 962V1046C904 1070 890 1082 864 1082H-6C-30 1082 -44 1070 -44 1048Z"/>
+<clipPath id="cP"><use href="#plinth"/></clipPath>
+<path id="head" d="M386 -84V-128C386 -146 394 -158 412 -168L640 -300C668 -316 690 -322 720 -322H848C868 -322 880 -314 890 -298L992 -122C1002 -104 994 -84 970 -84Z"/>
+<clipPath id="cH"><use href="#head"/></clipPath>
+<!-- lenses: the top is the screw seat at 0,0; the tip is 45 mm less the working distance below it (4x: 20 mm, 10x: 38.3 mm, 40x: 44.4 mm) -->
+<g id="collar"><path d="M-46 -9H46V27H-46Z" fill="#B4C4CE"/><path d="M-36 -9H-14V27H-36Z" fill="#F7FBFD"/><path d="M18 -9H46V27H18Z" fill="#7D95A4"/><path d="M-41 0V22M-31 0V22M-21 0V22M-11 0V22M-1 0V22M9 0V22M19 0V22M29 0V22M39 0V22" stroke="#587182" stroke-width="2.500"/><path d="M-46 -9H46V-4H-46Z" fill="#10161C"/></g>
+<g id="lens4"><use href="#collar"/><path d="M-44 27H44V66L38 72H-38L-44 66Z" fill="#2B3540"/><path d="M-34 27H-18V66L-15.5 72H-29.4L-34 66Z" fill="#6B7C8A"/><path d="M18 27H44V66L38 72H15.5L18 66Z" fill="#161D25"/><path d="M-44 52H44V61H-44Z" fill="#D8343A"/><path d="M-34 72H34L30 80H-30Z" fill="#B4C4CE"/><path d="M13.6 72H34L30 80H12.0Z" fill="#7D95A4"/><text x="0" y="49">4×</text></g>
+<g id="lens10"><use href="#collar"/><path d="M-44 27H44V104L30 132H-30L-44 104Z" fill="#2B3540"/><path d="M-34 27H-18V104L-12.3 132H-23.2L-34 104Z" fill="#6B7C8A"/><path d="M18 27H44V104L30 132H12.3L18 104Z" fill="#161D25"/><path d="M-44 90H44V99H-44Z" fill="#FFC22E"/><path d="M-26 132H26L24 153H-24Z" fill="#B4C4CE"/><path d="M10.4 132H26L24 153H9.6Z" fill="#7D95A4"/><text x="0" y="68">10×</text></g>
+<g id="lens40"><use href="#collar"/><path d="M-44 27H44V116L27 152H-27L-44 116Z" fill="#2B3540"/><path d="M-34 27H-18V116L-11.0 152H-20.9L-34 116Z" fill="#6B7C8A"/><path d="M18 27H44V116L27 152H11.0L18 116Z" fill="#161D25"/><path d="M-44 102H44V111H-44Z" fill="#5CC3F2"/><path d="M-23 152H23L15 177.6H-15Z" fill="#B4C4CE"/><path d="M9.2 152H23L15 177.6H6.0Z" fill="#7D95A4"/><text x="0" y="76">40×</text></g>
+</defs>
+
+<g id="shadow"><ellipse cx="462" cy="1078" rx="500" ry="38" fill="#46687C" opacity=".5" filter="url(#b9)"/><path d="M-40 1052H908L896 1092H-26Z" fill="#22384A" opacity=".65" filter="url(#b3)"/></g>
+
+<g id="base">
+<use href="#plinth" class="m"/>
+<g clip-path="url(#cP)"><path class="l" d="M-60 920H920V968H-60Z"/><path class="h" d="M-20 936H560L540 944H-26Z"/><path class="s" d="M640 968H920V1090H600Z"/><path class="d" d="M800 968H920V1090H770Z"/><path class="s" d="M-60 1052H920V1090H-60Z"/><path class="d" d="M560 1052H920V1090H560Z"/><path class="m" d="M882 976H894V1050H882Z"/></g>
+<path d="M20 1080H130V1092H20ZM730 1080H840V1092H730Z" fill="#161D25"/>
+</g>
+
+<g id="arm-and-body">
+<use href="#arm" class="m"/>
+<g clip-path="url(#cA)">
+<path class="l" d="M-40 980V150C-40 80 0 46 50 26L320 -96H900V-56H372C346 -56 330 -52 310 -44L70 60C36 76 20 104 20 150V980Z"/>
+<path class="h" d="M-14 900V156C-14 116 0 90 34 72L250 -22L256 -12L46 84C14 98 2 122 2 156V900Z"/>
+<path class="s" d="M176 980V270C176 130 280 60 470 34L540 14L840 -96H900V90H470L262 300V640L300 690L820 760L900 980Z"/>
+<path class="d" d="M222 700V280C222 150 310 84 470 58L536 30L842 -80H900V100H470L280 300V690Z"/>
+<path class="m" d="M176 980V800C176 716 220 690 300 690L440 712L790 766C830 776 846 812 858 860L890 980Z"/>
+<path class="l" d="M300 690L440 712L790 766C812 772 826 784 836 800L440 742C330 726 230 716 200 800C204 730 240 686 300 690Z"/>
+<path class="s" d="M640 980L700 772L790 766L900 800V980Z"/><path class="d" d="M790 980L800 790L900 800V980Z"/>
+<path d="M176 928H900V980H176Z" class="d" opacity=".45"/>
+</g>
+</g>
+
+<g id="lamp">
+<path d="M508 716H716V776C716 806 508 806 508 776Z" fill="#2B3540"/><path d="M526 716H566V794C546 791 530 787 526 782Z" fill="#556473"/><path d="M650 716H716V776C716 788 690 794 650 797Z" fill="#161D25"/>
+<ellipse cx="612" cy="716" rx="104" ry="19" fill="#556473"/><ellipse cx="612" cy="716" rx="82" ry="14" fill="#10161C"/>
+<ellipse cx="612" cy="717" rx="70" ry="11" fill="#C9DFE8"/><path d="M548 716A70 11 0 0 1 612 706L596 727A70 11 0 0 1 548 716Z" fill="#fff"/>
+<g id="lamp-light"><ellipse cx="612" cy="717" rx="70" ry="11" fill="#FFF8D6"/><path d="M546 717L586 436H638L678 717A66 10 0 0 1 546 717Z" fill="url(#beam)"/></g>
+</g>
+<g id="switch"><rect x="600" y="838" width="76" height="38" rx="9" fill="#161D25"/><rect x="606" y="843" width="34" height="28" rx="6" fill="#556473"/><rect x="640" y="843" width="30" height="28" rx="6" fill="#2B3540"/><circle cx="702" cy="857" r="7" fill="#7CE08A"/></g>
+
+<g id="stage-set">
+<g id="carrier"><path d="M250 330H400V600C400 616 392 624 376 624H250Z" fill="#2B3540"/><path d="M250 330H282V624H250Z" fill="#161D25"/><path d="M290 340H312V612H290Z" fill="#556473"/><path d="M360 330H400V600C400 616 392 624 376 624H360Z" fill="#161D25"/></g>
+<g id="condenser"><path d="M500 372H724V408H500Z" fill="#3B4853"/><path d="M524 408H700L668 446H556Z" fill="#2B3540"/><path d="M516 372H556V408H574L584 446H556L524 408H516Z" fill="#6B7C8A"/><path d="M654 372H724V408H700L668 446H640Z" fill="#161D25"/>
+<g id="diaphragm"><path d="M676 420H772V430H676Z" fill="#B4C4CE"/><path d="M676 420H772V423H676Z" fill="#F7FBFD"/><circle cx="780" cy="425" r="13" fill="#2B3540"/><circle cx="776" cy="421" r="5" fill="#B9C8D4"/></g></g>
+<g id="slide-knobs"><path d="M820 390H836V480H820Z" fill="#7D95A4"/><rect x="796" y="450" width="64" height="66" rx="7" fill="#2B3540"/><rect x="804" y="450" width="14" height="66" fill="#6B7C8A"/><rect x="840" y="450" width="20" height="66" rx="7" fill="#161D25"/><rect x="804" y="522" width="48" height="76" rx="7" fill="#3B4853"/><rect x="811" y="522" width="11" height="76" fill="#B9C8D4"/><rect x="836" y="522" width="16" height="76" rx="7" fill="#161D25"/></g>
+<g id="stage"><path d="M292 333H904V382C904 392 898 397 888 397H308C298 397 292 392 292 382Z" fill="#2B3540"/><path d="M292 333H904V342H292Z" fill="#8296A5"/><path d="M700 342H904V382C904 392 898 397 888 397H680Z" fill="#161D25"/><path d="M292 384H904C904 392 898 397 888 397H308C298 397 292 392 292 384Z" fill="#10161C"/>
+<path d="M330 231H872C880 231 884 234 886 240L904 334H292L314 240C316 234 322 231 330 231Z" fill="#3B4853"/><path d="M330 231H560L520 334H292L314 240C316 234 322 231 330 231Z" fill="#556473"/>
+<ellipse cx="612" cy="284" rx="58" ry="13" fill="#10161C"/><g id="hole-light"><ellipse cx="612" cy="285" rx="46" ry="9" fill="#FFF3B8"/></g></g>
+<g id="slide"><path d="M566 252H658L664 306H560Z" fill="#DDF1F8" opacity=".62"/><path d="M560 306H664V310H560Z" fill="#7FA8BA"/><path d="M566 252H574L569 306H560Z" fill="#fff" opacity=".9"/><path d="M590 270H634L636 292H588Z" fill="#fff" opacity=".55"/><ellipse id="specimen" cx="612" cy="281" rx="13" ry="5" fill="#C06AA8" opacity=".85"/></g>
+<g id="clip"><path d="M690 238H716L728 318H700Z" fill="#B4C4CE"/><path d="M690 238H698L710 318H700Z" fill="#F7FBFD"/><path d="M700 246L656 250L654 257L702 260ZM708 300L664 299L663 306L710 313Z" fill="#7D95A4"/><circle cx="712" cy="278" r="9" fill="#587182"/><circle cx="710" cy="276" r="4" fill="#F7FBFD"/></g>
+</g>
+
+<g id="nosepiece">
+<!-- one round turret, centre 612,-107, radius 205. Every lens points straight out from that centre (0, 27 and 54 degrees), so each sits square on it. Its ring leans 22 degrees. -->
+<g transform="translate(612 -107) rotate(-22)"><g clip-path="url(#cT)"><path d="M-126 130H150V210H-126Z" fill="#556473"/><path d="M-126 130H-62L-52 210H-126Z" fill="#8296A5"/><path d="M74 130H150V210H60Z" fill="#2B3540"/><path d="M-126 136H150V152H-126Z" fill="#161D25" opacity=".55"/></g></g>
+<g id="place-3" transform="translate(777.800 13.500) rotate(-54)"><use href="#lens40"/></g>
+<g id="place-1" transform="translate(612 98)"><use href="#lens4"/></g>
+<g id="place-2" transform="translate(705 75.700) rotate(-27)"><use href="#lens10"/></g>
+<g transform="translate(612 -107) rotate(-22)"><g transform="translate(-4 11)"><rect x="-134" y="101" width="296" height="31" rx="7" fill="#2B3540"/><path d="M-127 101H155C159 101 162 104 162 108H-134C-134 104 -131 101 -127 101Z" fill="#8296A5"/><path d="M84 108H162V125C162 129 159 132 155 132H84Z" fill="#161D25"/><path d="M-120 112V127M-106 112V127M-92 112V127M-78 112V127M-64 112V127M-50 112V127M-36 112V127M-22 112V127M-8 112V127M6 112V127M20 112V127M34 112V127M48 112V127M62 112V127M76 112V127M90 112V127M104 112V127M118 112V127M132 112V127M146 112V127" stroke="#6B7C8A" stroke-width="4"/></g></g>
+</g>
+
+<g id="head-part">
+<path d="M400 -92H880V-70C880 -62 874 -58 866 -58H414C406 -58 400 -62 400 -70Z" fill="#2B3540"/><path d="M400 -92H880V-84H400Z" fill="#556473"/>
+<use href="#head" class="m"/>
+<g clip-path="url(#cH)"><path class="l" d="M380 -80V-150L640 -330H930V-292H730C700 -292 684 -286 662 -274L440 -146C426 -138 420 -128 420 -112V-80Z"/><path class="h" d="M420 -156L648 -288C672 -302 694 -306 724 -306H846V-298H726C698 -298 680 -293 656 -279L432 -150Z"/><path class="s" d="M760 -80L800 -292H894L1010 -80Z"/><path class="d" d="M876 -80L856 -292H894L1010 -80Z"/><path class="s" d="M380 -112H1010V-80H380Z"/></g>
+</g>
+<g id="eyepiece" transform="translate(941 -210) rotate(-30)">
+<path d="M-4 -88H14C19 -88 22 -85 22 -80V80C22 85 19 88 14 88H-4Z" fill="#2B3540"/><path d="M-4 -88H14C19 -88 22 -85 22 -80V-52H-4Z" fill="#6B7C8A"/><path d="M-4 34H22V80C22 85 19 88 14 88H-4Z" fill="#161D25"/>
+<path d="M22 -68H42V68H22Z" fill="#3B4853"/><path d="M22 -58H42V-28H22Z" fill="#8296A5"/><path d="M22 26H42V68H22Z" fill="#10161C"/>
+<path d="M40 -62H62V62H40Z" fill="#B4C4CE"/><path d="M40 -52H62V-26H40Z" fill="#F7FBFD"/><path d="M40 22H62V62H40Z" fill="#7D95A4"/>
+<path d="M62 -52H330V52H62Z" fill="#2B3540"/><path d="M62 -43H330V-22H62Z" fill="#6B7C8A"/><path d="M62 20H330V52H62Z" fill="#161D25"/><path d="M62 -52H72V52H62Z" fill="#10161C" opacity=".6"/>
+<path d="M330 -47H354V47H330Z" fill="#B4C4CE"/><path d="M330 -39H354V-18H330Z" fill="#F7FBFD"/><path d="M330 17H354V47H330Z" fill="#7D95A4"/>
+<path d="M354 -54H440C450 -54 458 -50 458 -42V42C458 50 450 54 440 54H354Z" fill="#2B3540"/><path d="M354 -44H454V-24H354Z" fill="#6B7C8A"/><path d="M354 22H458V42C458 50 450 54 440 54H354Z" fill="#161D25"/><path d="M372 -54V54M388 -54V54M404 -54V54" stroke="#10161C" stroke-width="4"/>
+<ellipse cx="458" cy="0" rx="11" ry="45" fill="#556473"/><ellipse cx="460" cy="0" rx="7" ry="33" fill="#A9DDF5"/><path d="M460 -33A7 33 0 0 0 454 6L462 -6Z" fill="#fff"/>
+<text x="210" y="8">10×</text>
+</g>
+
+<!-- two knobs, apart (owner, 23 Dec 2026). Turn .dial only, so the light stays top left. .hit: 150 units round, so it is wide enough for a finger on a phone; the two never overlap -->
+<g id="focus-knobs">
+<g id="coarse" transform="translate(112 520)"><title>Big knob: moves the stage a lot</title><circle cx="16" cy="18" r="114" fill="#5E5546" opacity=".4"/><circle cx="3" cy="4" r="112" fill="#161D25"/><circle r="106" fill="#2B3540"/><path d="M-106 0A106 106 0 0 1 0 -106V-80A80 80 0 0 0 -80 0Z" fill="#6B7C8A"/>
+<g class="dial"><circle r="107" fill="none" stroke="#10161C" stroke-width="13" stroke-dasharray="6 10.008"/><circle cy="-58" r="10" fill="#F7FBFD"/></g><circle r="80" fill="#fff" opacity=".07"/><path d="M-66 0A66 66 0 0 1 0 -66V-52A52 52 0 0 0 -52 0Z" fill="#fff" opacity=".16"/><circle r="30" fill="#161D25"/><circle cx="-3" cy="-3" r="26" fill="#556473"/><circle class="hit" r="150" fill="#fff" fill-opacity="0"/></g>
+<g id="fine" transform="translate(316 806)"><title>Small knob: moves the stage a tiny bit</title><circle cx="12" cy="14" r="86" fill="#5E5546" opacity=".4"/><circle cx="3" cy="4" r="84" fill="#587182"/><circle r="79" fill="#B4C4CE"/><path d="M-79 0A79 79 0 0 1 0 -79V-60A60 60 0 0 0 -60 0Z" fill="#F7FBFD"/><path d="M79 0A79 79 0 0 1 0 79V60A60 60 0 0 0 60 0Z" fill="#7D95A4"/>
+<g class="dial"><circle r="80" fill="none" stroke="#587182" stroke-width="9" stroke-dasharray="3 5.378"/></g><circle r="60" fill="#DCE7EC"/><path d="M42 -42A60 60 0 0 1 -42 42Z" fill="#B4C4CE"/><g class="dial"><circle cy="-42" r="8" fill="#2B3540"/></g><circle r="20" fill="#7D95A4"/><circle cx="-2" cy="-2" r="16" fill="#F7FBFD"/><circle class="hit" r="150" fill="#fff" fill-opacity="0"/></g>
+</g>
+</svg>
