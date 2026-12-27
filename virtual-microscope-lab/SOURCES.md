@@ -35,20 +35,18 @@ Read 23 Dec 2026 on Wikipedia unless another page is named. The photos have thei
 | paper | Matted cellulose fibres | https://en.wikipedia.org/wiki/Paper |
 | wool | Scales on the outside; fibres over about 30 µm can irritate the skin | https://en.wikipedia.org/wiki/Wool |
 
-**No source read yet (school knowledge, to be checked by a teacher):** pondweed (chloroplast size), cheek cells (size, no cell wall), cotton (twisted ribbon), nylon (smooth rod), vitamin C (needles in a star), the tiny ruler (1 mm in 100 parts).
+**No source read yet (school knowledge, to be checked by a teacher):** pondweed (chloroplast size), cheek cells (size, no cell wall), cotton (twisted ribbon), nylon (smooth rod).
 
 **Our estimates** are marked "(our estimate)" on the card.
 
 **Simplified:** the slides are ready-made; living things swim slower than real; colours are clearer than real; copper sulfate and print are really looked at with light from above.
 
-**Waiting for a real photo, so left out of the page for now:** muscle, vitamin C, milk, tiny ruler. Good candidates on Wikimedia Commons (not yet looked at): "Striated muscle.jpg", "Crystals of vitamin C.jpg", "Stage micrometer divisions as seen under microscope.jpg". Add the photo and its line in photos/photos.json, then run make.mjs.
+**Waiting for a real photo, so left out of the page:** milk (no free light-microscope photo found).
 
 ## Added 23 Dec 2026 (19 looked at, 18 used; 50 in all)
 Facts read on en.wikipedia.org: Flea, Head louse, Tardigrade, Volvox, Diatom, Snowflake, Pixel, Velcro, Rotifer, Stentor (ciliate), Cyclops (copepod), Caenorhabditis elegans, Pulmonary alveolus, Skeletal muscle, Purkinje cell, Motor neuron, Neutrophil. Photo pages, makers and licences: photos/photos.json.
-- The tongue nerve cells: the photo's own page says medulla oblongata, cranial nerve XII (the nerve that moves the tongue).
 - Star sand: shells of one-celled foraminifera; the photo page names it. The size (about 1 mm) is a guess.
-- Guesses (est:1 in facts.mjs): the real width of the photos without a scale bar. From a scale bar: flea, sand, nylon, hair, wool.
-- Hair, wool, cotton, nylon, feather, pollen: electron microscope photos. A school microscope does not show them like this. Replace when free light-microscope photos are found.
+- Guesses (est:1 in facts.mjs): the real width of the photos without a scale bar. From a scale bar in the photo: flea, louse, onion root tip, wool.
 - Sketches (sketches.mjs, one file each in sketch/) are round drawings made in code, laid out like the real slide. Some parts are drawn from textbook knowledge because the photo does not show them (for example the nucleus of Spirogyra and yeast); the names have not been checked by another teacher.
 
 ## Safety words for broken glass (SAFE in talk.mjs), 26 Dec 2026
@@ -58,3 +56,12 @@ Facts read on en.wikipedia.org: Flea, Head louse, Tardigrade, Volvox, Diatom, Sn
 
 ## His words (talk.mjs), 23 Dec 2026
 The numbers and stories in talk.mjs were read on en.wikipedia.org: Robert Hooke, Antonie van Leeuwenhoek, Cell theory, Stoma, Starch, Pollen, Meristem, Mitosis, Vascular bundle, Spirogyra, Epithelium, Red blood cell, White blood cell, Neutrophil, Butterfly, Feather, Hair, Wool, Cotton, Nylon, Paper, Daphnia, Insect wing, Paramecium, Amoeba proteus, Euglena, Yeast, Saccharomyces cerevisiae, Rhizopus stolonifer, Hydra (genus), Yogurt, Sodium chloride, Sucrose, Copper(II) sulfate, Sand, Halftone, Foraminifera, and the pages named above. Simple links between facts (comparisons, questions) are ordinary school science, not quoted from a page.
+
+## New photos, 27 Dec 2026 (the owner chose them on choose-photos.html; 39 changed, 52 slides now)
+- Tiny ruler: 1 mm in 100 steps of 0.01 mm: https://reach.cdc.gov/sites/default/files/job-aids-resources/calibration-ocular-micrometer.pdf (read as a search summary). The photo page does not give the size; its lines fit this pattern (a longer line every 5 steps).
+- Didymo (diatom): 80 to 140 µm long: https://19january2021snapshot.epa.gov/sites/static/files/documents/didymo_field_guide.pdf (read as a search summary); rivers, stalk, "rock snot", silica: https://en.wikipedia.org/wiki/Didymosphenia_geminata
+- en.wikipedia.org: Vitamin C (humans cannot make it, scurvy), Snowflake (twelve arms, rare), Hair and Human hair color (medulla not always present, grey hair), Head louse (eggs glued to hair), Granulocyte (neutrophil most common, 2 to 5 parts), Stentor (holds on, bead nucleus in many kinds), Kalanchoe blossfeldiana (Madagascar, house plant), Small tortoiseshell, Pyrenoid.
+- From the photo pages: grey hair 400x, vitamin C polarised light, Activia yogurt "presumably Streptococcus thermophilus", three granulocytes, Sankhumukham beach.
+- Louse: the line in the photo gives about 1.2 mm; the usual adult size is 2.5 to 3 mm. The card says both.
+- Yogurt in the eyepiece is shown about 5 times bigger than real, or nobody could see it. The size on the card is right.
+- Snowflake, velcro and sand are close-up photos; sugar does not say. Not all are microscope photos.
