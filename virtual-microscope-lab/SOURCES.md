@@ -60,8 +60,13 @@ The numbers and stories in talk.mjs were read on en.wikipedia.org: Robert Hooke,
 ## New photos, 27 Dec 2026 (the owner chose them on choose-photos.html; 39 changed, 52 slides now)
 - Tiny ruler: 1 mm in 100 steps of 0.01 mm: https://reach.cdc.gov/sites/default/files/job-aids-resources/calibration-ocular-micrometer.pdf (read as a search summary). The photo page does not give the size; its lines fit this pattern (a longer line every 5 steps).
 - Didymo (diatom): 80 to 140 µm long: https://19january2021snapshot.epa.gov/sites/static/files/documents/didymo_field_guide.pdf (read as a search summary); rivers, stalk, "rock snot", silica: https://en.wikipedia.org/wiki/Didymosphenia_geminata
-- en.wikipedia.org: Vitamin C (humans cannot make it, scurvy), Snowflake (twelve arms, rare), Hair and Human hair color (medulla not always present, grey hair), Head louse (eggs glued to hair), Granulocyte (neutrophil most common, 2 to 5 parts), Stentor (holds on, bead nucleus in many kinds), Kalanchoe blossfeldiana (Madagascar, house plant), Small tortoiseshell, Pyrenoid.
-- From the photo pages: grey hair 400x, vitamin C polarised light, Activia yogurt "presumably Streptococcus thermophilus", three granulocytes, Sankhumukham beach.
+- en.wikipedia.org: Vitamin C (humans cannot make it, scurvy), Snowflake (twelve arms, rare), Hair (cortex holds the colour, thin scales outside), Head louse (eggs glued to hair), Granulocyte (neutrophil most common, 2 to 5 parts), Stentor (holds on, bead nucleus in many kinds), Kalanchoe blossfeldiana (Madagascar, house plant), Small tortoiseshell, Pyrenoid.
+- From the photo pages: human black hair surface, vitamin C polarised light, Activia yogurt "presumably Streptococcus thermophilus", three granulocytes, Sankhumukham beach.
 - Louse: the line in the photo gives about 1.2 mm; the usual adult size is 2.5 to 3 mm. The card says both.
-- Yogurt in the eyepiece is shown about 5 times bigger than real, or nobody could see it. The size on the card is right.
+- Yogurt in the eyepiece is shown about 5 times bigger than real (at ×100 too), or nobody could see it. The size on the card is right.
 - Snowflake, velcro and sand are close-up photos; sugar does not say. Not all are microscope photos.
+
+## The ×100 lens, 27 Dec 2026
+- Oil lens, NA 1.25, working distance 0.23 mm: https://www.microscope.healthcare.nikon.com/products/optics/selector/comparison/-1672 (read as a search summary). View: field number 18 / 100 = 0.18 mm.
+- A drop of oil between lens and glass lets more light in (oil index 1.515, like glass): https://micro.magnet.fsu.edu/primer/anatomy/immersion.html (read as a search summary).
+- Simplified: nobody adds the oil in this lab (he says so), and the lamp turns to full brightness by itself with this lens.
