@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Light Lab</h1>
+  <nav id="nav" aria-label="Topics"></nav>
+  <button id="mute" aria-pressed="false">Mute Mr. Aruvi</button>
+  <button id="sound" class="icon" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9Z" fill="currentColor"/><path class="on" d="M15.500 8.500q3 3.500 0 7M18 6q5 6 0 12"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <button id="bar" class="icon" aria-label="Hide the top bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+</header>
+<main>
+  <div id="room">
+    <svg id="scene" class="tab" viewBox="0 0 1280 720" role="group" aria-label="The lab bench"></svg>
+    <svg id="grid" class="tab" viewBox="0 0 1880 1240" role="group" aria-label="The mirror maze"></svg>
+    <div id="chosen" hidden><span id="which"></span><button id="less" aria-label="Turn left 1 degree">◀</button><button id="more" aria-label="Turn right 1 degree">▶</button><button id="away">Put away</button></div>
+    <div id="tools"><button id="unbar" class="icon" aria-label="Show the top bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button id="slow" aria-pressed="false">Slow motion</button><button id="undo">Undo</button><button id="again">Start again</button><button id="side" class="icon" aria-label="Hide the right side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div id="story" hidden>
+      <div id="stage"><div id="pic"></div><img id="big" alt=""><div id="over"></div></div>
+      <div id="words" hidden></div>
+      <div id="bub"><p aria-live="polite"></p><div id="step"><button data-t="back" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-t="pause" aria-pressed="false" aria-label="Pause"><span id="dots"></span></button><button data-t="next" aria-label="Next"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><svg class="tail" viewBox="0 0 60 60" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0H34C34 22 42 44 58 58C32 52 8 32 2 0Z" fill="#fff"/></svg></div>
+    </div>
+    <div id="measure" tabindex="0" role="region" aria-label="How to measure with a protractor" hidden></div>
+    <div id="bravo" role="status" hidden><p></p><img src="img/newton-cheer.webp" alt="Isaac Newton"></div>
+    <div id="safe" role="alert" hidden><img src="mirror-maze/img/careful.webp" alt=""><p></p><button>OK</button></div>
+  </div>
+  <aside>
+    <div id="today"><div id="today-in"></div><button class="go">Start the experiment</button></div>
+    <div id="him" aria-live="polite"><div><p></p></div><img alt=""></div>
+    <div id="rules" hidden></div>
+    <div id="tabs" role="group" aria-label="This side"><button data-page="0">Do</button><button data-page="1">Learn</button></div>
+    <div id="scroll">
+      <div id="lamp"><div id="src" role="group" aria-label="Light"><button data-src="laser">Laser</button><button data-src="torch">Torch</button></div></div>
+      <section id="light" aria-label="The wave">
+        <svg id="wave" viewBox="0 0 340 122"></svg>
+        <dl><div><dt>Colour</dt><dd id="v-c"></dd></div><div><dt>Wavelength</dt><dd id="v-l"></dd></div><div><dt>Frequency</dt><dd id="v-f"></dd></div></dl>
+        <div id="spec"><input id="nm" type="range" min="400" max="700" step="5" aria-label="Colour: slide through the spectrum"><button id="white" aria-pressed="false">White</button></div>
+        <svg id="gate" viewBox="0 0 340 146" role="img" aria-label="Waves passing a gate. More waves in the same time means a higher frequency"></svg>
+      </section>
+      <div id="list"></div>
+      <div id="learn"></div>
+      <button id="peek">Show the wave</button>
+    </div>
+    <div id="foot"><button id="guess" aria-pressed="true"></button><button id="angles" aria-pressed="false"></button><button id="about">About</button></div>
+  </aside>
+</main>
+<div id="turn"><div id="turn-art"></div><p>Turn your phone sideways</p><button id="full">Full screen</button><button id="stay" class="plain">Stay like this</button></div>
+<dialog id="model" aria-labelledby="modelH">
+  <h2 id="modelH">About this model</h2>
+  <ul><li>In slow motion the waves are drawn wide and very slow. Where they meet glass, water and mirrors, their shape is calculated.</li><li>“My best” is the fewest clicks or pieces a computer search found. In mazes 2 to 4 there may be a better way.</li><li>In the picture of the lake the wave is slow, so that you can follow it.</li><li>No light is lost here. Real glass also reflects a little light.</li><li>You can see the light from the side. In a real room you need dust or mist.</li><li>The colours of white light are spread 3 times wider than in real glass, so that we can see them.</li><li>The waves are drawn far too large. Real ones are shorter than a thousandth of a millimetre.</li><li>The thin glass of the water tank is left out.</li><li>The periscope is drawn much shorter than a real one. The ship has a lamp, so that we can follow one line of light.</li></ul>
+  <p>Wavelengths, glass, water and the speed of light: OpenStax College Physics 2e, chapters 25.3 and 25.5. The words in LASER: NASA Space Place. Rainbow, 40° to 42°, the full circle and the second rainbow: HyperPhysics, Georgia State University. Periscope, two parallel mirrors at 45°: Wikipedia.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<dialog id="zoom" aria-label="Bigger picture"><div></div><button>Close</button></dialog>
+<dialog id="answers" aria-labelledby="ansH">
+  <h2 id="ansH">Answers</h2><p>Did you try three times? Ask your teacher for the code.</p>
+  <form><input aria-label="Code" placeholder="Code" autocomplete="off" autocapitalize="off"><button>Open</button><button type="button" class="plain">Close</button></form><p id="no" role="status"></p><div id="shown"></div>
+</dialog>
+<script src="mirror-maze/equipment.js"></script><!-- shortcut: drawings, one picture and the sounds are still in ../mirror-maze, his other pictures in ../../library; move them here when Light Lab replaces that game or goes online -->
+<script src="light.js"></script>
+<script src="things.js"></script>
+<script src="art.js"></script>
+<script src="scenes.js"></script>
+<script src="facts.js"></script>
+<script src="pencil.js"></script>
+<script src="maze.js"></script>
+<script src="grid.js"></script>
+<script src="measure.js"></script>
+<script src="bench.js"></script>
+</body>
+</html>
