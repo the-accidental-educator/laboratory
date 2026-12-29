@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stomata Peel Lab</title><link rel="stylesheet" href="style.css"></head>
+<body data-scene="collect">
+<header><h1>Stomata Peel Lab</h1><nav id="tabs" aria-label="Steps"></nav>
+ <div id="ctl"><button id="mute" aria-pressed="false">Mute Mr. Aruvi</button>
+ <button id="sound" class="ic" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+ <button id="bar" class="ic" aria-label="Hide the top bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg></button></div></header>
+<main>
+ <section id="stage" aria-label="The lab"><div id="scene"></div>
+  <div id="view" role="img" aria-label="What you see down the microscope" hidden></div>
+  <div id="tray" role="group" aria-label="Slide plate" hidden></div>
+  <button id="say" class="away" aria-label="Close the message" aria-describedby="news"><i id="newsface" aria-hidden="true"></i><span id="news" role="status"></span></button>
+  <div id="talk" hidden></div>
+  <button id="side" aria-label="Hide the side panel" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="call" role="alertdialog" aria-modal="true" aria-labelledby="callh" hidden></div>
+  <button id="wear" hidden aria-label="Put the goggles on"><img src="assets/goggles.svg" alt=""><span>Goggles on</span></button>
+ </section>
+ <aside aria-label="Your task"><div id="guide"><p id="line" role="status"></p><img id="face" alt=""></div><div id="panel"></div><div id="foot"></div></aside>
+</main>
+<button id="unbar" class="ic" aria-label="Show the top bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+<script src="model.js"></script><script src="field.js"></script><script src="shared/sound.js"></script><script src="slides.js"></script><script src="places.js"></script><script src="art.js"></script><script src="table.js"></script><script src="lines.js"></script><script src="scope.js"></script><script src="app.js"></script>
+</body></html>

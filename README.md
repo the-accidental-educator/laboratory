@@ -8,6 +8,7 @@ Open them online: https://the-accidental-educator.github.io/laboratory/
 
 | Simulation | What students do |
 |---|---|
+| [Stomata Peel Lab](stomata-peel-lab/index.html) | Copy the skin of a leaf with nail varnish, count the stomata with a microscope, and find out which side has more and why ([about it](stomata-peel-lab/README.md)) |
 | [Making and using sugar](making-and-using-sugar/index.html) | Photosynthesis and respiration, atom by atom: make a sugar in a chloroplast, take it apart in a mitochondrion, and compare with real microscope photos ([about it](making-and-using-sugar/README.md)) |
 | [What is in our food?](what-is-in-our-food/index.html) | Prepare apple, dal, egg white and milk, then test them for starch, protein and sugar ([about it](what-is-in-our-food/README.md)) |
 | [Virtual Microscope Lab](virtual-microscope-lab/index.html) | Put a slide on the stage, focus it with the knobs, then compare a sketch with a real photo: 52 slides, 5 of them mysteries ([about it](virtual-microscope-lab/README.md), [photo credits](virtual-microscope-lab/credits.html)) |
