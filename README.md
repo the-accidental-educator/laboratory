@@ -8,6 +8,7 @@ Open them online: https://the-accidental-educator.github.io/laboratory/
 
 | Simulation | What students do |
 |---|---|
+| [Colour Lab](colour-lab/index.html) | Mix red, green and blue light, mix paint, put filters in front of a torch of any colour, and light a stage for award night ([about it](colour-lab/README.md)) |
 | [Light Lab](light-lab/index.html) | Play with a laser, a torch, mirrors, glass, water and a prism: seven topics from reflection to rainbows, with measuring, a periscope and four light mazes ([about it](light-lab/README.md)) |
 | [Stomata Peel Lab](stomata-peel-lab/index.html) | Copy the skin of a leaf with nail varnish, count the stomata with a microscope, and find out which side has more and why ([about it](stomata-peel-lab/README.md)) |
 | [Making and using sugar](making-and-using-sugar/index.html) | Photosynthesis and respiration, atom by atom: make a sugar in a chloroplast, take it apart in a mitochondrion, and compare with real microscope photos ([about it](making-and-using-sugar/README.md)) |

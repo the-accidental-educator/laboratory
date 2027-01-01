@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav id="nav" aria-label="Pages"></nav>
+  <button id="mute" aria-pressed="false">Mute Mr. Aruvi</button>
+  <button id="sound" class="icon" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9Z" fill="currentColor"/><path class="yes" d="M15.500 8.500q3 3.500 0 7M18 6q5 6 0 12"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <button id="bar" class="icon" aria-label="Hide the top bar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+</header>
+<main id="room"><div id="stage"><svg id="scene" viewBox="20 62 1190 938"></svg><svg id="front" viewBox="20 62 1190 938" aria-hidden="true"></svg><input id="code" aria-label="Colour code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"><input class="num" data-num="0" aria-label="Lamp 1 brightness, 0 to 255" inputmode="numeric" maxlength="3" autocomplete="off"><input class="num" data-num="1" aria-label="Lamp 2 brightness, 0 to 255" inputmode="numeric" maxlength="3" autocomplete="off"><input class="num" data-num="2" aria-label="Lamp 3 brightness, 0 to 255" inputmode="numeric" maxlength="3" autocomplete="off"></div>
+  <div id="story" hidden><img id="big" alt="Mr. Aruvi"><div id="bub"><p aria-live="polite"></p><div id="step"><button data-t="back" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-t="pause" aria-label="Pause"><span id="dots"></span></button><button data-t="next" aria-label="Next"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><svg class="tail" viewBox="0 0 60 48" aria-hidden="true"><path d="M4 0H40Q40 26 60 44Q18 40 4 0Z" fill="#fff"/></svg></div></div>
+  <div id="drop" role="alert" hidden><img alt="Mr. Aruvi"><p></p></div>
+</main>
+<button id="line" aria-live="polite"></button>
+<button id="pull" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<aside id="panel" aria-label="Prediction and Science">
+  <div id="him" aria-live="polite" role="button" tabindex="0" title="Press to hear him again"><p></p><img alt="Mr. Aruvi"></div>
+  <div id="tabs" role="tablist"></div>
+  <div id="body"></div>
+  <div id="foot"></div>
+</aside>
+<dialog id="zoom" aria-label="Real photo of cones and rods"><div><img src="img/real-rods-cones.jpg" alt="Cones and rods of a primate under an electron microscope"><b style="left:15%;top:72%">cone</b><b style="left:45%;top:70%">cone</b><b style="left:75%;top:71%">cone</b><b class="r" style="left:39%;top:30%">rod</b><b class="r" style="left:67%;top:33%">rod</b><b class="r" style="left:87%;top:21%">rod</b></div><p>Photo: Helga Kolb, Webvision, CC BY-SA 4.0. The colours were added.</p><button>Close</button></dialog>
+<script src="mirror-maze/equipment.js"></script>
+<script src="colour.js"></script><script src="draw.js"></script><script src="mixer.js"></script><script src="desk.js"></script><script src="paint.js"></script><script src="bench.js"></script><script src="award.js"></script><script src="science.js"></script><script src="pages.js"></script><script src="lab.js"></script>
+</body>
+</html>
